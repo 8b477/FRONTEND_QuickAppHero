@@ -4,6 +4,7 @@ using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.Services;
 using FRONTEND_QuickAppHero.ViewModels;
 using FRONTEND_QuickAppHero.View;
+using DotNet.Meteor.HotReload.Plugin;
 
 
 namespace FRONTEND_QuickAppHero
@@ -27,6 +28,7 @@ namespace FRONTEND_QuickAppHero
 
 #if DEBUG
             builder.Logging.AddDebug();
+            builder.EnableHotReload();
 #endif
 
             return builder.Build();

@@ -1,3 +1,5 @@
+using System.Net.Http.Json;
+using System.Text.Json;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -23,37 +25,38 @@ public partial class LoginViewModel : ObservableObject
 
 	#region Variables (observable)
 	[ObservableProperty]
-	private string _mail = "";
+	private string _mail = "michel@mail.be";
 
 	[ObservableProperty]
-	private string _mdp = "";
+	private string _mdp = "Test1234*";
 
     [ObservableProperty]
     private string _token = "";
     #endregion
 
-
-
     #region Command methods (event)
     [RelayCommand]
 	private async Task LoginMethod()
 	{
-		LoginDto identifiant = new(Mail, Mdp);
+		// LoginDto identifiant = new(Mail, Mdp);
+        LoginDto identifiant = new(Mail,Mdp);
 
-		string? responseAPI = await _loginService.Login(identifiant);
+		// string? responseAPI = await _loginService.Login(identifiant);
+		TokenModel? responseAPI = await _loginService.Login(identifiant);
 
         if (responseAPI is null)
         {
             await _dialogService.DisplayAlert("Erreur de connexion",
-                            "Échec de la connexion. Veuillez vérifier vos identifiants.", "OK");
+                            "ï¿½chec de la connexion. Veuillez vï¿½rifier vos identifiants.", "OK");
         }
         else
         {
-            Token = responseAPI;
-            await _dialogService.DisplayAlert("Succès",
-                "Connexion réussie !", "OK");
+            Token = responseAPI.Token;
+            await _dialogService.DisplayAlert("Succï¿½s",
+                "Connexion rï¿½ussie !", "OK");
         }
     }
+    
     #endregion
 
 
