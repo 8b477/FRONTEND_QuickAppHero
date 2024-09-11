@@ -43,17 +43,21 @@ public partial class LoginViewModel : ObservableObject
 
 		// string? responseAPI = await _loginService.Login(identifiant);
 		TokenModel? responseAPI = await _loginService.Login(identifiant);
-
+        if(!string.IsNullOrEmpty(responseAPI.Token))
+        {
+            await SecureStorage.SetAsync("token",responseAPI.Token);
+        }
         if (responseAPI is null)
         {
             await _dialogService.DisplayAlert("Erreur de connexion",
-                            "�chec de la connexion. Veuillez v�rifier vos identifiants.", "OK");
+                            "échec de la connexion. Veuillez v�rifier vos identifiants.", "OK");
         }
         else
         {
-            Token = responseAPI.Token;
-            await _dialogService.DisplayAlert("Succ�s",
-                "Connexion r�ussie !", "OK");
+            // Token = responseAPI.Token;
+            Token = await SecureStorage.GetAsync("token");
+            await _dialogService.DisplayAlert("Succés",
+                "Connexion réussie !", "OK");
         }
     }
     
