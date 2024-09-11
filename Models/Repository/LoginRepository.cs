@@ -12,7 +12,7 @@ public class LoginRepository
     #region DI
     private readonly HttpClient _httpClient;
     private readonly JsonSerializerOptions _serializerOptions;
-    public TokenModel Token { get; private set; }
+    public TokenModel? Token { get; private set; }
 
     public LoginRepository()
     {
@@ -100,7 +100,4 @@ public class LoginRepository
 
     #endregion
 
-    #region Name
-    
-    #endregion
 }
