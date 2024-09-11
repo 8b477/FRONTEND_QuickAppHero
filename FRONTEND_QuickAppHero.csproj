@@ -67,7 +67,6 @@
 	<ItemGroup>
 	  <Folder Include="View/CategoryViews/" />
 	  <Folder Include="View/OrderViews/" />
-	  <Folder Include="View/OwnerViews/" />
 	  <Folder Include="View/ProductViews/" />
 	  <Folder Include="View/RestaurantViews/" />
 	  <Folder Include="ViewModels/OrderViewModels/" />
@@ -78,7 +77,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <MauiXaml Update="View\GetAllOwnersPage.xaml">
+	  <MauiXaml Update="View\OwnerViews\GetAllOwnersPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	</ItemGroup>

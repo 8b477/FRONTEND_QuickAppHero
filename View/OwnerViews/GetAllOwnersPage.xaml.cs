@@ -1,6 +1,6 @@
 using FRONTEND_QuickAppHero.ViewModels.OwnerViewModels;
 
-namespace FRONTEND_QuickAppHero.View;
+namespace FRONTEND_QuickAppHero.View.OwnerViews;
 
 public partial class GetAllOwnersPage : ContentPage
 {
