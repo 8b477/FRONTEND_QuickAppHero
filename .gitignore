@@ -10,7 +10,7 @@
 *.userosscache
 *.sln.docstates
 .vscode
-
+.DS_store
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
 

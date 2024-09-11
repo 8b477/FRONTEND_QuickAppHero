@@ -64,4 +64,17 @@
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="8.0.0" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Folder Include="View/CategoryViews/" />
+	  <Folder Include="View/OrderViews/" />
+	  <Folder Include="View/OwnerViews/" />
+	  <Folder Include="View/ProductViews/" />
+	  <Folder Include="View/RestaurantViews/" />
+	  <Folder Include="ViewModels/OrderViewModels/" />
+	  <Folder Include="ViewModels/OwnerViewModels/" />
+	  <Folder Include="ViewModels/ProductViewModels/" />
+	  <Folder Include="ViewModels/RestaurantViewModels/" />
+	  <Folder Include="ViewModels/StaffViewModels/" />
+	</ItemGroup>
+
 </Project>
