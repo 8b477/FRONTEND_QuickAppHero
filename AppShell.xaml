@@ -12,4 +12,9 @@
         ContentTemplate="{DataTemplate local:LoginPageView}"
         Route="MainPage" />
 
+    <ShellContent 
+        Title="Owners"
+        ContentTemplate="{DataTemplate local:GetAllOwnersPage}"
+        Route="getAllOwnersPage"/>
+
 </Shell>

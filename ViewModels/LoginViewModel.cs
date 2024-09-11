@@ -58,6 +58,7 @@ public partial class LoginViewModel : ObservableObject
             Token = await SecureStorage.GetAsync("token");
             await _dialogService.DisplayAlert("Succés",
                 "Connexion réussie !", "OK");
+            await Shell.Current.GoToAsync("///getAllOwnersPage");
         }
     }
     
