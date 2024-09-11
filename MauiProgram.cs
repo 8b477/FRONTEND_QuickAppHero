@@ -1,10 +1,10 @@
 ﻿using Microsoft.Extensions.Logging;
+using DotNet.Meteor.HotReload.Plugin;
 
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.Services;
-using FRONTEND_QuickAppHero.ViewModels;
-using FRONTEND_QuickAppHero.View;
-using DotNet.Meteor.HotReload.Plugin;
+using FRONTEND_QuickAppHero.ViewModels.LoginViewModel;
+using FRONTEND_QuickAppHero.View.LoginPageView;
 
 
 namespace FRONTEND_QuickAppHero
