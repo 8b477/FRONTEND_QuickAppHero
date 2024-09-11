@@ -1,8 +1,85 @@
+﻿using FRONTEND_QuickAppHero.Models.DTO.OwnerDtos;
 using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Net.Http.Json;
+using System.Text;
+using System.Text.Json;
+using System.Threading.Tasks;
 
-namespace FRONTEND_QuickAppHero.Models.Repository;
 
-public class OwnerRepository
+namespace FRONTEND_QuickAppHero.Models.Repository
 {
+    public class OwnerRepository
+    {
 
+
+        public List<GetAllOwnerDto> ownerList;
+
+        private readonly HttpClient _httpClient;
+        private readonly JsonSerializerOptions _serializerOptions;
+
+        public OwnerRepository()
+        {
+#if DEBUG
+            HttpClientHandler insecureHandler = GetSSLForDebugMod();
+            _httpClient = new HttpClient(insecureHandler);
+#else
+            _client = new HttpClient();
+#endif
+            _serializerOptions = new JsonSerializerOptions
+            {
+                PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+                WriteIndented = true
+            };
+        }
+
+
+
+
+        private HttpClientHandler GetSSLForDebugMod()
+        {
+            HttpClientHandler handler = new();
+            handler.ServerCertificateCustomValidationCallback = (message, certificat, chain, error) =>
+            {
+                return true;
+            };
+            return handler;
+        }
+
+
+
+
+        public async Task<List<GetAllOwnerDto>> GetAllOwnerAsync()
+        {
+            try
+            {
+                HttpResponseMessage response = await _httpClient.GetAsync("https://10.0.2.2:7187/api/Owner");
+                if (response.IsSuccessStatusCode)
+                {
+                    string content = await response.Content.ReadAsStringAsync();
+                    ownerList = JsonSerializer.Deserialize<List<GetAllOwnerDto>>(content, _serializerOptions); // Modifica qui
+                }
+            }
+            catch (Exception ex)
+            {
+                if (ex is HttpRequestException _errorHttp)
+                {
+                    Debug.WriteLine($"HTTP Request Exception: {ex.Message}");
+                    if (ex.InnerException != null)
+                    {
+                        Debug.WriteLine($"Inner Exception: {ex.InnerException.Message}");
+                    }
+                }
+                else
+                {
+                    Debug.WriteLine($"Unexpected error: {ex.Message}");
+                }
+            }
+            return ownerList; // Modifica qui
+        }
+
+
+    }
 }

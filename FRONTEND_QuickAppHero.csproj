@@ -77,4 +77,10 @@
 	  <Folder Include="ViewModels/StaffViewModels/" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <MauiXaml Update="View\GetAllOwnersPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	</ItemGroup>
+
 </Project>
