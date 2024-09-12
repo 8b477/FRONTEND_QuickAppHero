@@ -2,8 +2,10 @@
 <Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:FRONTEND_QuickAppHero"
-             x:Class="FRONTEND_QuickAppHero.App">
+             x:Class="FRONTEND_QuickAppHero.App"
+             >
     <Application.Resources>
+        <!-- Styles globaux -->
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
