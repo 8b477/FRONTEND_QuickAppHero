@@ -7,12 +7,12 @@
     xmlns:loc="clr-namespace:FRONTEND_QuickAppHero.View.OwnerViews"
     xmlns:los="clr-namespace:FRONTEND_QuickAppHero.View.RestaurantViews"
     Shell.FlyoutBehavior="Disabled"
-    Title="FRONTEND_QuickAppHero">
+    >
 
     <ShellContent
-        Title="Home"
         ContentTemplate="{DataTemplate local:LoginPageView}"
-        Route="MainPage" />
+        Route="MainPage" 
+        />
 
     <ShellContent 
         Title="Owners"
