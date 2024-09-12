@@ -59,7 +59,7 @@ namespace FRONTEND_QuickAppHero.Models.Repository
                 if (response.IsSuccessStatusCode)
                 {
                     string content = await response.Content.ReadAsStringAsync();
-                    ownerList = JsonSerializer.Deserialize<List<GetAllOwnerDto>>(content, _serializerOptions); // Modifica qui
+                    ownerList = JsonSerializer.Deserialize<List<GetAllOwnerDto>>(content, _serializerOptions); 
                 }
             }
             catch (Exception ex)
