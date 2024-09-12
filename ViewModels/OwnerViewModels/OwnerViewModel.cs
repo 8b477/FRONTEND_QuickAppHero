@@ -38,7 +38,7 @@ namespace FRONTEND_QuickAppHero.ViewModels.OwnerViewModels
             catch (Exception ex)
             {
                 
-                System.Diagnostics.Debug.WriteLine($"Errore durante il caricamento degli owner: {ex.Message}");
+                System.Diagnostics.Debug.WriteLine($"Error loading owner: {ex.Message}");
             }
         }
     }

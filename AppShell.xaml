@@ -5,6 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:FRONTEND_QuickAppHero.View.LoginPageView"
     xmlns:loc="clr-namespace:FRONTEND_QuickAppHero.View.OwnerViews"
+    xmlns:los="clr-namespace:FRONTEND_QuickAppHero.View.RestaurantViews"
     Shell.FlyoutBehavior="Disabled"
     >
 
@@ -17,5 +18,10 @@
         Title="Owners"
         ContentTemplate="{DataTemplate loc:GetAllOwnersPage}"
         Route="getAllOwnersPage"/>
+    
+    <ShellContent 
+        Title="Restaurans"
+        ContentTemplate="{DataTemplate los:GetView}"
+        Route="getAllRestaurantsPage"/>
 
 </Shell>
