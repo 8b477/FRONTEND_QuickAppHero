@@ -1,10 +1,30 @@
-﻿namespace FRONTEND_QuickAppHero
+﻿using FRONTEND_QuickAppHero.View.ProfilPageView;
+using FRONTEND_QuickAppHero.View.RestaurantViews;
+using FRONTEND_QuickAppHero.View.SettingPageView;
+
+namespace FRONTEND_QuickAppHero
 {
     public partial class AppShell : Shell
     {
         public AppShell()
         {
             InitializeComponent();
+
+            // Enregistrez vos routes ici
+            Routing.RegisterRoute(nameof(GetView), typeof(GetView));
+            Routing.RegisterRoute(nameof(ProfilPageView), typeof(ProfilPageView));
+            Routing.RegisterRoute(nameof(SettingPageView), typeof(SettingPageView));
+
+            // Charge la page 'GetAllRestaurant'
+            Loaded += AppShell_Loaded;
+        }
+
+        private async void AppShell_Loaded(object sender, EventArgs e)
+        {
+            await Dispatcher.DispatchAsync(async () =>
+            {
+                await GoToAsync("//GetView");
+            });
         }
     }
 }

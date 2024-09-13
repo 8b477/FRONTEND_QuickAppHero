@@ -4,11 +4,20 @@ using CommunityToolkit.Mvvm.Input;
 using FRONTEND_QuickAppHero.Models.DTO;
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.Services;
+using FRONTEND_QuickAppHero.View.RestaurantViews;
 
 namespace FRONTEND_QuickAppHero.ViewModels.LoginViewModel;
 
 public partial class LoginViewModel : ObservableObject
 {
+
+    // <--------------------------------> TODO <-------------------------------->
+    // - INSIDE 'LoginMethod()' METHOD :
+    //   -> Review the deep logic of 'When to switch the value on false'
+    //   - ATM i bind the value on true but the token can be invalid after the delay time validity set up in 'GenerateToken()' in Back
+    //     -> SecureStorage.SetAsync("isAuthenticate", "true")
+    // <--------------------------------> **** <-------------------------------->
+
     #region DI
     private readonly LoginRepository _loginService;
     private readonly DialogService _dialogService;
@@ -44,6 +53,7 @@ public partial class LoginViewModel : ObservableObject
         {
             await SecureStorage.SetAsync("token", responseAPI?.Token);
         }
+        
 
         if (responseAPI is null)
         {
@@ -54,9 +64,9 @@ public partial class LoginViewModel : ObservableObject
         else
         {
             Token = await SecureStorage.GetAsync("token");
-            await _dialogService.DisplayAlert("Success",
-                "Connexion réussie !", "OK");
-            await Shell.Current.GoToAsync("///getAllRestaurantsPage");
+
+            Application.Current.MainPage = new AppShell();
+
             return;
         }
     }

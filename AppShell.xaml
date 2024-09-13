@@ -3,16 +3,17 @@
     x:Class="FRONTEND_QuickAppHero.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:FRONTEND_QuickAppHero.View.LoginPageView"
-    xmlns:loc="clr-namespace:FRONTEND_QuickAppHero.View.OwnerViews"
-    xmlns:los="clr-namespace:FRONTEND_QuickAppHero.View.RestaurantViews"
-    Shell.FlyoutBehavior="Disabled"
-    >
+    xmlns:home="clr-namespace:FRONTEND_QuickAppHero.View.RestaurantViews"
+    xmlns:profil="clr-namespace:FRONTEND_QuickAppHero.View.ProfilPageView"
+    xmlns:setting="clr-namespace:FRONTEND_QuickAppHero.View.SettingPageView"
+    Title="FRONTEND_QuickAppHero">
 
-    <ShellContent
-        ContentTemplate="{DataTemplate local:LoginPageView}"
-        Route="MainPage" 
-        />
+    <TabBar>
+        <Tab Title="Profil" Icon="profil.png">
+            <ShellContent
+                ContentTemplate="{DataTemplate profil:ProfilPageView}"
+                Route="ProfilPageView" />
+        </Tab>
 
     <ShellContent 
         Title="Owners"
@@ -28,5 +29,19 @@
         Title="AddRestaurant"
         ContentTemplate="{DataTemplate los:AddView}"
         Route="addRestaurantPage"/>
+
+</Shell>
+        <Tab Title="Home" Icon="home.png">
+            <ShellContent
+                ContentTemplate="{DataTemplate home:GetView}"
+                Route="GetView" />
+        </Tab>
+
+        <Tab Title="Setting" Icon="setting.png">
+            <ShellContent
+                ContentTemplate="{DataTemplate setting:SettingPageView}"
+                Route="SettingPageView" />
+        </Tab>
+    </TabBar>
 
 </Shell>
