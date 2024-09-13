@@ -21,12 +21,6 @@ public partial class GetViewModel : ObservableObject
     }
 
 
-    public GetViewModel(RestaurantRepository repository)
-    {
-        _repository = repository;
-    }
-
-
 
 
 
@@ -45,7 +39,11 @@ public partial class GetViewModel : ObservableObject
         }
     }
 
-
+    [RelayCommand]
+    private async Task NavigateToAddReso()
+    {
+        await Shell.Current.GoToAsync("///addRestaurantPage");
+    }
 
 
 }

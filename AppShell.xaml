@@ -20,8 +20,13 @@
         Route="getAllOwnersPage"/>
     
     <ShellContent 
-        Title="Restaurans"
+        Title="Restaurants"
         ContentTemplate="{DataTemplate los:GetView}"
         Route="getAllRestaurantsPage"/>
+    
+    <ShellContent 
+        Title="AddRestaurant"
+        ContentTemplate="{DataTemplate los:AddView}"
+        Route="addRestaurantPage"/>
 
 </Shell>

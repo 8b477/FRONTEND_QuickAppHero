@@ -5,6 +5,8 @@ using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.Services;
 using FRONTEND_QuickAppHero.ViewModels.LoginViewModel;
 using FRONTEND_QuickAppHero.View.LoginPageView;
+using FRONTEND_QuickAppHero.View.RestaurantViews;
+using FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels;
 
 
 namespace FRONTEND_QuickAppHero
@@ -23,8 +25,12 @@ namespace FRONTEND_QuickAppHero
                 });
             builder.Services.AddSingleton<DialogService>();
             builder.Services.AddSingleton<LoginRepository>();
+            builder.Services.AddSingleton<RestaurantRepository>();
             builder.Services.AddTransient<LoginViewModel>();
             builder.Services.AddTransient<LoginPageView>();
+            builder.Services.AddTransient<AddViewModel>();
+            builder.Services.AddTransient<GetViewModel>();
+            builder.Services.AddTransient<GetView>();
 
 #if DEBUG
             builder.Logging.AddDebug();

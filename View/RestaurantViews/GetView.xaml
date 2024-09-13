@@ -4,59 +4,78 @@
              xmlns:vm="clr-namespace:FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels"
              x:Class="FRONTEND_QuickAppHero.View.RestaurantViews.GetView"
              Title="GetView">
-
     <ContentPage.BindingContext>
         <vm:GetViewModel/>
     </ContentPage.BindingContext>
-
-
-
-    <ContentPage.Content>
-        <StackLayout Padding="10" Spacing="10">
-
-            <!-- Title -->
-            <Label Text="List of restaurants"
+    <Grid RowDefinitions="Auto,Auto,*" Padding="10">
+        <!-- Title -->
+        <Label Grid.Row="0" 
+               Text="List of restaurants"
                FontSize="24"
                HorizontalOptions="Center"
-               VerticalOptions="StartAndExpand"
-               TextColor="Black" />
+               VerticalOptions="Center"
+               TextColor="Black" 
+               Margin="0,0,0,10"/>
 
-            <!-- CollectionView for displaying owners -->
-            <CollectionView ItemsSource="{Binding Restaurants}" SelectionMode="None">
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <Frame CornerRadius="10" Padding="10" Margin="5" BorderColor="LightGray">
-                            <StackLayout Orientation="Vertical">
+        <!-- Add Restaurant Button -->
+        
 
-                                <!-- Display ID -->
-                                <Label Text="{Binding Id}" 
+        <!-- CollectionView for displaying restaurants -->
+        <CollectionView Grid.Row="2" 
+                        ItemsSource="{Binding Restaurants}" 
+                        SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame CornerRadius="10" Padding="10" Margin="0,5" BorderColor="LightGray">
+                        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto">
+                            <!-- Display ID -->
+                            <Label Grid.Column="0" Grid.Row="0"
+                                   Text="ID:" 
                                    FontAttributes="Bold"
-                                   FontSize="18"
+                                   TextColor="Gray"/>
+                            <Label Grid.Column="1" Grid.Row="0"
+                                   Text="{Binding Id}" 
                                    TextColor="Gray"/>
 
-                                <!-- Display Name -->
-                                <Label Text="{Binding Name}"
-                                   FontSize="20"
+                            <!-- Display Name -->
+                            <Label Grid.Column="0" Grid.Row="1"
+                                   Text="Name:" 
+                                   FontAttributes="Bold"
                                    TextColor="Black"/>
-                                
-                                <!-- Display TbQnt-->
-                                <Label
-                                    Text="{Binding Tables_qnt}"
-                                    FontSize="20"
-                                    TextColor="Black"/>
-                                
-                                <!-- Display OwnerId-->
-                                <Label
-                                    Text="{Binding Owner_ID}"
-                                    FontSize="20"
-                                    TextColor="Black"/>
-                                
-                            </StackLayout>
-                        </Frame>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
+                            <Label Grid.Column="1" Grid.Row="1"
+                                   Text="{Binding Name}"
+                                   TextColor="Black"/>
 
-        </StackLayout>
-    </ContentPage.Content>
+                            <!-- Display TbQnt -->
+                            <Label Grid.Column="0" Grid.Row="2"
+                                   Text="Tables:" 
+                                   FontAttributes="Bold"
+                                   TextColor="Black"/>
+                            <Label Grid.Column="1" Grid.Row="2"
+                                   Text="{Binding Tables_qnt}"
+                                   TextColor="Black"/>
+
+                            <!-- Display OwnerId -->
+                            <Label Grid.Column="0" Grid.Row="3"
+                                   Text="Owner ID:" 
+                                   FontAttributes="Bold"
+                                   TextColor="Black"/>
+                            <Label Grid.Column="1" Grid.Row="3"
+                                   Text="{Binding Owner_ID}"
+                                   TextColor="Black"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        
+        
+        <Button Grid.Row="1"
+        Text="Add Restaurant"
+        Command="{Binding NavigateToAddResoCommand}"
+        HorizontalOptions="Center"
+        Margin="0,0,0,10"/>
+        
+        
+    </Grid>
 </ContentPage>

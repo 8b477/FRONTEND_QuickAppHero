@@ -2,17 +2,38 @@ using FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels;
 
 namespace FRONTEND_QuickAppHero.View.RestaurantViews;
 
-public partial class GetView : ContentPage
+public partial class GetView : ContentPage, IQueryAttributable
 {
-	public GetView()
+
+    private GetViewModel _viewModel;
+    public GetView()
 	{
 		InitializeComponent();
 
-		BindingContext = new GetViewModel();
+        _viewModel = new GetViewModel();
 
-        if (BindingContext is GetViewModel viewModel)
+		BindingContext = _viewModel;
+
+
+
+    }
+
+
+    public async void ApplyQueryAttributes(IDictionary<string, object> query)
+    {
+        if (query.ContainsKey("reload") && (bool)query["reload"])
         {
-            viewModel.GetAllRestaurantAsync();
+            await _viewModel.GetAllRestaurantAsync();
         }
     }
+
+
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        await _viewModel.GetAllRestaurantAsync();
+    }
+
+
 }
