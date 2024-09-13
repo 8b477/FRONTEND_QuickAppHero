@@ -15,8 +15,19 @@
                 Route="ProfilPageView" />
         </Tab>
 
-<<<<<<< Updated upstream
-=======
+
+        <Tab Title="Home" Icon="home.png">
+            <ShellContent
+                ContentTemplate="{DataTemplate home:GetView}"
+                Route="GetView" />
+        </Tab>
+
+        <Tab Title="Setting" Icon="setting.png">
+            <ShellContent
+                ContentTemplate="{DataTemplate setting:SettingPageView}"
+                Route="SettingPageView" />
+        </Tab>
+    </TabBar>
     <ShellContent 
         Title="Owners"
         ContentTemplate="{DataTemplate loc:GetAllOwnersPage}"
@@ -31,22 +42,6 @@
         Title="AddRestaurant"
         ContentTemplate="{DataTemplate los:AddView}"
         Route="addRestaurantPage"/>
-
 </Shell>
 
-    <TabBar>
->>>>>>> Stashed changes
-        <Tab Title="Home" Icon="home.png">
-            <ShellContent
-                ContentTemplate="{DataTemplate home:GetView}"
-                Route="GetView" />
-        </Tab>
-
-        <Tab Title="Setting" Icon="setting.png">
-            <ShellContent
-                ContentTemplate="{DataTemplate setting:SettingPageView}"
-                Route="SettingPageView" />
-        </Tab>
-    </TabBar>
-
-</Shell>
+   
