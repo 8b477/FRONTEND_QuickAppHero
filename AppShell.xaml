@@ -6,6 +6,7 @@
     xmlns:home="clr-namespace:FRONTEND_QuickAppHero.View.RestaurantViews"
     xmlns:profil="clr-namespace:FRONTEND_QuickAppHero.View.ProfilPageView"
     xmlns:setting="clr-namespace:FRONTEND_QuickAppHero.View.SettingPageView"
+    xmlns:addResto="clr-namespace:FRONTEND_QuickAppHero.View.RestaurantViews"
     Title="FRONTEND_QuickAppHero">
 
     <TabBar>
@@ -27,21 +28,13 @@
                 ContentTemplate="{DataTemplate setting:SettingPageView}"
                 Route="SettingPageView" />
         </Tab>
+        
+        <Tab Title="addResto" Icon="setting.png">
+            <ShellContent
+                ContentTemplate="{DataTemplate addResto:AddView}"
+                Route="AddResto" />
+        </Tab>
     </TabBar>
-    <ShellContent 
-        Title="Owners"
-        ContentTemplate="{DataTemplate loc:GetAllOwnersPage}"
-        Route="getAllOwnersPage"/>
-    
-    <ShellContent 
-        Title="Restaurants"
-        ContentTemplate="{DataTemplate los:GetView}"
-        Route="getAllRestaurantsPage"/>
-    
-    <ShellContent 
-        Title="AddRestaurant"
-        ContentTemplate="{DataTemplate los:AddView}"
-        Route="addRestaurantPage"/>
 </Shell>
 
    
