@@ -40,9 +40,9 @@ public partial class GetViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private async Task NavigateToAddReso()
+    private async Task NavigateToAddResto()
     {
-        await Shell.Current.GoToAsync("///addRestaurantPage");
+        await Shell.Current.GoToAsync("///AddResto");
     }
 
 
