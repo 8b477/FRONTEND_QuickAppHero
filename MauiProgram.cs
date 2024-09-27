@@ -31,6 +31,7 @@ namespace FRONTEND_QuickAppHero
             builder.Services.AddTransient<AddViewModel>();
             builder.Services.AddTransient<GetViewModel>();
             builder.Services.AddTransient<GetView>();
+            builder.Services.AddTransient<GetOneView>();
 
 #if DEBUG
             builder.Logging.AddDebug();
