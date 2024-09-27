@@ -62,22 +62,9 @@ public partial class GetViewModel : ObservableObject
     #region GetByIdMethod
 
     [RelayCommand]
-    public async Task GetRestoById(int id)
+    public async Task GetRestoById(GetAllRestaurantsDto dto)
     {
-        CurrentId = id;
-        try
-        {
-
-
-            var result = await _repository.GetById(id);
-            await NavigateToSelectedResto();
-        }
-        catch (Exception ex)
-        {
-
-            System.Diagnostics.Debug.WriteLine($"Error loading restaurant: {ex.Message}");
-        }
-
+        await Shell.Current.GoToAsync($"restaurantDetail?id={dto.Id}");
     }
 
 
@@ -92,6 +79,7 @@ public partial class GetViewModel : ObservableObject
 
     public async  Task<GetOneCompleteDto> LoadRestaurant()
     {
+        
         return RestaurantById;
     }
 

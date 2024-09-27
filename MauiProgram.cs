@@ -32,6 +32,7 @@ namespace FRONTEND_QuickAppHero
             builder.Services.AddTransient<GetViewModel>();
             builder.Services.AddTransient<GetView>();
             builder.Services.AddTransient<GetOneView>();
+            builder.Services.AddTransient<RestaurantByIdDetailViewModel>();
 
 #if DEBUG
             builder.Logging.AddDebug();

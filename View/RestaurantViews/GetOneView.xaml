@@ -3,16 +3,14 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="FRONTEND_QuickAppHero.View.RestaurantViews.GetOneView"
              xmlns:viewModel="clr-namespace:FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels"
-             x:DataType="viewModel:GetViewModel"
-             Title="{Binding RestaurantById.Name}">
+             x:DataType="viewModel:RestaurantByIdDetailViewModel"
+             Title="{Binding Restaurant.Name}">
 
-    <ContentPage.BindingContext>
-        <viewModel:GetViewModel/>
-    </ContentPage.BindingContext>
+    
 
     <VerticalStackLayout>
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
-            <Label Text="name here" 
+            <Label Text="{Binding Restaurant.Name}" 
                    FontSize="28" 
                    FontAttributes="Bold" 
                    HorizontalOptions="Center"
@@ -33,8 +31,8 @@
                        BackgroundColor="{AppThemeBinding Light=White, Dark=#2C2C2C}">
                     <Grid ColumnDefinitions="*, Auto" ColumnSpacing="15">
                         <VerticalStackLayout Grid.Column="0" Spacing="10">
-                            <Label Text="{Binding RestaurantById.Name}" FontSize="20" FontAttributes="Bold"/>
-                            <Label Text="{Binding RestaurantById.TableQuantity, StringFormat='Numero tavoli: {0}'}" FontSize="16"/>
+                            <Label Text="{Binding Restaurant.Name}" FontSize="20" FontAttributes="Bold"/>
+                            <Label Text="{Binding Restaurant.TableQuantity, StringFormat='Numero tavoli: {0}'}" FontSize="16"/>
                         </VerticalStackLayout>
                         
                         

@@ -77,7 +77,6 @@
 	  <Folder Include="ViewModels/OrderViewModels/" />
 	  <Folder Include="ViewModels/OwnerViewModels/" />
 	  <Folder Include="ViewModels/ProductViewModels/" />
-	  <Folder Include="ViewModels/RestaurantViewModels/" />
 	  <Folder Include="ViewModels/StaffViewModels/" />
 	</ItemGroup>
 

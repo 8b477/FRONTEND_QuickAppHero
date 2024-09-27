@@ -65,7 +65,7 @@ public partial class AddViewModel : ObservableObject
 
         await _repository.AddRestaurant(dto);
         await _dialogService.DisplayAlert("Success", "Le restaurant as bien été enrengistrè", "ok");
-        await Shell.Current.GoToAsync("///getAllRestaurantsPage");
+        await Shell.Current.GoToAsync("///GetView");
 
     }
 

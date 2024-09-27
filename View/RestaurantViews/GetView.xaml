@@ -28,9 +28,9 @@
                         <Frame.GestureRecognizers>
                             <TapGestureRecognizer 
                                 Command="{Binding Source={RelativeSource AncestorType={x:Type vm:GetViewModel}}, Path=GetRestoByIdCommand}"
-                                CommandParameter="{Binding Id}"/>
+                                CommandParameter="{Binding .}"/>
                         </Frame.GestureRecognizers>
-                        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto">
+                            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto">
                             <!-- Display ID -->
                             <Label Grid.Column="0" Grid.Row="0"
                                    Text="ID:" 
