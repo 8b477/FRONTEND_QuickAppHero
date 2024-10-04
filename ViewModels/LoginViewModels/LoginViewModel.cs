@@ -61,6 +61,7 @@ public partial class LoginViewModel : ObservableObject
         {
             await SecureStorage.SetAsync("token", responseAPI?.Token);
         }
+        
 
 
         if (responseAPI is null)

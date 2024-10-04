@@ -7,8 +7,6 @@
     xmlns:profil="clr-namespace:FRONTEND_QuickAppHero.View.ProfilPageView"
     xmlns:setting="clr-namespace:FRONTEND_QuickAppHero.View.SettingPageView"
     Title="FRONTEND_QuickAppHero">
-    
-
     <TabBar>
         <Tab Title="Profil" Icon="profil.png">
             <ShellContent
@@ -16,7 +14,7 @@
                 Route="ProfilPageView" />
         </Tab>
 
-
+</Shell>
         <Tab Title="Home" Icon="home.png">
             <ShellContent
                 ContentTemplate="{DataTemplate home:GetView}"
@@ -37,5 +35,5 @@
     <ShellContent
         ContentTemplate="{DataTemplate home:GetOneView}"
         Route="GetOneResto"/>
-        
+
 </Shell>
