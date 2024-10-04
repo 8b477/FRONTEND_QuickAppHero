@@ -7,6 +7,7 @@
     xmlns:profil="clr-namespace:FRONTEND_QuickAppHero.View.ProfilPageView"
     xmlns:setting="clr-namespace:FRONTEND_QuickAppHero.View.SettingPageView"
     Title="FRONTEND_QuickAppHero">
+    
 
     <TabBar>
         <Tab Title="Profil" Icon="profil.png">
@@ -38,5 +39,3 @@
         Route="GetOneResto"/>
         
 </Shell>
-
-   

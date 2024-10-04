@@ -21,6 +21,8 @@ public partial class LoginViewModel : ObservableObject
     #region DI
     private readonly LoginRepository _loginService;
     private readonly DialogService _dialogService;
+    public ColumnDefinitionCollection GridColumns => GridHelpers.LoginGridDisplay(isWide);
+
     public LoginViewModel()
     {
         _loginService = new LoginRepository();
@@ -29,6 +31,9 @@ public partial class LoginViewModel : ObservableObject
     #endregion
 
 
+    #region Variables (normal)
+    public bool isWide => ScreenWidth > 600;
+    #endregion
 
     #region Variables (observable)
     [ObservableProperty]
@@ -39,6 +44,9 @@ public partial class LoginViewModel : ObservableObject
 
     [ObservableProperty]
     private string _token = "";
+
+    [ObservableProperty]
+    private double _screenWidth;
     #endregion
 
     #region Command methods (event)
@@ -53,7 +61,7 @@ public partial class LoginViewModel : ObservableObject
         {
             await SecureStorage.SetAsync("token", responseAPI?.Token);
         }
-        
+
 
         if (responseAPI is null)
         {
@@ -71,6 +79,17 @@ public partial class LoginViewModel : ObservableObject
         }
     }
 
+    [RelayCommand]
+    private void SetNewScreenWidth(double screenWidth)
+    {
+        ScreenWidth = screenWidth;
+    }
+
+    partial void OnScreenWidthChanged(double value)
+    {
+        OnPropertyChanged(nameof(GridColumns));
+        OnPropertyChanged(nameof(isWide));
+    }
     #endregion
 
 
