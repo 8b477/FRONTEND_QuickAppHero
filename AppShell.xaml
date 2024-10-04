@@ -13,8 +13,6 @@
                 ContentTemplate="{DataTemplate profil:ProfilPageView}"
                 Route="ProfilPageView" />
         </Tab>
-
-</Shell>
         <Tab Title="Home" Icon="home.png">
             <ShellContent
                 ContentTemplate="{DataTemplate home:GetView}"

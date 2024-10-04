@@ -4,7 +4,6 @@
              xmlns:vm="clr-namespace:FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels"
              x:Class="FRONTEND_QuickAppHero.View.RestaurantViews.GetView"
              Title="GetView">
-             Title="Mes restaurants">
     <ContentPage.BindingContext>
         <vm:GetViewModel/>
     </ContentPage.BindingContext>
