@@ -11,6 +11,7 @@
 *.sln.docstates
 .vscode
 .DS_store
+global.json
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
 

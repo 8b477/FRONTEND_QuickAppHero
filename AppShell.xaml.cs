@@ -14,6 +14,7 @@ namespace FRONTEND_QuickAppHero
             Routing.RegisterRoute(nameof(GetView), typeof(GetView));
             Routing.RegisterRoute(nameof(ProfilPageView), typeof(ProfilPageView));
             Routing.RegisterRoute(nameof(SettingPageView), typeof(SettingPageView));
+            Routing.RegisterRoute("restaurantDetail", typeof(GetOneView));
 
             // Charge la page 'GetAllRestaurant'
             Loaded += AppShell_Loaded;

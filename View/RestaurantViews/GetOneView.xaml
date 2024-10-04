@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FRONTEND_QuickAppHero.View.RestaurantViews.GetOneView"
+             xmlns:viewModel="clr-namespace:FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels"
+             x:DataType="viewModel:RestaurantByIdDetailViewModel"
+             Title="Back to list">
+    <ContentPage.BindingContext>
+        <viewModel:GetViewModel/>
+    </ContentPage.BindingContext>
+
+
+    <VerticalStackLayout>
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <Label Text="What do you want to handle?" 
+                   FontSize="28" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+            <Button Grid.Column="1"
+                    WidthRequest="40"
+                    HeightRequest="40"
+                    CornerRadius="20"
+                    BackgroundColor="{AppThemeBinding Light=#f0f0f0, Dark=#3C3C3C}"
+                    ImageSource="arrow_back.png"
+                    />
+        
+        </Grid>
+
+
+        <!-- Dialog Overlay-->
+        <ContentView IsVisible="{Binding DialogIsOpen}">
+            <ContentView.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding SwitchDialogCommand}"/>
+            </ContentView.GestureRecognizers>
+
+            <Grid BackgroundColor="#C0000000">
+                <Frame VerticalOptions="Center" HorizontalOptions="Center" 
+                       Padding="20" BackgroundColor="White">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer />
+                    </Frame.GestureRecognizers>
+
+                    <StackLayout Spacing="15">
+                        <Label Text="Form Dialog" FontSize="18" FontAttributes="Bold"/>
+                        <Entry Placeholder="Name" Text="{Binding NewName}"/>
+                        <Entry Placeholder="Tables quantity" Text="{Binding NewTables_qnt}" Keyboard="Numeric" />
+                        <!--add command-->
+                        <Button Text="Invia" Command="{Binding EditRestaurantCommand}"/>
+                        <Button Text="Chiudi" Command="{Binding SwitchDialogCommand}"/>
+                    </StackLayout>
+                </Frame>
+            </Grid>
+        </ContentView>
+
+        <ScrollView>
+            <VerticalStackLayout Spacing="20" Padding="20">
+                <Frame BorderColor="{AppThemeBinding Light=LightGray, Dark=DarkGray}" 
+                       CornerRadius="10" 
+                       Padding="15"
+                       BackgroundColor="{AppThemeBinding Light=White, Dark=#2C2C2C}">
+                    <Grid ColumnDefinitions="*, Auto" ColumnSpacing="15">
+                        <VerticalStackLayout Grid.Column="0" Spacing="10">
+                            <Label Text="{Binding Restaurant.Name}" FontSize="20" FontAttributes="Bold"/>
+                            <Label Text="{Binding Restaurant.TableQuantity, StringFormat='Tables: X {0}'}" FontSize="16"/>
+                        </VerticalStackLayout>
+                        
+                        
+                        
+                        <!-- Add Command -->
+                        <Button Grid.Column="1" 
+                                WidthRequest="30" 
+                                HeightRequest="30" 
+                                CornerRadius="20"
+                                BackgroundColor="{AppThemeBinding Light=#f0f0f0, Dark=#3C3C3C}"
+                                ImageSource="pencil.jpg"
+                                Command="{Binding SwitchDialogCommand}"
+                              />
+                    </Grid>
+                </Frame>
+
+                
+
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                    
+                    
+                    <!-- Add Command -->
+                    <Button Grid.Column="0" Text="Staff" 
+                            
+                            Style="{StaticResource ActionButtonStyle}"/>
+                    
+                    
+                    <!-- Add Command -->
+                    <Button Grid.Column="1" Text="Menu" 
+                            
+                            Style="{StaticResource ActionButtonStyle}"/>
+
+                    <!-- Add Command -->
+                    <Button Grid.Column="2" Text="Orders" 
+                            
+                            Style="{StaticResource ActionButtonStyle}"/>
+                    
+                    
+                </Grid>
+            </VerticalStackLayout>
+            
+            
+            
+        </ScrollView>
+    </VerticalStackLayout>
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="ActionButtonStyle" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#007AFF, Dark=#0A84FF}"/>
+                <Setter Property="TextColor" Value="White"/>
+                <Setter Property="CornerRadius" Value="8"/>
+                <Setter Property="FontSize" Value="16"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="Padding" Value="10"/>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+</ContentPage>

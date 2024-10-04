@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<TargetFrameworks>net8.0-android;net8.0-ios;net8.0-maccatalyst</TargetFrameworks>
@@ -58,6 +58,7 @@
 
 	<ItemGroup>
 	  <None Remove="Resources\Images\home.png" />
+	  <None Remove="Resources\Images\pencil.jpg" />
 	  <None Remove="Resources\Images\profil.png" />
 	  <None Remove="Resources\Images\setting.png" />
 	</ItemGroup>
@@ -74,11 +75,9 @@
 	  <Folder Include="View/CategoryViews/" />
 	  <Folder Include="View/OrderViews/" />
 	  <Folder Include="View/ProductViews/" />
-	  <Folder Include="View/RestaurantViews/" />
 	  <Folder Include="ViewModels/OrderViewModels/" />
 	  <Folder Include="ViewModels/OwnerViewModels/" />
 	  <Folder Include="ViewModels/ProductViewModels/" />
-	  <Folder Include="ViewModels/RestaurantViewModels/" />
 	  <Folder Include="ViewModels/StaffViewModels/" />
 	</ItemGroup>
 
@@ -90,6 +89,10 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="View\ProfilPageView\ProfilPageView.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+
+	  <MauiXaml Update="View\RestaurantViews\GetOneView.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="View\SettingPageView\SettingPageView.xaml">

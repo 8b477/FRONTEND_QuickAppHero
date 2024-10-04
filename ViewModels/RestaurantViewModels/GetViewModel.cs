@@ -9,8 +9,19 @@ namespace FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels;
 public partial class GetViewModel : ObservableObject
 {
 
+    #region Private Variables
+
     [ObservableProperty]
     private List<GetAllRestaurantsDto> _restaurants;
+
+    [ObservableProperty]
+    private bool _dialogIsOpen = false;
+
+    #endregion
+
+
+    #region DI
+
 
     private readonly RestaurantRepository _repository;
 
@@ -20,7 +31,10 @@ public partial class GetViewModel : ObservableObject
         _repository = new RestaurantRepository();
     }
 
+    #endregion
 
+
+    #region GetAllMethod
 
 
 
@@ -39,11 +53,46 @@ public partial class GetViewModel : ObservableObject
         }
     }
 
+    #endregion
+
+
+    #region GetByIdMethod
+
     [RelayCommand]
-    private async Task NavigateToAddReso()
+    public async Task GetRestoById(GetAllRestaurantsDto dto)
     {
-        await Shell.Current.GoToAsync("///addRestaurantPage");
+        await Shell.Current.GoToAsync($"restaurantDetail?id={dto.Id}");
     }
+    #endregion
+
+
+
+    #region Navigation Methods
+    [RelayCommand]
+    private async Task NavigateToAddResto()
+    {
+        await Shell.Current.GoToAsync("///AddResto");
+    }
+
+
+    [RelayCommand]
+    private async Task NavigateToSelectedResto()
+    {
+        await Shell.Current.GoToAsync("///GetOneResto");
+    }
+    
+    [RelayCommand]
+    private async Task NavigateToHome()
+    {
+        await Shell.Current.GoToAsync("///GetView");
+    }
+
+  
+  
+
+    #endregion
+
+
 
 
 }
