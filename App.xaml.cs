@@ -1,4 +1,5 @@
 ﻿using FRONTEND_QuickAppHero.View.LoginPageView;
+using FRONTEND_QuickAppHero.ViewModels.LoginViewModel;
 
 namespace FRONTEND_QuickAppHero
 {
@@ -7,7 +8,6 @@ namespace FRONTEND_QuickAppHero
         public App()
         {
             InitializeComponent();
-
             MainPage = new LoginPageView();          
         }
     }

@@ -3,32 +3,136 @@
     x:Class="FRONTEND_QuickAppHero.View.LoginPageView.LoginPageView"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:vm="clr-namespace:FRONTEND_QuickAppHero.ViewModels.LoginViewModel">
+    xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls;assembly=Microsoft.Maui.Controls"
+    ios:Page.UseSafeArea="True"
+    BackgroundColor="{StaticResource BGForm}">
+    <Grid
+        x:Name="MainGrid"
+        BackgroundColor="{StaticResource BGGlobal}"
+        ColumnDefinitions="{Binding GridColumns}">
+        <!--  Layout Grid Structure  -->
 
-    <ContentPage.BindingContext>
-        <vm:LoginViewModel />
-    </ContentPage.BindingContext>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="2*" />
+            <RowDefinition Height="10*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <!--  Banner  -->
+        <Frame
+            Grid.Row="0"
+            Grid.ColumnSpan="3"
+            BackgroundColor="Violet"
+            BorderColor="Transparent"
+            CornerRadius="0">
+            <Label
+                FontAttributes="Bold"
+                FontSize="Large"
+                HorizontalOptions="Center"
+                Text="Banner, Images, ..."
+                TextColor="Black"
+                VerticalOptions="Center" />
+        </Frame>
+        <!--  Content Page  -->
+        <FlexLayout
+            Grid.Row="1"
+            Grid.Column="1"
+            Direction="Column"
+            JustifyContent="SpaceAround">
+            <!--  Title  -->
+            <Label
+                TextColor="{StaticResource TextPrimary}"
+                FontAttributes="Bold"
+                FontSize="30"
+                HorizontalTextAlignment="Center"
+                Text="Connection" />
 
-    <Grid BackgroundColor="{StaticResource BGGlobal}">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="3*" />
-            <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
-        <StackLayout Grid.Column="1">
-            <Entry Placeholder="Entre ton mail :" Text="{Binding Mail}" />
+            <StackLayout Spacing="20">
+                <!--  Input Email  -->
+                <Border>
+                    <Border.Shadow>
+                        <Shadow
+                            Brush="Black"
+                            Opacity="0.4"
+                            Radius="10"
+                            Offset="12,7" />
+                    </Border.Shadow>
+                    <Frame
+                        Padding="0"
+                        BackgroundColor="{StaticResource BGForm}"
+                        BorderColor="Transparent"
+                        CornerRadius="0">
+                        <Entry
+                            Margin="10,0"
+                            BackgroundColor="Transparent"
+                            Placeholder="Entre ton mail :"
+                            Text="{Binding Mail}" />
+                    </Frame>
+                </Border>
 
-            <Entry
-                IsPassword="True"
-                Placeholder="Entre ton mot de passe :"
-                Text="{Binding Mdp}" />
+                <!--  Input Password  -->
+                <Border>
+                    <Border.Shadow>
+                        <Shadow
+                            Brush="Black"
+                            Opacity="0.4"
+                            Radius="10"
+                            Offset="12,7" />
+                    </Border.Shadow>
+                    <Frame
+                        Padding="0"
+                        BackgroundColor="{StaticResource BGForm}"
+                        BorderColor="Transparent"
+                        CornerRadius="0">
+                        <Entry
+                            Margin="10,0"
+                            BackgroundColor="Transparent"
+                            IsPassword="True"
+                            Placeholder="Entre ton mot de passe :"
+                            Text="{Binding Mdp}" />
+                    </Frame>
+                </Border>
 
-            <Button Command="{Binding LoginMethodCommand}" Text="Connexion" />
+                <!--  Register  -->
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                    <Label Text="Pas de compte ?" TextColor="White" />
+                    <Label TextColor="{StaticResource TextPrimary}" Text="Inscrivez-vous" />
+                </HorizontalStackLayout>
+            </StackLayout>
 
+            <!--  Connection Button  -->
+            <Border HorizontalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8" />
+                </Border.StrokeShape>
+                <Border.Shadow>
+                    <Shadow
+                        Brush="Black"
+                        Opacity="0.5"
+                        Radius="10"
+                        Offset="0,5" />
+                </Border.Shadow>
+                <Button
+                    Command="{Binding LoginMethodCommand}"
+                    FontAttributes="Bold"
+                    FontSize="Medium"
+                    HorizontalOptions="Center"
+                    Text="CONNECTION" />
+            </Border>
+
+            <!--  Token  -->
             <Label Text="{Binding Token}" />
 
-        </StackLayout>
-
+        </FlexLayout>
+        <!--  Footer  -->
+        <Label
+            x:Name="FooterGrid"
+            Grid.Row="2"
+            Grid.ColumnSpan="3"
+            Padding="0,10,0,0"
+            BackgroundColor="{StaticResource BGForm}"
+            HorizontalTextAlignment="Center"
+            Text="copyright © 2024 all rights reserved"
+            TextColor="White"
+            VerticalTextAlignment="End" />
     </Grid>
-
 </ContentPage>
