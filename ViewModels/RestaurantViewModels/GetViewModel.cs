@@ -15,10 +15,7 @@ public partial class GetViewModel : ObservableObject
     private List<GetAllRestaurantsDto> _restaurants;
 
     [ObservableProperty]
-    private GetOneCompleteDto _restaurantById;
-
-    [ObservableProperty]
-    private int _currentId;
+    private bool _dialogIsOpen = false;
 
     #endregion
 
@@ -66,30 +63,11 @@ public partial class GetViewModel : ObservableObject
     {
         await Shell.Current.GoToAsync($"restaurantDetail?id={dto.Id}");
     }
-
-
     #endregion
 
 
-
-
-    #region Data Load Methods
-
-
-
-    public async  Task<GetOneCompleteDto> LoadRestaurant()
-    {
-        
-        return RestaurantById;
-    }
-
-
-
-    #endregion
 
     #region Navigation Methods
-
-
     [RelayCommand]
     private async Task NavigateToAddResto()
     {
@@ -109,6 +87,8 @@ public partial class GetViewModel : ObservableObject
         await Shell.Current.GoToAsync("///GetView");
     }
 
+  
+  
 
     #endregion
 

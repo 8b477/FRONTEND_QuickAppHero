@@ -141,8 +141,6 @@ public class RestaurantRepository
     #endregion
 
 
-
-
     #region Add
 
     public async Task AddRestaurant(AddRestaurantDto dto)
@@ -181,5 +179,41 @@ public class RestaurantRepository
 
     #endregion
 
+
+    #region Edit Method
+
+
+    public async Task EditRestaurant(EditRestaurantDto dto, int id)
+    {
+        try
+        {
+            // Get and send Token at httpRequestHeader
+            var token = await SecureStorage.GetAsync("token");
+            _httpClient.DefaultRequestHeaders.Authorization =
+                new AuthenticationHeaderValue("Bearer", token);
+            //---------------------------------------------
+            JsonContent jsonContent = JsonContent.Create(dto);
+            HttpResponseMessage response = await _httpClient.PatchAsync($"https://10.0.2.2:7187/api/Restaurant/{id}", jsonContent);
+        }
+        catch (Exception ex)
+        {
+            // bool error = ex is HttpRequestException && ex.InnerException != null;
+            if (ex is HttpRequestException _errorHttp)
+            {
+                Debug.WriteLine($"HTTP Request Exception: {ex.Message}");
+                if (ex.InnerException != null)
+                {
+                    Debug.WriteLine($"Inner Exception: {ex.InnerException.Message}");
+                }
+            }
+            else
+            {
+                Debug.WriteLine($"Unexpected error: {ex.Message}");
+            }
+        }
+    }
+
+
+    #endregion
 
 }

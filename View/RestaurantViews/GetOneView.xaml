@@ -4,13 +4,15 @@
              x:Class="FRONTEND_QuickAppHero.View.RestaurantViews.GetOneView"
              xmlns:viewModel="clr-namespace:FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels"
              x:DataType="viewModel:RestaurantByIdDetailViewModel"
-             Title="{Binding Restaurant.Name}">
+             Title="Back to list">
+    <ContentPage.BindingContext>
+        <viewModel:GetViewModel/>
+    </ContentPage.BindingContext>
 
-    
 
     <VerticalStackLayout>
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
-            <Label Text="{Binding Restaurant.Name}" 
+            <Label Text="What do you want to handle?" 
                    FontSize="28" 
                    FontAttributes="Bold" 
                    HorizontalOptions="Center"
@@ -21,8 +23,36 @@
                     CornerRadius="20"
                     BackgroundColor="{AppThemeBinding Light=#f0f0f0, Dark=#3C3C3C}"
                     ImageSource="arrow_back.png"
-                    Command="{Binding NavigateToHomeCommand}"/>
+                    />
+        
         </Grid>
+
+
+        <!-- Dialog Overlay-->
+        <ContentView IsVisible="{Binding DialogIsOpen}">
+            <ContentView.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding SwitchDialogCommand}"/>
+            </ContentView.GestureRecognizers>
+
+            <Grid BackgroundColor="#C0000000">
+                <Frame VerticalOptions="Center" HorizontalOptions="Center" 
+                       Padding="20" BackgroundColor="White">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer />
+                    </Frame.GestureRecognizers>
+
+                    <StackLayout Spacing="15">
+                        <Label Text="Form Dialog" FontSize="18" FontAttributes="Bold"/>
+                        <Entry Placeholder="Name" Text="{Binding NewName}"/>
+                        <Entry Placeholder="Tables quantity" Text="{Binding NewTables_qnt}" Keyboard="Numeric" />
+                        <!--add command-->
+                        <Button Text="Invia" Command="{Binding EditRestaurantCommand}"/>
+                        <Button Text="Chiudi" Command="{Binding SwitchDialogCommand}"/>
+                    </StackLayout>
+                </Frame>
+            </Grid>
+        </ContentView>
+
         <ScrollView>
             <VerticalStackLayout Spacing="20" Padding="20">
                 <Frame BorderColor="{AppThemeBinding Light=LightGray, Dark=DarkGray}" 
@@ -32,20 +62,24 @@
                     <Grid ColumnDefinitions="*, Auto" ColumnSpacing="15">
                         <VerticalStackLayout Grid.Column="0" Spacing="10">
                             <Label Text="{Binding Restaurant.Name}" FontSize="20" FontAttributes="Bold"/>
-                            <Label Text="{Binding Restaurant.TableQuantity, StringFormat='Numero tavoli: {0}'}" FontSize="16"/>
+                            <Label Text="{Binding Restaurant.TableQuantity, StringFormat='Tables: X {0}'}" FontSize="16"/>
                         </VerticalStackLayout>
+                        
                         
                         
                         <!-- Add Command -->
                         <Button Grid.Column="1" 
-                                WidthRequest="40" 
-                                HeightRequest="40" 
+                                WidthRequest="30" 
+                                HeightRequest="30" 
                                 CornerRadius="20"
                                 BackgroundColor="{AppThemeBinding Light=#f0f0f0, Dark=#3C3C3C}"
-                                ImageSource="pencil.png"
+                                ImageSource="pencil.jpg"
+                                Command="{Binding SwitchDialogCommand}"
                               />
                     </Grid>
                 </Frame>
+
+                
 
                 <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
                     
@@ -69,6 +103,9 @@
                     
                 </Grid>
             </VerticalStackLayout>
+            
+            
+            
         </ScrollView>
     </VerticalStackLayout>
     <ContentPage.Resources>
