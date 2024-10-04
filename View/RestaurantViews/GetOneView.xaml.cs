@@ -5,6 +5,7 @@ namespace FRONTEND_QuickAppHero.View.RestaurantViews;
 public partial class GetOneView : ContentPage
 {
     
+
     public GetOneView(RestaurantByIdDetailViewModel vm)
 	{
 		InitializeComponent();
