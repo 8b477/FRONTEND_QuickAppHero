@@ -12,5 +12,6 @@ namespace FRONTEND_QuickAppHero.Models.DTO.ProductDtos
         public string ProductName { get; set; }
         public string ProductDescription { get; set; }
         public double ProductPrice { get; set; }
+        public int Restaurant_ID { get; set; }
     }
 }

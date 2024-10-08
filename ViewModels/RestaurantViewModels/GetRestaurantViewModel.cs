@@ -1,0 +1,99 @@
+using System;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using FRONTEND_QuickAppHero.Models.DTO.RestaurantDto;
+using FRONTEND_QuickAppHero.Models.Repository;
+using FRONTEND_QuickAppHero.View.RestaurantViews;
+
+namespace FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels;
+
+public partial class GetRestaurantViewModel : ObservableObject
+{
+
+    #region Private Variables
+
+    [ObservableProperty]
+    private List<GetAllRestaurantsDto> _restaurants;
+
+    [ObservableProperty]
+    private bool _dialogIsOpen = false;
+
+    #endregion
+
+
+    #region DI
+
+
+    private readonly RestaurantRepository _repository;
+
+
+    public GetRestaurantViewModel()
+    {
+        _repository = new RestaurantRepository();
+    }
+
+    #endregion
+
+
+    #region GetAllMethod
+
+
+
+    [RelayCommand]
+    public async Task GetAllRestaurantAsync()
+    {
+        try
+        {
+
+            Restaurants = await _repository.GetAllRestaurantsAsync();
+        }
+        catch (Exception ex)
+        {
+
+            System.Diagnostics.Debug.WriteLine($"Error loading restaurants: {ex.Message}");
+        }
+    }
+
+    #endregion
+
+
+    #region GetByIdMethod
+
+    [RelayCommand]
+    public async Task GetRestoById(GetAllRestaurantsDto dto)
+    {
+        await Shell.Current.GoToAsync($"{nameof(GetOneView)}?id={dto.Id}");
+    }
+    #endregion
+
+
+
+    #region Navigation Methods
+    [RelayCommand]
+    private async Task NavigateToAddResto()
+    {
+        await Shell.Current.GoToAsync($"{nameof(AddRestaurantView)}");
+    }
+
+
+    [RelayCommand]
+    private async Task NavigateToSelectedResto()
+    {
+        await Shell.Current.GoToAsync($"{nameof(GetOneView)}");
+    }
+    
+    [RelayCommand]
+    private async Task NavigateToHome()
+    {
+        await Shell.Current.GoToAsync($"{nameof(GetRestaurantView)}");
+    }
+
+  
+  
+
+    #endregion
+
+
+
+
+}
