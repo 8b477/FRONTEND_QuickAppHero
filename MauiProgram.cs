@@ -32,9 +32,6 @@ namespace FRONTEND_QuickAppHero
             builder.Services.AddSingleton<StaffRepository>();
             builder.Services.AddTransient<LoginViewModel>();
             builder.Services.AddTransient<LoginPageView>();
-            builder.Services.AddTransient<AddViewModel>();
-            builder.Services.AddTransient<GetViewModel>();
-            builder.Services.AddTransient<GetView>();
             builder.Services.AddTransient<AddRestaurantViewModel>();
             builder.Services.AddTransient<GetRestaurantViewModel>();
             builder.Services.AddTransient<GetRestaurantView>();
