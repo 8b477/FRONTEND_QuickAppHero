@@ -3,7 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace FRONTEND_QuickAppHero.ViewModels.OwnerViewModels;
 
-public class UpdateViewModel : ObservableObject
+public class UpdateOwnerViewModel : ObservableObject
 {
 
 }
