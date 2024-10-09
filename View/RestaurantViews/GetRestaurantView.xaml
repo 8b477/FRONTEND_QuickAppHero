@@ -7,7 +7,13 @@
     <ContentPage.BindingContext>
         <vm:GetRestaurantViewModel/>
     </ContentPage.BindingContext>
+
+
+
     <Grid RowDefinitions="Auto,Auto,*" Padding="10">
+        
+    <ActivityIndicator Grid.Row="2" IsVisible="{Binding IsLoading}" IsRunning="{Binding IsLoading}" />
+        
         <!-- Title -->
         <Label Grid.Row="0" 
                Text="List of restaurants"
