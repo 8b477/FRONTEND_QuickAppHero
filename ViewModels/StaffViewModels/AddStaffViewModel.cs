@@ -3,7 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace FRONTEND_QuickAppHero.ViewModels.StaffViewModels;
 
-public class GetViewModel : ObservableObject
+public class AddStaffViewModel : ObservableObject
 {
 
 }

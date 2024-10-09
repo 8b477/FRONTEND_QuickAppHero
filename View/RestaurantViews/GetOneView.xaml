@@ -5,9 +5,7 @@
              xmlns:viewModel="clr-namespace:FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels"
              x:DataType="viewModel:RestaurantByIdDetailViewModel"
              Title="Back to list">
-    <ContentPage.BindingContext>
-        <viewModel:GetViewModel/>
-    </ContentPage.BindingContext>
+    
 
 
     <VerticalStackLayout>
@@ -28,7 +26,7 @@
         </Grid>
 
 
-        <!-- Dialog Overlay-->
+        <!-- ////////////////////////////Dialog Overlay//////////////////////////////////////-->
         <ContentView IsVisible="{Binding DialogIsOpen}">
             <ContentView.GestureRecognizers>
                 <TapGestureRecognizer Command="{Binding SwitchDialogCommand}"/>
@@ -52,7 +50,8 @@
                 </Frame>
             </Grid>
         </ContentView>
-
+        <!--/////////////////////////////////////////////////////////////////////////////////////////-->
+        
         <ScrollView>
             <VerticalStackLayout Spacing="20" Padding="20">
                 <Frame BorderColor="{AppThemeBinding Light=LightGray, Dark=DarkGray}" 
@@ -87,8 +86,15 @@
                     <!-- Add Command -->
                     <Button Grid.Column="0" Text="Staff" 
                             
-                            Style="{StaticResource ActionButtonStyle}"/>
-                    
+                            Style="{StaticResource ActionButtonStyle}"
+                            
+                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:RestaurantByIdDetailViewModel}}, Path=GetStaffsCommand}"
+                            CommandParameter="{Binding Restaurant}"
+                            />
+                            
+                            
+                            
+                        
                     
                     <!-- Add Command -->
                     <Button Grid.Column="1" Text="Menu" 

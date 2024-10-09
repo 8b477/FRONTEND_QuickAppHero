@@ -78,7 +78,12 @@
 	  <Folder Include="ViewModels/OrderViewModels/" />
 	  <Folder Include="ViewModels/OwnerViewModels/" />
 	  <Folder Include="ViewModels/ProductViewModels/" />
-	  <Folder Include="ViewModels/StaffViewModels/" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Compile Update="View\StaffViews\GetStaffView.xaml.cs">
+	    <DependentUpon>GetStaffView.xaml</DependentUpon>
+	  </Compile>
 	</ItemGroup>
 
 	<ItemGroup>
