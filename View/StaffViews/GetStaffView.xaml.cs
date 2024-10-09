@@ -7,8 +7,8 @@ namespace FRONTEND_QuickAppHero.View.StaffViews;
 public partial class GetStaffView : ContentPage
 {
     public GetStaffView(GetStaffViewModel vm)
-	{
-		InitializeComponent();
+    {
+        InitializeComponent();
         BindingContext = vm;
-   }
+    }
 }

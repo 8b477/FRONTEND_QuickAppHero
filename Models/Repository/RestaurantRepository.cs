@@ -1,5 +1,5 @@
 using FRONTEND_QuickAppHero.Models.DTO.RestaurantDto;
-using System;
+
 using System.Diagnostics;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
@@ -26,7 +26,7 @@ public class RestaurantRepository
         HttpClientHandler insecureHandler = GetSSLForDebugMod();
         _httpClient = new HttpClient(insecureHandler);
 #else
-            _client = new HttpClient();
+        _client = new HttpClient();
 #endif
         _serializerOptions = new JsonSerializerOptions
         {
@@ -64,7 +64,7 @@ public class RestaurantRepository
                 new AuthenticationHeaderValue("Bearer", token);
             //---------------------------------------------
 
-            HttpResponseMessage response = await _httpClient.GetAsync("https://10.0.2.2:7187/api/Restaurant" );
+            HttpResponseMessage response = await _httpClient.GetAsync("https://10.0.2.2:7187/api/Restaurant");
             if (response.IsSuccessStatusCode)
             {
                 string content = await response.Content.ReadAsStringAsync();
@@ -86,7 +86,7 @@ public class RestaurantRepository
                 Debug.WriteLine($"Unexpected error: {ex.Message}");
             }
         }
-        return restaurants; 
+        return restaurants;
     }
     #endregion
 
@@ -152,7 +152,7 @@ public class RestaurantRepository
             var token = await SecureStorage.GetAsync("token");
             _httpClient.DefaultRequestHeaders.Authorization =
                 new AuthenticationHeaderValue("Bearer", token);
-        //---------------------------------------------
+            //---------------------------------------------
             JsonContent jsonContent = JsonContent.Create(dto);
             HttpResponseMessage response = await _httpClient.PostAsync("https://10.0.2.2:7187/api/Restaurant", jsonContent);
         }
@@ -172,7 +172,7 @@ public class RestaurantRepository
                 Debug.WriteLine($"Unexpected error: {ex.Message}");
             }
         }
-        
+
 
     }
 

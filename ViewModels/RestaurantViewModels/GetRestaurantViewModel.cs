@@ -1,9 +1,8 @@
-using System;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+
 using FRONTEND_QuickAppHero.Models.DTO.RestaurantDto;
 using FRONTEND_QuickAppHero.Models.Repository;
-using FRONTEND_QuickAppHero.View.RestaurantViews;
 
 namespace FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels;
 
@@ -21,35 +20,28 @@ public partial class GetRestaurantViewModel : ObservableObject
     #endregion
 
 
+
     #region DI
-
-
     private readonly RestaurantRepository _repository;
-
 
     public GetRestaurantViewModel()
     {
         _repository = new RestaurantRepository();
     }
-
     #endregion
 
 
+
     #region GetAllMethod
-
-
-
     [RelayCommand]
     public async Task GetAllRestaurantAsync()
     {
         try
         {
-
             Restaurants = await _repository.GetAllRestaurantsAsync();
         }
         catch (Exception ex)
         {
-
             System.Diagnostics.Debug.WriteLine($"Error loading restaurants: {ex.Message}");
         }
     }
@@ -57,12 +49,12 @@ public partial class GetRestaurantViewModel : ObservableObject
     #endregion
 
 
-    #region GetByIdMethod
 
+    #region GetByIdMethod
     [RelayCommand]
     public async Task GetRestoById(GetAllRestaurantsDto dto)
     {
-        await Shell.Current.GoToAsync($"restaurantDetail?id={dto.Id}");
+        await Shell.Current.GoToAsync($"restaurant/detail?id={dto.Id}");
     }
     #endregion
 
@@ -72,28 +64,9 @@ public partial class GetRestaurantViewModel : ObservableObject
     [RelayCommand]
     private async Task NavigateToAddResto()
     {
-        await Shell.Current.GoToAsync($"{nameof(AddRestaurantView)}");
+        await Shell.Current.GoToAsync($"restaurant/add");
     }
-
-
-    [RelayCommand]
-    private async Task NavigateToSelectedResto()
-    {
-        await Shell.Current.GoToAsync($"{nameof(GetOneView)}");
-    }
-    
-    [RelayCommand]
-    private async Task NavigateToHome()
-    {
-        await Shell.Current.GoToAsync($"{nameof(GetRestaurantView)}");
-    }
-
-  
-  
-
     #endregion
-
-
 
 
 }

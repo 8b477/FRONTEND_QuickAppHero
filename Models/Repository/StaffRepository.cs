@@ -1,5 +1,5 @@
 using FRONTEND_QuickAppHero.Models.DTO.StaffDtos;
-using System;
+
 using System.Diagnostics;
 using System.Net.Http.Headers;
 using System.Text.Json;
@@ -22,7 +22,7 @@ public class StaffRepository
         HttpClientHandler insecureHandler = GetSSLForDebugMod();
         _httpClient = new HttpClient(insecureHandler);
 #else
-            _client = new HttpClient();
+        _client = new HttpClient();
 #endif
         _serializerOptions = new JsonSerializerOptions
         {

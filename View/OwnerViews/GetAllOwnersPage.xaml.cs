@@ -4,9 +4,9 @@ namespace FRONTEND_QuickAppHero.View.OwnerViews;
 
 public partial class GetAllOwnersPage : ContentPage
 {
-	public GetAllOwnersPage()
-	{
-		InitializeComponent();
+    public GetAllOwnersPage()
+    {
+        InitializeComponent();
 
         BindingContext = new OwnerViewModel();
 
@@ -17,5 +17,5 @@ public partial class GetAllOwnersPage : ContentPage
         }
     }
 
-    
+
 }

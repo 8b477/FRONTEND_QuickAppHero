@@ -1,16 +1,10 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using FRONTEND_QuickAppHero.Models.DTO.ProductDtos;
+
 using FRONTEND_QuickAppHero.Models.DTO.RestaurantDto;
-using FRONTEND_QuickAppHero.Models.DTO.StaffDtos;
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.Services;
 using FRONTEND_QuickAppHero.View.ProductViews;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels
 {
@@ -20,7 +14,6 @@ namespace FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels
         private readonly RestaurantRepository _repository;
         private readonly DialogService _dialogService;
 
-        // public RestaurantByIdDetailViewModel(INavigation navigation)
         public RestaurantByIdDetailViewModel()
         {
             _repository = new RestaurantRepository();
@@ -85,30 +78,27 @@ namespace FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels
         [RelayCommand]
         public async Task NavigateToHome()
         {
-            // await Shell.Current.GoToAsync("///GetView");
-            await Shell.Current.GoToAsync($"{nameof(GetRestaurantViewModel)}");
+            await Shell.Current.GoToAsync("restaurants");
         }
 
         [RelayCommand]
         private async Task GetStaffs(GetOneCompleteDto dto)
         {
-            await Shell.Current.GoToAsync($"staffList?id={dto.Id}");
+            await Shell.Current.GoToAsync($"restaurant/staffs?id={dto.Id}");
         }
 
 
         public async Task NavigateToProducts()
         {
-            // await _navigation.PushAsync(new );
             try
             {
-                await Shell.Current.GoToAsync($"{nameof(GetProductsView)}?id={RestaurantId}");
+                await Shell.Current.GoToAsync($"restaurant/product?id={RestaurantId}");
 
             }
             catch (System.Exception ex)
             {
                 var msg = ex;
                 throw new Exception(ex.Message);
-
             }
         }
 

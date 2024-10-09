@@ -12,27 +12,34 @@ namespace FRONTEND_QuickAppHero
             InitializeComponent();
 
             // Enregistrez vos routes ici
-            Routing.RegisterRoute(nameof(ProfilPageView), typeof(ProfilPageView));
-            Routing.RegisterRoute(nameof(SettingPageView), typeof(SettingPageView));
-            Routing.RegisterRoute("restaurantDetail", typeof(GetOneView));
-            Routing.RegisterRoute("staffList", typeof(GetStaffView));
+
+
+            //Route qui correspondent au menu principal visible en bas après une connection réussi.
+            Routing.RegisterRoute("profil", typeof(ProfilPageView));
+            Routing.RegisterRoute("setting", typeof(SettingPageView));
+            Routing.RegisterRoute("restaurants", typeof(GetRestaurantView));
+
 
             //Restaurants views
-            Routing.RegisterRoute(nameof(GetRestaurantView), typeof(GetRestaurantView));
+            Routing.RegisterRoute("restaurant/detail", typeof(GetOneView));
+            Routing.RegisterRoute("restaurant/staffs", typeof(GetStaffView));
+            Routing.RegisterRoute("restaurant/add", typeof(AddRestaurantView));
+
 
             //Products Views
-            Routing.RegisterRoute(nameof(GetProductsView), typeof(GetProductsView));
-            // Routing.RegisterRoute("/getProductsView", typeof(GetProductsView));
+            Routing.RegisterRoute("restaurant/product", typeof(GetProductsView));
 
-            // Charge la page 'GetAllRestaurant'
+
+            // Charge la page 'GetAllRestaurant' par défault quand le user est authentifier
             Loaded += AppShell_Loaded;
         }
 
+        // Méthode lié à la redirection automatique du user authentifier sur le 'Home' qui correspond à la View GetRestaurantView.xaml
         private async void AppShell_Loaded(object sender, EventArgs e)
         {
             await Dispatcher.DispatchAsync(async () =>
             {
-                await GoToAsync($"{nameof(GetRestaurantView)}");
+                await GoToAsync("restaurants");
             });
         }
     }

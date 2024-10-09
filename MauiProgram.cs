@@ -1,16 +1,17 @@
-﻿using Microsoft.Extensions.Logging;
-using DotNet.Meteor.HotReload.Plugin;
+﻿using DotNet.Meteor.HotReload.Plugin;
 
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.Services;
-using FRONTEND_QuickAppHero.ViewModels.LoginViewModel;
 using FRONTEND_QuickAppHero.View.LoginPageView;
+using FRONTEND_QuickAppHero.View.ProductViews;
 using FRONTEND_QuickAppHero.View.RestaurantViews;
+using FRONTEND_QuickAppHero.View.StaffViews;
+using FRONTEND_QuickAppHero.ViewModels.LoginViewModel;
+using FRONTEND_QuickAppHero.ViewModels.ProductViewModels;
 using FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels;
 using FRONTEND_QuickAppHero.ViewModels.StaffViewModels;
-using FRONTEND_QuickAppHero.View.StaffViews;
-using FRONTEND_QuickAppHero.View.ProductViews;
-using FRONTEND_QuickAppHero.ViewModels.ProductViewModels;
+
+using Microsoft.Extensions.Logging;
 
 
 namespace FRONTEND_QuickAppHero
@@ -45,7 +46,7 @@ namespace FRONTEND_QuickAppHero
             builder.Services.AddSingleton<LoginRepository>();
             builder.Services.AddTransient<LoginViewModel>();
             builder.Services.AddTransient<LoginPageView>();
-            
+
             // Products
             builder.Services.AddSingleton<GetProductsView>();
             builder.Services.AddSingleton<GetProductsViewModel>();

@@ -1,9 +1,4 @@
 ﻿using FRONTEND_QuickAppHero.Models.Enumerations;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace FRONTEND_QuickAppHero.Models.DTO.StaffDtos
 {

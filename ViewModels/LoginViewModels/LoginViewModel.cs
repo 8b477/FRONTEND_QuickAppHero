@@ -4,7 +4,6 @@ using CommunityToolkit.Mvvm.Input;
 using FRONTEND_QuickAppHero.Models.DTO;
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.Services;
-using FRONTEND_QuickAppHero.View.RestaurantViews;
 
 namespace FRONTEND_QuickAppHero.ViewModels.LoginViewModel;
 
@@ -61,7 +60,7 @@ public partial class LoginViewModel : ObservableObject
         {
             await SecureStorage.SetAsync("token", responseAPI?.Token);
         }
-        
+
 
 
         if (responseAPI is null)

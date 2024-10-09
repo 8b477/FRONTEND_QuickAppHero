@@ -1,25 +1,18 @@
-using System;
-using System.Diagnostics;
-using System.Net.Http.Json;
-using System.Net.Http;
-using System.Xml.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+
+using FRONTEND_QuickAppHero.Models.DTO.RestaurantDto;
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.Services;
-using FRONTEND_QuickAppHero.Models.DTO.RestaurantDto;
-using System.Security.Cryptography.X509Certificates;
 
 namespace FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels;
 
 public partial class AddRestaurantViewModel : ObservableObject
 {
 
-    
-
     #region DI
     private readonly RestaurantRepository _repository;
-	private readonly DialogService _dialogService;
+    private readonly DialogService _dialogService;
 
     public AddRestaurantViewModel()
     {
@@ -27,8 +20,6 @@ public partial class AddRestaurantViewModel : ObservableObject
         _dialogService = new DialogService();
     }
     #endregion
-
-
 
 
 
@@ -42,6 +33,8 @@ public partial class AddRestaurantViewModel : ObservableObject
 
     #endregion
 
+
+
     #region AddMethod
 
 
@@ -53,10 +46,10 @@ public partial class AddRestaurantViewModel : ObservableObject
         {
             await _dialogService.DisplayAlert("Nom ou quantit� de tables invalide",
                 "Veuillez introduire une quantit� de table superieure a 0 et un nom de restaurant.", "OK");
-            
+
         }
 
-        AddRestaurantDto dto = new AddRestaurantDto 
+        AddRestaurantDto dto = new AddRestaurantDto
         {
             Name = NewName,
             Tables_qnt = NewTables_qnt
@@ -65,12 +58,11 @@ public partial class AddRestaurantViewModel : ObservableObject
 
         await _repository.AddRestaurant(dto);
         await _dialogService.DisplayAlert("Success", "Le restaurant as bien �t� enrengistr�", "ok");
-        await Shell.Current.GoToAsync("///GetView");
+        await Shell.Current.GoToAsync("restaurants");
 
     }
 
     #endregion
-
 
 
 }

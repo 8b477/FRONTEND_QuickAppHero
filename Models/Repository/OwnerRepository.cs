@@ -1,12 +1,7 @@
 ﻿using FRONTEND_QuickAppHero.Models.DTO.OwnerDtos;
-using System;
-using System.Collections.Generic;
+
 using System.Diagnostics;
-using System.Linq;
-using System.Net.Http.Json;
-using System.Text;
 using System.Text.Json;
-using System.Threading.Tasks;
 
 
 namespace FRONTEND_QuickAppHero.Models.Repository
@@ -59,7 +54,7 @@ namespace FRONTEND_QuickAppHero.Models.Repository
                 if (response.IsSuccessStatusCode)
                 {
                     string content = await response.Content.ReadAsStringAsync();
-                    ownerList = JsonSerializer.Deserialize<List<GetAllOwnerDto>>(content, _serializerOptions); 
+                    ownerList = JsonSerializer.Deserialize<List<GetAllOwnerDto>>(content, _serializerOptions);
                 }
             }
             catch (Exception ex)
