@@ -30,13 +30,8 @@
     <ShellContent
         ContentTemplate="{DataTemplate home:AddRestaurantView}"
         Route="AddRestaurantView"/>
-    
+
     <ShellContent
         ContentTemplate="{DataTemplate home:GetOneView}"
-        Route="GetOneResto"
-                  
-    <!-- <ShellContent
-        ContentTemplate="{DataTemplate products:GetProductsView}"
-        Route="GetProductsView
-
+        Route="GetOneResto"/>
 </Shell>
