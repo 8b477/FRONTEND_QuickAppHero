@@ -72,6 +72,18 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Folder Include="View/CategoryViews/" />
+	  <Folder Include="View/OrderViews/" />
+	  <Folder Include="View/ProductViews/" />
+	  <Folder Include="ViewModels/OrderViewModels/" />
+	  <Folder Include="ViewModels/OwnerViewModels/" />
+	  <Folder Include="ViewModels/ProductViewModels/" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Compile Update="View\StaffViews\GetStaffView.xaml.cs">
+	    <DependentUpon>GetStaffView.xaml</DependentUpon>
+	  </Compile>
 	  <Compile Update="View/CategoryViews/AddCategoryView.xaml.cs">
 	    <DependentUpon>AddCategoryView.xaml</DependentUpon>
 	  </Compile>

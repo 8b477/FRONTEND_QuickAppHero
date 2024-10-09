@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using FRONTEND_QuickAppHero.Models.DTO.ProductDtos;
 using FRONTEND_QuickAppHero.Models.DTO.RestaurantDto;
+using FRONTEND_QuickAppHero.Models.DTO.StaffDtos;
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.Services;
 using FRONTEND_QuickAppHero.View.ProductViews;
@@ -89,6 +90,12 @@ namespace FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels
         }
 
         [RelayCommand]
+        private async Task GetStaffs(GetOneCompleteDto dto)
+        {
+            await Shell.Current.GoToAsync($"staffList?id={dto.Id}");
+        }
+
+
         public async Task NavigateToProducts()
         {
             // await _navigation.PushAsync(new );

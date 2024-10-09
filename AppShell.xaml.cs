@@ -1,8 +1,8 @@
-﻿using FRONTEND_QuickAppHero.View.ProductViews;
+using FRONTEND_QuickAppHero.View.ProductViews;
 using FRONTEND_QuickAppHero.View.ProfilPageView;
 using FRONTEND_QuickAppHero.View.RestaurantViews;
 using FRONTEND_QuickAppHero.View.SettingPageView;
-
+using FRONTEND_QuickAppHero.View.StaffViews;
 namespace FRONTEND_QuickAppHero
 {
     public partial class AppShell : Shell
@@ -14,10 +14,11 @@ namespace FRONTEND_QuickAppHero
             // Enregistrez vos routes ici
             Routing.RegisterRoute(nameof(ProfilPageView), typeof(ProfilPageView));
             Routing.RegisterRoute(nameof(SettingPageView), typeof(SettingPageView));
+            Routing.RegisterRoute("restaurantDetail", typeof(GetOneView));
+            Routing.RegisterRoute("staffList", typeof(GetStaffView));
 
             //Restaurants views
             Routing.RegisterRoute(nameof(GetRestaurantView), typeof(GetRestaurantView));
-            Routing.RegisterRoute(nameof(GetOneView), typeof(GetOneView));
 
             //Products Views
             Routing.RegisterRoute(nameof(GetProductsView), typeof(GetProductsView));
