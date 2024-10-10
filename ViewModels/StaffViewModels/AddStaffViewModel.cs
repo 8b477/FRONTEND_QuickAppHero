@@ -1,6 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace FRONTEND_QuickAppHero.ViewModels.StaffViewModels;
+namespace FRONTEND_QuickAppHero.ViewModels;
 
 public class AddStaffViewModel : ObservableObject
 {

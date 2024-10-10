@@ -4,10 +4,10 @@ using CommunityToolkit.Mvvm.Input;
 using FRONTEND_QuickAppHero.Models.DTO.RestaurantDto;
 using FRONTEND_QuickAppHero.Models.Repository;
 
-using System.Collections.ObjectModel;
+using FRONTEND_QuickAppHero.View;
 
-namespace FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels;
 
+namespace FRONTEND_QuickAppHero.ViewModels;
 public partial class GetRestaurantViewModel : ObservableObject
 {
     #region Private Variables
@@ -19,6 +19,10 @@ public partial class GetRestaurantViewModel : ObservableObject
 
     [ObservableProperty]
     private bool _dialogIsOpen = false;
+
+    [ObservableProperty]
+    private bool _restaurantId;
+
     #endregion
 
     #region DI
@@ -28,10 +32,18 @@ public partial class GetRestaurantViewModel : ObservableObject
     public GetRestaurantViewModel()
     {
         _repository = new RestaurantRepository();
+
+    }
+
+    #endregion
+
+
+    #region GetAllMethod
         Restaurants = new ObservableCollection<GetAllRestaurantsDto>();
-        // Chargement initial des données
+        // Chargement initial des donnÃ©es
         Task.Run(LoadRestaurantsAsync);
     }
+
 
     [RelayCommand]
     private async Task LoadRestaurantsAsync()
@@ -40,6 +52,7 @@ public partial class GetRestaurantViewModel : ObservableObject
 
         try
         {
+            Restaurants = await _repository.GetAllRestaurantsAsync();
             IsLoading = true;
             var restaurants = await _repository.GetAllRestaurantsAsync();
             Restaurants.Clear();
@@ -51,7 +64,7 @@ public partial class GetRestaurantViewModel : ObservableObject
         catch (Exception ex)
         {
             System.Diagnostics.Debug.WriteLine($"Error loading restaurants: {ex.Message}");
-            // Vous pourriez ajouter ici une logique pour afficher une erreur à l'utilisateur
+            // Vous pourriez ajouter ici une logique pour afficher une erreur Ã  l'utilisateur
         }
         finally
         {
@@ -63,6 +76,7 @@ public partial class GetRestaurantViewModel : ObservableObject
     [RelayCommand]
     public async Task GetRestoById(GetAllRestaurantsDto dto)
     {
+        await Shell.Current.GoToAsync($"restaurantDetail?id={dto.Id}");
         await Shell.Current.GoToAsync($"restaurant/detail?id={dto.Id}");
     }
     #endregion
@@ -71,7 +85,20 @@ public partial class GetRestaurantViewModel : ObservableObject
     [RelayCommand]
     private async Task NavigateToAddResto()
     {
-        await Shell.Current.GoToAsync($"restaurant/add");
+        await Shell.Current.GoToAsync($"{nameof(AddRestaurantView)}");
+    }
+
+    [RelayCommand]
+    private async Task NavigateToSelectedResto()
+    {
+        await Shell.Current.GoToAsync($"{nameof(GetOneView)}");
+    }
+
+    [RelayCommand]
+    private async Task NavigateToHome()
+    {
+        await Shell.Current.GoToAsync($"{nameof(GetRestaurantView)}");
     }
     #endregion
 }
+

@@ -1,4 +1,4 @@
-namespace FRONTEND_QuickAppHero.View.RestaurantViews;
+namespace FRONTEND_QuickAppHero.View;
 
 public partial class UpdateRestaurantView : ContentPage
 {

@@ -3,28 +3,23 @@
     x:Class="FRONTEND_QuickAppHero.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:home="clr-namespace:FRONTEND_QuickAppHero.View.RestaurantViews"
-    xmlns:profil="clr-namespace:FRONTEND_QuickAppHero.View.ProfilPageView"
-    xmlns:setting="clr-namespace:FRONTEND_QuickAppHero.View.SettingPageView"
-    xmlns:products="clr-namespace:FRONTEND_QuickAppHero.View.ProductViews"
-    Title="FRONTEND_QuickAppHero">
-    <TabBar>
+    xmlns:pages="clr-namespace:FRONTEND_QuickAppHero.View"
+    Title="FRONTEND_QuickAppHero"
+    Shell.FlyoutBehavior="Disabled">
+    <TabBar CurrentItem="{x:Reference DefaultPage}">
         <Tab Title="Profil" Icon="profil.png">
-            <ShellContent
-                ContentTemplate="{DataTemplate profil:ProfilPageView}"
-                Route="ProfilPageView" />
+            <ShellContent ContentTemplate="{DataTemplate pages:ProfilPageView}" Route="profile" />
         </Tab>
-        <Tab Title="Home" Icon="home.png">
-            <ShellContent
-                ContentTemplate="{DataTemplate home:GetRestaurantView}"
-                Route="GetRestaurantView" />
+
+        <Tab
+            x:Name="DefaultPage"
+            Title="Home"
+            Icon="home.png">
+            <ShellContent ContentTemplate="{DataTemplate pages:GetRestaurantView}" Route="home" />
         </Tab>
 
         <Tab Title="Setting" Icon="setting.png">
-            <ShellContent
-                ContentTemplate="{DataTemplate setting:SettingPageView}"
-                Route="SettingPageView" />
+            <ShellContent ContentTemplate="{DataTemplate pages:SettingPageView}" Route="setting" />
         </Tab>
     </TabBar>
-
 </Shell>

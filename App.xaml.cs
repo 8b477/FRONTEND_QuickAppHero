@@ -1,4 +1,4 @@
-using FRONTEND_QuickAppHero.View.LoginPageView;
+using FRONTEND_QuickAppHero.View;
 
 namespace FRONTEND_QuickAppHero
 {

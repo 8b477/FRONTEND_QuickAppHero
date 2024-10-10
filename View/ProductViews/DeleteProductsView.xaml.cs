@@ -1,4 +1,4 @@
-namespace FRONTEND_QuickAppHero.View.ProductViews;
+namespace FRONTEND_QuickAppHero.View;
 
 public partial class DeleteProductsView : ContentPage
 {

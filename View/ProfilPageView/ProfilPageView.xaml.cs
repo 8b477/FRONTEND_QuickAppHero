@@ -1,4 +1,4 @@
-namespace FRONTEND_QuickAppHero.View.ProfilPageView;
+namespace FRONTEND_QuickAppHero.View;
 
 public partial class ProfilPageView : ContentPage
 {

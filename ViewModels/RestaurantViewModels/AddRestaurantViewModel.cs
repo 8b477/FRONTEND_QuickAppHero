@@ -5,7 +5,7 @@ using FRONTEND_QuickAppHero.Models.DTO.RestaurantDto;
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.Services;
 
-namespace FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels;
+namespace FRONTEND_QuickAppHero.ViewModels;
 
 public partial class AddRestaurantViewModel : ObservableObject
 {

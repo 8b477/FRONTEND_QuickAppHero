@@ -4,7 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using FRONTEND_QuickAppHero.Models.DTO.OwnerDtos;
 using FRONTEND_QuickAppHero.Models.Repository;
 
-namespace FRONTEND_QuickAppHero.ViewModels.OwnerViewModels
+namespace FRONTEND_QuickAppHero.ViewModels
 {
     public partial class OwnerViewModel : ObservableObject
     {

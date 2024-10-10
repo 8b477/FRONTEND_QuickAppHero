@@ -1,6 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace FRONTEND_QuickAppHero.ViewModels.CategoryViewModels;
+namespace FRONTEND_QuickAppHero.ViewModels;
 
 public class AddCategoryViewModel : ObservableObject
 {

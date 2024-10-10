@@ -1,14 +1,14 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-
 using FRONTEND_QuickAppHero.Models.DTO.RestaurantDto;
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.Services;
-using FRONTEND_QuickAppHero.View.ProductViews;
 
-namespace FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels
+
+namespace FRONTEND_QuickAppHero.ViewModels
+
 {
-    [QueryProperty(nameof(RestaurantId), "id")]
+    [QueryProperty("RestaurantId","id")]
     public partial class RestaurantByIdDetailViewModel : ObservableObject
     {
         private readonly RestaurantRepository _repository;
@@ -62,7 +62,6 @@ namespace FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels
             }
             else
             {
-
                 EditRestaurantDto dto = new EditRestaurantDto
                 {
                     Name = NewName,
@@ -76,6 +75,12 @@ namespace FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels
         }
 
         [RelayCommand]
+        public async Task NavigateToProducts()
+        {
+
+            try
+            {
+                await Shell.Current.GoToAsync($"products?id={RestaurantId}");
         public async Task NavigateToHome()
         {
             await Shell.Current.GoToAsync("restaurants");

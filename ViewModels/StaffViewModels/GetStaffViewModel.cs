@@ -1,11 +1,10 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-
 using FRONTEND_QuickAppHero.Models.DTO.StaffDtos;
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.Services;
 
-namespace FRONTEND_QuickAppHero.ViewModels.StaffViewModels
+namespace FRONTEND_QuickAppHero.ViewModels;
 {
 
     [QueryProperty("RestaurantId", "id")]

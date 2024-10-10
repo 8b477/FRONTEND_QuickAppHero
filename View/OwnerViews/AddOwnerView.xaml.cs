@@ -1,4 +1,4 @@
-namespace FRONTEND_QuickAppHero.View.OwnerViews;
+namespace FRONTEND_QuickAppHero.View;
 
 public partial class AddOwnerView : ContentPage
 {
