@@ -8,18 +8,22 @@ namespace FRONTEND_QuickAppHero
         {
             InitializeComponent();
 
-            // // Enregistrez vos routes ici
-            // Routing.RegisterRoute("profile", typeof(ProfilPageView));
-            // Routing.RegisterRoute("setting", typeof(SettingPageView));
 
-            // //Restaurants views
-            Routing.RegisterRoute("restaurantDetail", typeof(GetOneView));
+            // Routing.RegisterRoute("restaurantDetail", typeof(GetOneView));
+            // Routing.RegisterRoute("staffList", typeof(GetStaffView));
+            //Route qui correspondent au menu principal visible en bas après une connection réussi.
+          
+
+            //Restaurants views
+            Routing.RegisterRoute("restaurant/detail", typeof(GetOneView));
+            Routing.RegisterRoute("restaurant/staffs", typeof(GetStaffView));
+            Routing.RegisterRoute("restaurant/add", typeof(AddRestaurantView));
 
             //Products Views
-
-            Routing.RegisterRoute("products", typeof(GetProductsView));
+            Routing.RegisterRoute("restaurant/product", typeof(GetProductsView));
 
             // Charge la page 'GetAllRestaurant'
+            // Charge la page 'GetAllRestaurant' par défault quand le user est authentifier
             // Loaded += AppShell_Loaded;
         }
 

@@ -4,11 +4,9 @@ using FRONTEND_QuickAppHero.Models.DTO.RestaurantDto;
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.Services;
 
-
 namespace FRONTEND_QuickAppHero.ViewModels
-
 {
-    [QueryProperty("RestaurantId","id")]
+    [QueryProperty("RestaurantId", "id")]
     public partial class RestaurantByIdDetailViewModel : ObservableObject
     {
         private readonly RestaurantRepository _repository;
@@ -43,6 +41,7 @@ namespace FRONTEND_QuickAppHero.ViewModels
         [ObservableProperty]
         private bool _dialogIsOpen = false;
 
+
         [RelayCommand]
         private async Task LoadRestaurant()
         {
@@ -51,6 +50,8 @@ namespace FRONTEND_QuickAppHero.ViewModels
             NewTables_qnt = Restaurant.TableQuantity;
         }
 
+
+
         [RelayCommand]
         private async Task EditRestaurant()
         {
@@ -58,10 +59,10 @@ namespace FRONTEND_QuickAppHero.ViewModels
             {
                 await _dialogService.DisplayAlert("Nom ou quantitè de tables invalide",
                     "Veuillez introduire une quantitè de table superieure a 0 et un nom de restaurant.", "OK");
-
             }
             else
             {
+                
                 EditRestaurantDto dto = new EditRestaurantDto
                 {
                     Name = NewName,
@@ -74,18 +75,11 @@ namespace FRONTEND_QuickAppHero.ViewModels
             }
         }
 
-        [RelayCommand]
-        public async Task NavigateToProducts()
-        {
-
-            try
-            {
-                await Shell.Current.GoToAsync($"products?id={RestaurantId}");
-        public async Task NavigateToHome()
-        {
-            await Shell.Current.GoToAsync("restaurants");
-        }
-
+        // [RelayCommand]
+        // private async Task NavigateToHome()
+        // {
+        //     await Shell.Current.GoToAsync("///GetView");
+        // }
         [RelayCommand]
         private async Task GetStaffs(GetOneCompleteDto dto)
         {
@@ -93,8 +87,10 @@ namespace FRONTEND_QuickAppHero.ViewModels
         }
 
 
+        [RelayCommand]
         public async Task NavigateToProducts()
         {
+            // await _navigation.PushAsync(new );
             try
             {
                 await Shell.Current.GoToAsync($"restaurant/product?id={RestaurantId}");
@@ -113,6 +109,6 @@ namespace FRONTEND_QuickAppHero.ViewModels
             DialogIsOpen = !DialogIsOpen;
         }
 
-
+       
     }
 }

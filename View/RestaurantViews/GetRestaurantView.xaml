@@ -3,7 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:FRONTEND_QuickAppHero.ViewModels"
              x:Class="FRONTEND_QuickAppHero.View.GetRestaurantView"
-             Title="GetRestaurantView">
+             Title="GetRestaurantView"
+             >
     <ContentPage.BindingContext>
         <vm:GetRestaurantViewModel/>
     </ContentPage.BindingContext>
@@ -12,7 +13,7 @@
 
     <Grid RowDefinitions="Auto,Auto,*" Padding="10">
         
-    <ActivityIndicator Grid.Row="2" IsVisible="{Binding IsLoading}" IsRunning="{Binding IsLoading}" />
+    <ActivityIndicator Grid.Row="2" IsVisible="True" IsRunning="{Binding IsLoading}" />
         
         <!-- Title -->
         <Label Grid.Row="0" 

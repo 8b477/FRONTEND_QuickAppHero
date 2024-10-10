@@ -4,7 +4,7 @@ using FRONTEND_QuickAppHero.Models.DTO.StaffDtos;
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.Services;
 
-namespace FRONTEND_QuickAppHero.ViewModels;
+namespace FRONTEND_QuickAppHero.ViewModels
 {
 
     [QueryProperty("RestaurantId", "id")]

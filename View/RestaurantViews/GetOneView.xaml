@@ -52,8 +52,8 @@
                 </Frame>
             </Grid>
         </ContentView>
-        <!--/////////////////////////////////////////////////////////////////////////////////////////-->
-        
+        <!--  /////////////////////////////////////////////////////////////////////////////////////////  -->
+
         <ScrollView>
             <VerticalStackLayout Padding="20" Spacing="20">
                 <Frame
@@ -89,6 +89,8 @@
                     <!--  Add Command  -->
                     <Button
                         Grid.Column="0"
+                        Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:RestaurantByIdDetailViewModel}}, Path=GetStaffsCommand}"
+                        CommandParameter="{Binding Restaurant}"
                         Style="{StaticResource ActionButtonStyle}"
                         Text="Staff" />
 
