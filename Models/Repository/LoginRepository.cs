@@ -1,8 +1,8 @@
+using FRONTEND_QuickAppHero.Models.DTO;
+
 using System.Diagnostics;
 using System.Net.Http.Json;
-using System.Text;
 using System.Text.Json;
-using FRONTEND_QuickAppHero.Models.DTO;
 
 
 namespace FRONTEND_QuickAppHero.Models.Repository;
@@ -20,7 +20,7 @@ public class LoginRepository
         HttpClientHandler insecureHandler = GetSSLForDebugMod();
         _httpClient = new HttpClient(insecureHandler);
 #else
-            _client = new HttpClient();
+        _client = new HttpClient();
 #endif
         _serializerOptions = new JsonSerializerOptions
         {

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
+
 <ContentPage
     x:Class="FRONTEND_QuickAppHero.View.GetOneView"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -9,6 +10,7 @@
     <ContentPage.BindingContext>
         <viewModel:RestaurantByIdDetailViewModel />
     </ContentPage.BindingContext>
+
     <VerticalStackLayout>
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
             <Label
@@ -18,7 +20,6 @@
                 Text="What do you want to handle?"
                 VerticalOptions="Center" />
         </Grid>
-        <!--  Dialog Overlay  -->
         <ContentView IsVisible="{Binding DialogIsOpen}">
             <ContentView.GestureRecognizers>
                 <TapGestureRecognizer Command="{Binding SwitchDialogCommand}" />
@@ -51,7 +52,8 @@
                 </Frame>
             </Grid>
         </ContentView>
-
+        <!--/////////////////////////////////////////////////////////////////////////////////////////-->
+        
         <ScrollView>
             <VerticalStackLayout Padding="20" Spacing="20">
                 <Frame
@@ -82,7 +84,6 @@
                             WidthRequest="30" />
                     </Grid>
                 </Frame>
-
                 <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
 
                     <!--  Add Command  -->
@@ -110,6 +111,7 @@
 
 
                 </Grid>
+
             </VerticalStackLayout>
         </ScrollView>
     </VerticalStackLayout>

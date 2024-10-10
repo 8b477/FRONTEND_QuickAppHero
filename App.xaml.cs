@@ -1,5 +1,3 @@
-
-
 using FRONTEND_QuickAppHero.View;
 
 namespace FRONTEND_QuickAppHero
@@ -9,7 +7,7 @@ namespace FRONTEND_QuickAppHero
         public App()
         {
             InitializeComponent();
-            MainPage = new LoginPageView();          
+            MainPage = new LoginPageView();
         }
     }
 }

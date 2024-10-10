@@ -5,15 +5,15 @@ namespace FRONTEND_QuickAppHero.View;
 
 public partial class AddRestaurantView : ContentPage
 {
-	public AddRestaurantView()
-	{
-		InitializeComponent();
+    public AddRestaurantView()
+    {
+        InitializeComponent();
 
         BindingContext = new AddRestaurantViewModel();
 
         if (BindingContext is AddRestaurantViewModel viewModel)
         {
-            
+
         }
     }
 }

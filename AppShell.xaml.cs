@@ -1,5 +1,5 @@
-﻿using FRONTEND_QuickAppHero.View;
 
+using FRONTEND_QuickAppHero.View;
 namespace FRONTEND_QuickAppHero
 {
     public partial class AppShell : Shell
@@ -34,5 +34,6 @@ namespace FRONTEND_QuickAppHero
         //         await GoToAsync("home");
         //     });
         // }
+
     }
 }

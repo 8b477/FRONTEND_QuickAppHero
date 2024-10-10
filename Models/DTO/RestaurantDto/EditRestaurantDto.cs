@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace FRONTEND_QuickAppHero.Models.DTO.RestaurantDto
+﻿namespace FRONTEND_QuickAppHero.Models.DTO.RestaurantDto
 {
     public class EditRestaurantDto
     {

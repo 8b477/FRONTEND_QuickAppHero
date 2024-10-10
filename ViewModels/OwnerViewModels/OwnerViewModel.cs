@@ -1,10 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+
 using FRONTEND_QuickAppHero.Models.DTO.OwnerDtos;
 using FRONTEND_QuickAppHero.Models.Repository;
-using System;
-using System.Collections.Generic;
-using System.Threading.Tasks;
 
 namespace FRONTEND_QuickAppHero.ViewModels
 {
@@ -12,7 +10,7 @@ namespace FRONTEND_QuickAppHero.ViewModels
     {
         private readonly OwnerRepository _repository;
 
-        
+
         [ObservableProperty]
         private List<GetAllOwnerDto> _owners;
 
@@ -26,18 +24,18 @@ namespace FRONTEND_QuickAppHero.ViewModels
             _repository = repository;
         }
 
-        
+
         [RelayCommand]
         public async Task GetAllOwnersAsync()
         {
             try
             {
-                
+
                 Owners = await _repository.GetAllOwnerAsync();
             }
             catch (Exception ex)
             {
-                
+
                 System.Diagnostics.Debug.WriteLine($"Error loading owner: {ex.Message}");
             }
         }

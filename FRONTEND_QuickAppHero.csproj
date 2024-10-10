@@ -64,14 +64,26 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2" />
 		<PackageReference Include="DotNetMeteor.HotReload.Plugin" Version="3.3.0" />
-		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
-		<PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="$(MauiVersion)" />
-		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="8.0.0" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="8.0.91" />
+		<PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="8.0.91" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="8.0.1" />
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Folder Include="View/CategoryViews/" />
+	  <Folder Include="View/OrderViews/" />
+	  <Folder Include="View/ProductViews/" />
+	  <Folder Include="ViewModels/OrderViewModels/" />
+	  <Folder Include="ViewModels/OwnerViewModels/" />
+	  <Folder Include="ViewModels/ProductViewModels/" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Compile Update="View\StaffViews\GetStaffView.xaml.cs">
+	    <DependentUpon>GetStaffView.xaml</DependentUpon>
+	  </Compile>
 	  <Compile Update="View/CategoryViews/AddCategoryView.xaml.cs">
 	    <DependentUpon>AddCategoryView.xaml</DependentUpon>
 	  </Compile>

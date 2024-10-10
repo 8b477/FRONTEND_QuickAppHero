@@ -1,6 +1,4 @@
-using System;
 using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 
 namespace FRONTEND_QuickAppHero.ViewModels;
 [QueryProperty(nameof(RestaurantId), "id")]
@@ -17,6 +15,7 @@ public partial class GetProductsViewModel : ObservableObject
     //         // LoadRestaurantCommand.Execute(null);
     //     }
     // }
+
     public GetProductsViewModel()
     {
 
