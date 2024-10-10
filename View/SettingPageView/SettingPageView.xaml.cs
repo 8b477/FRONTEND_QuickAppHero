@@ -1,4 +1,4 @@
-namespace FRONTEND_QuickAppHero.View.SettingPageView;
+namespace FRONTEND_QuickAppHero.View;
 
 public partial class SettingPageView : ContentPage
 {

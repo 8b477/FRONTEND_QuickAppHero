@@ -1,4 +1,4 @@
-namespace FRONTEND_QuickAppHero.View.Pages;
+namespace FRONTEND_QuickAppHero.View;
 
 public partial class HomePage : ContentPage
 {

@@ -1,4 +1,4 @@
-namespace FRONTEND_QuickAppHero.View.StaffViews;
+namespace FRONTEND_QuickAppHero.View;
 
 public partial class GetStaffView : ContentPage
 {

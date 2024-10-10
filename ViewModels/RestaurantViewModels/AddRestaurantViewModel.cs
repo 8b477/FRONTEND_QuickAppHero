@@ -10,7 +10,7 @@ using FRONTEND_QuickAppHero.Services;
 using FRONTEND_QuickAppHero.Models.DTO.RestaurantDto;
 using System.Security.Cryptography.X509Certificates;
 
-namespace FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels;
+namespace FRONTEND_QuickAppHero.ViewModels;
 
 public partial class AddRestaurantViewModel : ObservableObject
 {

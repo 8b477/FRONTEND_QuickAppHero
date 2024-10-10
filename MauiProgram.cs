@@ -3,12 +3,8 @@ using DotNet.Meteor.HotReload.Plugin;
 
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.Services;
-using FRONTEND_QuickAppHero.ViewModels.LoginViewModel;
-using FRONTEND_QuickAppHero.View.LoginPageView;
-using FRONTEND_QuickAppHero.View.RestaurantViews;
-using FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels;
-using FRONTEND_QuickAppHero.View.ProductViews;
-using FRONTEND_QuickAppHero.ViewModels.ProductViewModels;
+using FRONTEND_QuickAppHero.ViewModels;
+using FRONTEND_QuickAppHero.View;
 
 
 namespace FRONTEND_QuickAppHero

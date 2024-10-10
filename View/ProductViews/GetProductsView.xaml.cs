@@ -1,6 +1,6 @@
-using FRONTEND_QuickAppHero.ViewModels.ProductViewModels;
+using FRONTEND_QuickAppHero.ViewModels;
 
-namespace FRONTEND_QuickAppHero.View.ProductViews;
+namespace FRONTEND_QuickAppHero.View;
 
 public partial class GetProductsView : ContentPage
 {

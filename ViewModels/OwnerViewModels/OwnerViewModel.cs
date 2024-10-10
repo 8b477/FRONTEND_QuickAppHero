@@ -6,7 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-namespace FRONTEND_QuickAppHero.ViewModels.OwnerViewModels
+namespace FRONTEND_QuickAppHero.ViewModels
 {
     public partial class OwnerViewModel : ObservableObject
     {

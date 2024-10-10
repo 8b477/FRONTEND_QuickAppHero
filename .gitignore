@@ -12,6 +12,7 @@
 .vscode
 .DS_store
 global.json
+.meteor.config.json
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
 

@@ -1,6 +1,6 @@
-using FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels;
+using FRONTEND_QuickAppHero.ViewModels;
 
-namespace FRONTEND_QuickAppHero.View.RestaurantViews;
+namespace FRONTEND_QuickAppHero.View;
 
 public partial class GetRestaurantView : ContentPage
 {
@@ -9,7 +9,6 @@ public partial class GetRestaurantView : ContentPage
     public GetRestaurantView()
 	{
 		InitializeComponent();
-
         _viewModel = new GetRestaurantViewModel();
 
 		BindingContext = _viewModel;
@@ -24,8 +23,12 @@ public partial class GetRestaurantView : ContentPage
     //     }
     // }
 
-
-
+    // protected override 
+    // protected override async Task<bool> OnBackButtonPressed()
+    // {
+    //     await Shell.Current.GoToAsync("..");
+    //     return true;
+    // }
     protected override async void OnAppearing()
     {
         base.OnAppearing();

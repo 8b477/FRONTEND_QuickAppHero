@@ -1,15 +1,14 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
-    x:Class="FRONTEND_QuickAppHero.View.RestaurantViews.GetOneView"
+    x:Class="FRONTEND_QuickAppHero.View.GetOneView"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:viewModel="clr-namespace:FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels"
-    x:DataType="viewModel:RestaurantByIdDetailViewModel"
-    Title="Back to list"
-    >
-    <!-- x:DataType="viewModel:RestaurantByIdDetailViewModel" -->
-   
-
+    xmlns:viewModel="clr-namespace:FRONTEND_QuickAppHero.ViewModels"
+    Title="Back to list">
+    <!--  x:DataType="viewModel:RestaurantByIdDetailViewModel"  -->
+    <ContentPage.BindingContext>
+        <viewModel:RestaurantByIdDetailViewModel />
+    </ContentPage.BindingContext>
     <VerticalStackLayout>
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
             <Label
@@ -18,15 +17,6 @@
                 HorizontalOptions="Center"
                 Text="What do you want to handle?"
                 VerticalOptions="Center" />
-            <!-- <Button
-                Grid.Column="1"
-                BackgroundColor="{AppThemeBinding Light=#f0f0f0,
-                                                  Dark=#3C3C3C}"
-                CornerRadius="20"
-                HeightRequest="40"
-                ImageSource="arrow_back.png"
-                WidthRequest="40" /> -->
-
         </Grid>
         <!--  Dialog Overlay  -->
         <ContentView IsVisible="{Binding DialogIsOpen}">
@@ -80,8 +70,6 @@
                             <Label FontSize="16" Text="{Binding Restaurant.TableQuantity, StringFormat='Tables: X {0}'}" />
                         </VerticalStackLayout>
 
-
-
                         <!--  Add Command  -->
                         <Button
                             Grid.Column="1"
@@ -95,9 +83,7 @@
                     </Grid>
                 </Frame>
 
-                <Grid
-                    ColumnDefinitions="*,*,*"
-                    ColumnSpacing="10">
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
 
                     <!--  Add Command  -->
                     <Button
@@ -108,11 +94,11 @@
                     <!--  Add Command  -->
                     <Button
                         Grid.Column="1"
-                        Style="{StaticResource ActionButtonStyle}"
                         Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:RestaurantByIdDetailViewModel}}, Path=NavigateToProductsCommand}"
+                        Style="{StaticResource ActionButtonStyle}"
                         Text="Menu" />
-                        <!-- CommandParameter="{Binding Restaurant}" -->
-                        <!-- Command="{Binding NavigateToProductsCommand }" -->
+                    <!--  CommandParameter="{Binding Restaurant}"  -->
+                    <!--  Command="{Binding NavigateToProductsCommand }"  -->
 
                     <!--  Add Command  -->
                     <Button
@@ -121,15 +107,13 @@
                         Text="Orders" />
 
                     <!--  Add Command  -->
-                    
+
 
                 </Grid>
             </VerticalStackLayout>
-
-
-
         </ScrollView>
     </VerticalStackLayout>
+
     <ContentPage.Resources>
         <ResourceDictionary>
             <Style x:Key="ActionButtonStyle" TargetType="Button">

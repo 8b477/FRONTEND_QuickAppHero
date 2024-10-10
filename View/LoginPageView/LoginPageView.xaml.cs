@@ -1,6 +1,6 @@
-using FRONTEND_QuickAppHero.ViewModels.LoginViewModel;
+using FRONTEND_QuickAppHero.ViewModels;
 
-namespace FRONTEND_QuickAppHero.View.LoginPageView;
+namespace FRONTEND_QuickAppHero.View;
 
 public partial class LoginPageView : ContentPage
 {

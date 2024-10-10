@@ -1,4 +1,4 @@
-namespace FRONTEND_QuickAppHero.View.CategoryViews;
+namespace FRONTEND_QuickAppHero.View;
 
 public partial class AddCategoryView : ContentPage
 {

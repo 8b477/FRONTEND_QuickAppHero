@@ -1,7 +1,4 @@
-﻿using FRONTEND_QuickAppHero.View.ProductViews;
-using FRONTEND_QuickAppHero.View.ProfilPageView;
-using FRONTEND_QuickAppHero.View.RestaurantViews;
-using FRONTEND_QuickAppHero.View.SettingPageView;
+﻿using FRONTEND_QuickAppHero.View;
 
 namespace FRONTEND_QuickAppHero
 {
@@ -11,28 +8,31 @@ namespace FRONTEND_QuickAppHero
         {
             InitializeComponent();
 
-            // Enregistrez vos routes ici
-            Routing.RegisterRoute(nameof(ProfilPageView), typeof(ProfilPageView));
-            Routing.RegisterRoute(nameof(SettingPageView), typeof(SettingPageView));
+            // // Enregistrez vos routes ici
+            // Routing.RegisterRoute("profile", typeof(ProfilPageView));
+            // Routing.RegisterRoute("setting", typeof(SettingPageView));
 
-            //Restaurants views
-            Routing.RegisterRoute(nameof(GetRestaurantView), typeof(GetRestaurantView));
-            Routing.RegisterRoute(nameof(GetOneView), typeof(GetOneView));
+            // //Restaurants views
+            Routing.RegisterRoute("restaurantDetail", typeof(GetOneView));
 
             //Products Views
-            Routing.RegisterRoute(nameof(GetProductsView), typeof(GetProductsView));
-            // Routing.RegisterRoute("/getProductsView", typeof(GetProductsView));
+
+            Routing.RegisterRoute("products", typeof(GetProductsView));
 
             // Charge la page 'GetAllRestaurant'
-            Loaded += AppShell_Loaded;
+            // Loaded += AppShell_Loaded;
         }
 
-        private async void AppShell_Loaded(object sender, EventArgs e)
-        {
-            await Dispatcher.DispatchAsync(async () =>
-            {
-                await GoToAsync($"{nameof(GetRestaurantView)}");
-            });
-        }
+
+        //  la page par defaut est deffinie dans le Shell.xaml
+        //  dans la tabbar
+        // le code ci dessous n'est plus necessaire
+        // private async void AppShell_Loaded(object sender, EventArgs e)
+        // {
+        //     await Dispatcher.DispatchAsync(async () =>
+        //     {
+        //         await GoToAsync("home");
+        //     });
+        // }
     }
 }

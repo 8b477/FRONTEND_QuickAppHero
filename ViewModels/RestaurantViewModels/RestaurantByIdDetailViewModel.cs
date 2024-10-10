@@ -1,19 +1,13 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using FRONTEND_QuickAppHero.Models.DTO.ProductDtos;
 using FRONTEND_QuickAppHero.Models.DTO.RestaurantDto;
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.Services;
-using FRONTEND_QuickAppHero.View.ProductViews;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels
+
+namespace FRONTEND_QuickAppHero.ViewModels
 {
-    [QueryProperty(nameof(RestaurantId), "id")]
+    [QueryProperty("RestaurantId","id")]
     public partial class RestaurantByIdDetailViewModel : ObservableObject
     {
         private readonly RestaurantRepository _repository;
@@ -68,7 +62,6 @@ namespace FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels
             }
             else
             {
-
                 EditRestaurantDto dto = new EditRestaurantDto
                 {
                     Name = NewName,
@@ -82,20 +75,12 @@ namespace FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels
         }
 
         [RelayCommand]
-        public async Task NavigateToHome()
-        {
-            // await Shell.Current.GoToAsync("///GetView");
-            await Shell.Current.GoToAsync($"{nameof(GetRestaurantViewModel)}");
-        }
-
-        [RelayCommand]
         public async Task NavigateToProducts()
         {
-            // await _navigation.PushAsync(new );
+
             try
             {
-                await Shell.Current.GoToAsync($"{nameof(GetProductsView)}?id={RestaurantId}");
-
+                await Shell.Current.GoToAsync($"products?id={RestaurantId}");
             }
             catch (System.Exception ex)
             {

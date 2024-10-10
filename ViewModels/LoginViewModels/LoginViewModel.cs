@@ -4,9 +4,8 @@ using CommunityToolkit.Mvvm.Input;
 using FRONTEND_QuickAppHero.Models.DTO;
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.Services;
-using FRONTEND_QuickAppHero.View.RestaurantViews;
 
-namespace FRONTEND_QuickAppHero.ViewModels.LoginViewModel;
+namespace FRONTEND_QuickAppHero.ViewModels;
 
 public partial class LoginViewModel : ObservableObject
 {
@@ -62,8 +61,6 @@ public partial class LoginViewModel : ObservableObject
             await SecureStorage.SetAsync("token", responseAPI?.Token);
         }
         
-
-
         if (responseAPI is null)
         {
             await _dialogService.DisplayAlert("Erreur de connexion",
@@ -75,7 +72,6 @@ public partial class LoginViewModel : ObservableObject
             Token = await SecureStorage.GetAsync("token");
 
             Application.Current.MainPage = new AppShell();
-
             return;
         }
     }

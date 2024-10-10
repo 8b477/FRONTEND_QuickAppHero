@@ -1,12 +1,10 @@
-using System;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FRONTEND_QuickAppHero.Models.DTO.RestaurantDto;
 using FRONTEND_QuickAppHero.Models.Repository;
-using FRONTEND_QuickAppHero.View.RestaurantViews;
+using FRONTEND_QuickAppHero.View;
 
-namespace FRONTEND_QuickAppHero.ViewModels.RestaurantViewModels;
-
+namespace FRONTEND_QuickAppHero.ViewModels;
 public partial class GetRestaurantViewModel : ObservableObject
 {
 
@@ -18,33 +16,31 @@ public partial class GetRestaurantViewModel : ObservableObject
     [ObservableProperty]
     private bool _dialogIsOpen = false;
 
+    [ObservableProperty]
+    private bool _restaurantId;
+
     #endregion
 
 
     #region DI
-
-
     private readonly RestaurantRepository _repository;
 
 
     public GetRestaurantViewModel()
     {
         _repository = new RestaurantRepository();
+
     }
 
     #endregion
 
 
     #region GetAllMethod
-
-
-
     [RelayCommand]
     public async Task GetAllRestaurantAsync()
     {
         try
         {
-
             Restaurants = await _repository.GetAllRestaurantsAsync();
         }
         catch (Exception ex)
@@ -58,15 +54,12 @@ public partial class GetRestaurantViewModel : ObservableObject
 
 
     #region GetByIdMethod
-
     [RelayCommand]
     public async Task GetRestoById(GetAllRestaurantsDto dto)
     {
-        await Shell.Current.GoToAsync($"{nameof(GetOneView)}?id={dto.Id}");
+        await Shell.Current.GoToAsync($"restaurantDetail?id={dto.Id}");
     }
     #endregion
-
-
 
     #region Navigation Methods
     [RelayCommand]
@@ -75,25 +68,16 @@ public partial class GetRestaurantViewModel : ObservableObject
         await Shell.Current.GoToAsync($"{nameof(AddRestaurantView)}");
     }
 
-
     [RelayCommand]
     private async Task NavigateToSelectedResto()
     {
         await Shell.Current.GoToAsync($"{nameof(GetOneView)}");
     }
-    
+
     [RelayCommand]
     private async Task NavigateToHome()
     {
         await Shell.Current.GoToAsync($"{nameof(GetRestaurantView)}");
     }
-
-  
-  
-
     #endregion
-
-
-
-
 }
