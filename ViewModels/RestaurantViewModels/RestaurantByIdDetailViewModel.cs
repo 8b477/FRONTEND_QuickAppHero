@@ -10,12 +10,10 @@ namespace FRONTEND_QuickAppHero.ViewModels
     public partial class RestaurantByIdDetailViewModel : ObservableObject
     {
         private readonly RestaurantRepository _repository;
-        private readonly DialogService _dialogService;
 
         public RestaurantByIdDetailViewModel()
         {
             _repository = new RestaurantRepository();
-            _dialogService = new DialogService();
         }
 
         [ObservableProperty]
@@ -57,7 +55,7 @@ namespace FRONTEND_QuickAppHero.ViewModels
         {
             if (string.IsNullOrEmpty(NewName) || NewTables_qnt <= 0)
             {
-                await _dialogService.DisplayAlert("Nom ou quantitè de tables invalide",
+                DialogService.DisplayAlert("Nom ou quantitè de tables invalide",
                     "Veuillez introduire une quantitè de table superieure a 0 et un nom de restaurant.", "OK");
             }
             else
@@ -70,30 +68,25 @@ namespace FRONTEND_QuickAppHero.ViewModels
                 };
 
                 await _repository.EditRestaurant(dto, RestaurantId);
-                await _dialogService.DisplayAlert("Success", "Le restaurant as bien été modifiè", "ok");
+                DialogService.DisplayAlert("Success", "Le restaurant as bien été modifiè", "ok");
                 SwitchDialog();
             }
         }
 
-        // [RelayCommand]
-        // private async Task NavigateToHome()
-        // {
-        //     await Shell.Current.GoToAsync("///GetView");
-        // }
+
         [RelayCommand]
         private async Task GetStaffs(GetOneCompleteDto dto)
         {
-            await Shell.Current.GoToAsync($"restaurants/staffs?id={dto.Id}");
+            await Shell.Current.GoToAsync($"staffs?id={dto.Id}");
         }
 
 
         [RelayCommand]
         public async Task NavigateToProducts()
         {
-            // await _navigation.PushAsync(new );
             try
             {
-                await Shell.Current.GoToAsync($"restaurants/product?id={RestaurantId}");
+                await Shell.Current.GoToAsync($"product?id={RestaurantId}");
 
             }
             catch (System.Exception ex)

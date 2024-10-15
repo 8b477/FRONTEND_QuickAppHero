@@ -4,11 +4,9 @@
              x:Class="FRONTEND_QuickAppHero.View.GetStaffView"
              xmlns:vm="clr-namespace:FRONTEND_QuickAppHero.ViewModels"
              Title="GetStaffView">
-
     <ContentPage.BindingContext>
         <vm:GetStaffViewModel />
     </ContentPage.BindingContext>
-
     <Grid RowDefinitions="Auto,Auto,*" Padding="10">
         <!-- Title -->
         <Label Grid.Row="0" 
@@ -18,20 +16,19 @@
            VerticalOptions="Center"
            TextColor="Black" 
            Margin="0,0,0,10"/>
-        
 
-        <!-- CollectionView for displaying restaurants -->
+        <!-- CollectionView for displaying staff -->
         <CollectionView Grid.Row="2" 
                     ItemsSource="{Binding Staffs}" 
                     SelectionMode="None">
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <Frame CornerRadius="10" Padding="10" Margin="0,5" BorderColor="LightGray">
-                        <!--<Frame.GestureRecognizers>
+                        <Frame.GestureRecognizers>
                             <TapGestureRecognizer 
-                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:GetViewModel}}, Path=GetRestoByIdCommand}"
+                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:GetStaffViewModel}}, Path=GetStaffByIdCommand}"
                             CommandParameter="{Binding .}"/>
-                        </Frame.GestureRecognizers>-->
+                        </Frame.GestureRecognizers>
                         <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto">
                             <!-- Display ID -->
                             <Label Grid.Column="0" Grid.Row="0"
@@ -39,7 +36,7 @@
                                FontAttributes="Bold"
                                TextColor="Gray"/>
                             <Label Grid.Column="1" Grid.Row="0"
-                               Text="binding id here" 
+                               Text="{Binding Id}"
                                TextColor="Gray"/>
                             <!-- Display Name -->
                             <Label Grid.Column="0" Grid.Row="1"
@@ -47,24 +44,20 @@
                                FontAttributes="Bold"
                                TextColor="Black"/>
                             <Label Grid.Column="1" Grid.Row="1"
-                               Text="binding name here"
+                               Text="{Binding Name}"
                                TextColor="Black"/>
-                            <!-- Display TbQnt -->
+                            <!-- Display Role -->
                             <Label Grid.Column="0" Grid.Row="2"
                                Text="Role:" 
                                FontAttributes="Bold"
                                TextColor="Black"/>
                             <Label Grid.Column="1" Grid.Row="2"
-                               Text="Binding role here"
+                               Text="{Binding Role}"
                                TextColor="Black"/>
-                            
                         </Grid>
                     </Frame>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
-
-
     </Grid>
-
 </ContentPage>

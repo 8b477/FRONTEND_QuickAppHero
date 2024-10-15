@@ -3,7 +3,6 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FRONTEND_QuickAppHero.Models.DTO.RestaurantDto;
 using FRONTEND_QuickAppHero.Models.Repository;
-using FRONTEND_QuickAppHero.View;
 
 namespace FRONTEND_QuickAppHero.ViewModels;
 public partial class GetRestaurantViewModel : ObservableObject
