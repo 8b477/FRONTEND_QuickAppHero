@@ -73,11 +73,7 @@ namespace FRONTEND_QuickAppHero.ViewModels
             }
         }
 
-        // [RelayCommand]
-        // private async Task NavigateToHome()
-        // {
-        //     await Shell.Current.GoToAsync("///GetView");
-        // }
+
         [RelayCommand]
         private async Task GetStaffs(GetOneCompleteDto dto)
         {
@@ -88,7 +84,6 @@ namespace FRONTEND_QuickAppHero.ViewModels
         [RelayCommand]
         public async Task NavigateToProducts()
         {
-            // await _navigation.PushAsync(new );
             try
             {
                 await Shell.Current.GoToAsync($"restaurants/product?id={RestaurantId}");
