@@ -11,11 +11,4 @@ public partial class GetOneView : ContentPage
         _vm = new RestaurantByIdDetailViewModel();
         BindingContext = _vm;
     }
-    // public async void ApplyQueryAttributes(IDictionary<string, object> query)
-    // {
-    //     if (query.ContainsKey("reload") && (bool)query["reload"])
-    //     {
-    //         await _vm.;
-    //     }
-    // }
 }

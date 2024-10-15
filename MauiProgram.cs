@@ -19,11 +19,11 @@ namespace FRONTEND_QuickAppHero
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
-            builder.Services.AddSingleton<DialogService>();
-            builder.Services.AddSingleton<RestaurantRepository>();
-            builder.Services.AddSingleton<StaffRepository>();
+            builder.Services.AddTransient<DialogService>();
+            builder.Services.AddTransient<RestaurantRepository>();
+            builder.Services.AddTransient<StaffRepository>();
             builder.Services.AddTransient<LoginViewModel>();
-            builder.Services.AddTransient<FRONTEND_QuickAppHero.View.LoginPageView>();
+            builder.Services.AddTransient<LoginPageView>();
             builder.Services.AddTransient<AddRestaurantViewModel>();
             builder.Services.AddTransient<GetRestaurantViewModel>();
             builder.Services.AddTransient<GetRestaurantView>();
@@ -34,13 +34,13 @@ namespace FRONTEND_QuickAppHero
 
 
             // Login
-            builder.Services.AddSingleton<LoginRepository>();
+            builder.Services.AddTransient<LoginRepository>();
             builder.Services.AddTransient<LoginViewModel>();
             builder.Services.AddTransient<LoginPageView>();
 
             // Products
-            builder.Services.AddSingleton<GetProductsView>();
-            builder.Services.AddSingleton<GetProductsViewModel>();
+            builder.Services.AddTransient<GetProductsView>();
+            builder.Services.AddTransient<GetProductsViewModel>();
 
 #if DEBUG
             builder.Logging.AddDebug();
