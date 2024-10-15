@@ -4,22 +4,29 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:pages="clr-namespace:FRONTEND_QuickAppHero.View"
-    Title="FRONTEND_QuickAppHero"
-    Shell.FlyoutBehavior="Disabled">
+    Title="FRONTEND_QuickAppHero">
     <TabBar CurrentItem="{x:Reference DefaultPage}">
-        <Tab Title="Profil" Icon="profil.png">
-            <ShellContent ContentTemplate="{DataTemplate pages:ProfilPageView}" Route="profile" />
+        <Tab
+            Title="Profil"
+            Icon="profil.png"
+            Route="profile">
+            <ShellContent ContentTemplate="{DataTemplate pages:ProfilPageView}" />
         </Tab>
 
         <Tab
             x:Name="DefaultPage"
             Title="Home"
-            Icon="home.png">
-            <ShellContent ContentTemplate="{DataTemplate pages:GetRestaurantView}" Route="home" />
+            Icon="home.png"
+            Route="restaurants">
+            <ShellContent ContentTemplate="{DataTemplate pages:GetRestaurantView}" />
         </Tab>
 
-        <Tab Title="Setting" Icon="setting.png">
-            <ShellContent ContentTemplate="{DataTemplate pages:SettingPageView}" Route="setting" />
+        <Tab
+            Title="Setting"
+            Icon="setting.png"
+            Route="setting">
+            <ShellContent ContentTemplate="{DataTemplate pages:SettingPageView}" />
         </Tab>
     </TabBar>
+    
 </Shell>

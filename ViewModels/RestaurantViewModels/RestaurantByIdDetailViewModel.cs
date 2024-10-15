@@ -83,7 +83,7 @@ namespace FRONTEND_QuickAppHero.ViewModels
         [RelayCommand]
         private async Task GetStaffs(GetOneCompleteDto dto)
         {
-            await Shell.Current.GoToAsync($"restaurant/staffs?id={dto.Id}");
+            await Shell.Current.GoToAsync($"restaurants/staffs?id={dto.Id}");
         }
 
 
@@ -93,7 +93,7 @@ namespace FRONTEND_QuickAppHero.ViewModels
             // await _navigation.PushAsync(new );
             try
             {
-                await Shell.Current.GoToAsync($"restaurant/product?id={RestaurantId}");
+                await Shell.Current.GoToAsync($"restaurants/product?id={RestaurantId}");
 
             }
             catch (System.Exception ex)

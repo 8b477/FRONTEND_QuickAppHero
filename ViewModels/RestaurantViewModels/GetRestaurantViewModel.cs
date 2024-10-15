@@ -73,7 +73,7 @@ public partial class GetRestaurantViewModel : ObservableObject
     [RelayCommand]
     public async Task GetRestoById(GetAllRestaurantsDto dto)
     {
-        await Shell.Current.GoToAsync($"restaurant/detail?id={dto.Id}");
+        await Shell.Current.GoToAsync($"detail?id={dto.Id}");
     }
     #endregion
 
@@ -81,7 +81,7 @@ public partial class GetRestaurantViewModel : ObservableObject
     [RelayCommand]
     private async Task NavigateToAddResto()
     {
-        await Shell.Current.GoToAsync($"restaurant/add");
+        await Shell.Current.GoToAsync($"add");
     }
     #endregion
 }

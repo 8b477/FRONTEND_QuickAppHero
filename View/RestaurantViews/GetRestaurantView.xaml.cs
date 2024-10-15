@@ -7,27 +7,7 @@ public partial class GetRestaurantView : ContentPage
   public GetRestaurantView()
   {
     InitializeComponent();
-    BindingContext =  new GetRestaurantViewModel();
+    BindingContext = new GetRestaurantViewModel();
   }
-
-
-  // public async void ApplyQueryAttributes(IDictionary<string, object> query)
-  // {
-  //     if (query.ContainsKey("reload") && (bool)query["reload"])
-  //     {
-  //         await _viewModel.GetAllRestaurantAsync();
-  //     }
-  // }
-
-  // protected override 
-  // protected override async Task<bool> OnBackButtonPressed()
-  // {
-  //     await Shell.Current.GoToAsync("..");
-  //     return true;
-  // }
-  // protected override async void OnAppearing()
-  // {
-  //     InitializeComponent();
-  //     BindingContext = new GetRestaurantViewModel();
-  // }
+ 
 }
