@@ -12,12 +12,10 @@ public partial class AddRestaurantViewModel : ObservableObject
 
     #region DI
     private readonly RestaurantRepository _repository;
-    private readonly DialogService _dialogService;
 
     public AddRestaurantViewModel()
     {
         _repository = new RestaurantRepository();
-        _dialogService = new DialogService();
     }
     #endregion
 
@@ -37,14 +35,12 @@ public partial class AddRestaurantViewModel : ObservableObject
 
     #region AddMethod
 
-
-
     [RelayCommand]
     private async Task AddRestaurant()
     {
         if (string.IsNullOrEmpty(NewName) || NewTables_qnt <= 0)
         {
-            await _dialogService.DisplayAlert("Nom ou quantit� de tables invalide",
+            DialogService.DisplayAlert("Nom ou quantit� de tables invalide",
                 "Veuillez introduire une quantit� de table superieure a 0 et un nom de restaurant.", "OK");
 
         }
@@ -57,7 +53,7 @@ public partial class AddRestaurantViewModel : ObservableObject
 
 
         await _repository.AddRestaurant(dto);
-        await _dialogService.DisplayAlert("Success", "Le restaurant as bien �t� enrengistr�", "ok");
+        DialogService.DisplayAlert("Success", "Le restaurant as bien �t� enrengistr�", "ok");
         await Shell.Current.GoToAsync("restaurants");
 
     }

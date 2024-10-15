@@ -19,7 +19,6 @@ namespace FRONTEND_QuickAppHero
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
-            builder.Services.AddTransient<DialogService>();
             builder.Services.AddTransient<RestaurantRepository>();
             builder.Services.AddTransient<StaffRepository>();
             builder.Services.AddTransient<LoginViewModel>();

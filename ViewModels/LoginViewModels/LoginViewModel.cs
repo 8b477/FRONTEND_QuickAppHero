@@ -10,16 +10,13 @@ namespace FRONTEND_QuickAppHero.ViewModels;
 public partial class LoginViewModel : ObservableObject
 {
 
-
     #region DI
     private readonly LoginRepository _loginService;
-    private readonly DialogService _dialogService;
     public ColumnDefinitionCollection GridColumns => GridHelpers.LoginGridDisplay(isWide);
 
     public LoginViewModel()
     {
         _loginService = new LoginRepository();
-        _dialogService = new DialogService();
     }
     #endregion
 
@@ -36,7 +33,7 @@ public partial class LoginViewModel : ObservableObject
     private string _mdp = "Test1234*";
 
     [ObservableProperty]
-    private string _token = "";
+    private string _token;
 
     [ObservableProperty]
     private double _screenWidth;
@@ -52,18 +49,21 @@ public partial class LoginViewModel : ObservableObject
 
         if (!string.IsNullOrEmpty(responseAPI?.Token))
         {
-            await SecureStorage.SetAsync("token", responseAPI?.Token);
+            await SecureStorage.SetAsync("token", responseAPI.Token);
         }
 
         if (responseAPI is null)
         {
-            await _dialogService.DisplayAlert("Erreur de connexion",
+            DialogService.DisplayAlert("Erreur de connexion",
                             "échec de la connexion. Veuillez vérifier vos identifiants.", "OK");
             return;
         }
         else
         {
-            Token = await SecureStorage.GetAsync("token");
+            Token = await SecureStorage.GetAsync("token") ?? throw new ArgumentNullException("SecureStorage.GetAsync(\"token\")","The get value is null");
+
+            if (Application.Current == null)
+                throw new ArgumentNullException("Application.Current", "Can implement this element because is null");
 
             Application.Current.MainPage = new AppShell();
             return;
