@@ -10,12 +10,6 @@ namespace FRONTEND_QuickAppHero.ViewModels;
 public partial class LoginViewModel : ObservableObject
 {
 
-    // <--------------------------------> TODO <-------------------------------->
-    // - INSIDE 'LoginMethod()' METHOD :
-    //   -> Review the deep logic of 'When to switch the value on false'
-    //   - ATM i bind the value on true but the token can be invalid after the delay time validity set up in 'GenerateToken()' in Back
-    //     -> SecureStorage.SetAsync("isAuthenticate", "true")
-    // <--------------------------------> **** <-------------------------------->
 
     #region DI
     private readonly LoginRepository _loginService;
