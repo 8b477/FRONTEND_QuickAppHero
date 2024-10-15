@@ -2,7 +2,6 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FRONTEND_QuickAppHero.Models.DTO.StaffDtos;
 using FRONTEND_QuickAppHero.Models.Repository;
-using FRONTEND_QuickAppHero.Services;
 
 namespace FRONTEND_QuickAppHero.ViewModels
 {
@@ -11,21 +10,15 @@ namespace FRONTEND_QuickAppHero.ViewModels
     public partial class GetStaffViewModel : ObservableObject
     {
         private readonly StaffRepository _repository;
-        private readonly DialogService _dialogService;
 
         public GetStaffViewModel()
         {
             _repository = new StaffRepository();
-            _dialogService = new DialogService();
         }
 
         [ObservableProperty]
         private List<GetStaffDto> _staffs;
 
-        partial void OnStaffsChanged(List<GetStaffDto> value)
-        {
-            Console.WriteLine($"Staff caricati: {value?.Count}");
-        }
 
         private int _restaurantId;
         public int RestaurantId
@@ -34,7 +27,6 @@ namespace FRONTEND_QuickAppHero.ViewModels
             set
             {
                 _restaurantId = value;
-                Console.WriteLine($"RestaurantId value is: {_restaurantId}");
                 LoadStaffCommand.Execute(null);
             }
         }
