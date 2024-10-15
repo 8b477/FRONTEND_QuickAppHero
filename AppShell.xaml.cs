@@ -21,6 +21,7 @@ namespace FRONTEND_QuickAppHero
         {
             Routing.RegisterRoute("detail", typeof(GetOneView));
             Routing.RegisterRoute("staffs", typeof(GetStaffView));
+            Routing.RegisterRoute("staff/detail", typeof(GetDetailsStaffView));
             Routing.RegisterRoute("add", typeof(AddRestaurantView));
             Routing.RegisterRoute("product", typeof(GetProductsView));
         }
@@ -36,6 +37,7 @@ namespace FRONTEND_QuickAppHero
         {
             base.OnNavigating(args);
 
+            var db1 = args.Target.Location.OriginalString;
 
             if (isResetting)
                 return;

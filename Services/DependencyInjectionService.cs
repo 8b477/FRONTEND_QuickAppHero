@@ -15,14 +15,16 @@ namespace FRONTEND_QuickAppHero.Services
             service.AddTransient<GetRestaurantViewModel>();
             service.AddTransient<GetRestaurantView>();
             service.AddTransient<RestaurantByIdDetailViewModel>();
+            service.AddTransient<GetOneView>();
 
 
 
             // Staff
             service.AddTransient<StaffRepository>();
-            service.AddTransient<GetOneView>();
             service.AddTransient<GetStaffViewModel>();
             service.AddTransient<GetStaffView>();
+            service.AddTransient<StaffByIdDetailViewModel>();
+            service.AddTransient<GetDetailsStaffView>();
 
 
             // Login
