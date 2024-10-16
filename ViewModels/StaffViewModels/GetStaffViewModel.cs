@@ -42,7 +42,7 @@ namespace FRONTEND_QuickAppHero.ViewModels
         [RelayCommand]
         public async Task GetStaffById(GetStaffDto staff)
         {
-            await Shell.Current.GoToAsync($"staff/detail?id={staff.Id}");
+            await Shell.Current.GoToAsync($"staff?id={staff.Id}");
         }
     }
 

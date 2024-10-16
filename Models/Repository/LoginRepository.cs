@@ -72,7 +72,7 @@ public class LoginRepository
         try
         {
             JsonContent jsonContent = JsonContent.Create(loginUser);
-            HttpResponseMessage response = await _httpClient.PostAsync("https://10.0.2.2:7187/api/Authentication", jsonContent);
+            HttpResponseMessage response = _httpClient.PostAsync("https://10.0.2.2:7187/api/Authentication", jsonContent).Result;
             if (response.IsSuccessStatusCode)
             {
                 string content = await response.Content.ReadAsStringAsync();

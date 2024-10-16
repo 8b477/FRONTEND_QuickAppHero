@@ -2,6 +2,8 @@ using DotNet.Meteor.HotReload.Plugin;
 using FRONTEND_QuickAppHero.Services;
 using Microsoft.Extensions.Logging;
 
+using Mopups.Hosting;
+
 namespace FRONTEND_QuickAppHero
 {
     public static class MauiProgram
@@ -15,7 +17,8 @@ namespace FRONTEND_QuickAppHero
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
-                });
+                })
+                .ConfigureMopups(); // <--
 
             DependencyInjectionService.AddDependencyInjection(builder.Services);
 

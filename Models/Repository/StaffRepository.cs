@@ -10,6 +10,7 @@ public class StaffRepository
 {
 
     public List<GetStaffDto> staffs;
+    public GetStaffDto? staff;
 
     private readonly HttpClient _httpClient;
     private readonly JsonSerializerOptions _serializerOptions;
@@ -83,6 +84,32 @@ public class StaffRepository
         return staffs;
     }
 
+
+    public async Task<GetStaffDto?> GetById(int id)
+    {
+        try
+        {
+            var token = await SecureStorage.GetAsync("token");
+            _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+            HttpResponseMessage response = await _httpClient.GetAsync($"https://10.0.2.2:7187/api/Staff/getById/{id}");
+
+            if (response.IsSuccessStatusCode)
+            {
+                string content = await response.Content.ReadAsStringAsync();
+                staff = JsonSerializer.Deserialize<GetStaffDto>(content, _serializerOptions)
+                        ??
+                        throw new ArgumentNullException("JsonSerializer.Deserialize<GetStaffDto>", "La valeur de retour est null");
+
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+            throw;
+        }
+        return staff;
+    }
 
     #endregion
 

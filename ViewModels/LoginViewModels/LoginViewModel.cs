@@ -47,6 +47,13 @@ public partial class LoginViewModel : ObservableObject
 
         TokenModel? responseAPI = await _loginService.Login(identifiant);
 
+        if (responseAPI is null)
+        {
+            DialogService.DisplayAlert("erreur interne", "oups une erreure interne s'est produite veuillez réitérer votre requête","OK");
+            throw new ArgumentNullException(nameof(responseAPI), "échec de connection à l'api, check si le backend run");
+        }    
+  
+
         if (!string.IsNullOrEmpty(responseAPI?.Token))
         {
             await SecureStorage.SetAsync("token", responseAPI.Token);

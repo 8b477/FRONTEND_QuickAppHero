@@ -1,41 +1,66 @@
-﻿
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
+using FRONTEND_QuickAppHero.Models.DTO.StaffDtos;
 using FRONTEND_QuickAppHero.Models.Repository;
+using FRONTEND_QuickAppHero.View;
 
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
+using Mopups.Services;
+
 
 namespace FRONTEND_QuickAppHero.ViewModels
 {
     [QueryProperty("StaffId","id")]
-    public class StaffByIdDetailViewModel
+    public partial class StaffByIdDetailViewModel : ObservableObject
     {
         private readonly StaffRepository _staffRepository;
-        private string _staffId;
-
-        public event PropertyChangedEventHandler PropertyChanged;
-
         public StaffByIdDetailViewModel()
         {
             _staffRepository = new StaffRepository();
         }
 
+
+        private string _staffId;
         public string StaffId
         {
             get => _staffId;
             set
             {
-                if (_staffId != value)
-                {
-                    _staffId = value;
-                    OnPropertyChanged();
-                }
+                _staffId = value;
+                LoadStaffByIdCommand.Execute(null);
             }
         }
 
-        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        [ObservableProperty]
+        private GetStaffDto _staffDto;
+
+
+        [RelayCommand]
+        private async Task LoadStaffById()
         {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            if(int.TryParse(StaffId, out int idStaff))
+            {
+                var result = await _staffRepository.GetById(idStaff)
+                    ??
+                    throw new ArgumentNullException("result", "la valeur récupérer est null, dans ViewModel -> StaffByIdDetailViewModel");
+
+                StaffDto = result;
+            }
+        }
+
+
+        [RelayCommand]
+        private async Task ModifierPopup()
+        {
+            if (StaffDto != null)
+            {
+                var popup = new ModifierStaffPopup(
+                    StaffDto.Id.ToString(),
+                    StaffDto.Name,
+                    StaffDto.Role.ToString()
+                );
+                await MopupService.Instance.PushAsync(popup);
+            }
         }
 
     }
