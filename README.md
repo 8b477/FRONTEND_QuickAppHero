@@ -23,7 +23,7 @@
 - [ ] Ajouter une information visuelle pour confirmer le succès d'une modification
 
 ## 🎨 CSS
-
+[➡️ Lien figma pour la maquette](https://www.figma.com/design/mSE1kKICWMp5MffTFHPEOE/QuickAppHero?node-id=0-1&m=dev&t=EZzA8jYt8eAAWyDB-1)
 ### Restaurant
 - [ ] Ajouter le template équivalent à la maquette pour la vue des restaurants
 - [ ] Ajouter le template équivalent à la maquette pour la vue d'un restaurant
