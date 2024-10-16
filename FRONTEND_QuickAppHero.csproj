@@ -160,7 +160,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <MauiXaml Update="View\A-popup\ModifierStaffPopup.xaml">
+	  <MauiXaml Update="View\A-popup\Staff\ModifierStaffPopup.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="View\OwnerViews\GetAllOwnersPage.xaml">

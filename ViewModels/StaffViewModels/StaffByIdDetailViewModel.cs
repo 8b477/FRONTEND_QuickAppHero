@@ -5,6 +5,7 @@ using Mopups.Services;
 using FRONTEND_QuickAppHero.Models.DTO.StaffDtos;
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.View;
+using FRONTEND_QuickAppHero.Services;
 
 
 
@@ -74,6 +75,23 @@ namespace FRONTEND_QuickAppHero.ViewModels
                     _staffRepository
                 );
                 await MopupService.Instance.PushAsync(popup);
+            }
+        }
+
+        [RelayCommand]
+        private async Task Delete()
+        {
+            if (StaffDto == null) return;
+
+            bool response = await _staffRepository.Delete(StaffDto.Id);
+            if (!response)
+            {
+                 DialogService.DisplayAlert("Erreur", "Le Staff n'a pas été supprimé", "OK");
+            }
+            else
+            {
+                DialogService.DisplayAlert("Succès", "Le Staff a été correctement supprimé", "OK");
+                await Shell.Current.GoToAsync("..");
             }
         }
 

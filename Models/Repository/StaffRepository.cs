@@ -147,6 +147,35 @@ public class StaffRepository
             throw;
         }
     }
+
+
+    public async Task<bool> Delete(int id)
+    {
+        try
+        {
+            var token = await SecureStorage.GetAsync("token");
+            _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+
+            var response = await _httpClient.DeleteAsync($"https://10.0.2.2:7187/api/Staff/{id}");
+
+            if (response.IsSuccessStatusCode)
+            {
+                return true;
+            }
+            return false;       
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"An error occurred: {ex.Message}");
+            throw;
+        }
+    }
+
     #endregion
 
+
+
 }
+
+
