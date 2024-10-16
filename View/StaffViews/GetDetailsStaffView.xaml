@@ -16,8 +16,8 @@
         <Label HorizontalOptions="Center" TextColor="White" FontSize="35" Text="{Binding StaffDto.Role}"/>
 
         <Button WidthRequest="150" Margin="20" Text="Modifier" Command="{Binding ModifierPopupCommand}"/>
-        <Button WidthRequest="150" Text="Supprimer"/>
-        
+        <Button WidthRequest="150" Text="Supprimer" Command="{Binding DeleteCommand}" CommandParameter="{Binding StaffDto.Id}"/>
+
     </VerticalStackLayout>
     
 </ContentPage>
