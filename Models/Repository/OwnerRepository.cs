@@ -8,9 +8,13 @@ namespace FRONTEND_QuickAppHero.Models.Repository
 {
     public class OwnerRepository
     {
+        // <--------------------------------> TODO <-------------------------------->
+        // 
+        // <--------------------------------> **** <-------------------------------->
 
 
-        public List<GetAllOwnerDto> ownerList;
+
+        #region <-------------> DEPENDENCY <------------->
 
         private readonly HttpClient _httpClient;
         private readonly JsonSerializerOptions _serializerOptions;
@@ -30,23 +34,27 @@ namespace FRONTEND_QuickAppHero.Models.Repository
             };
         }
 
+        #endregion
 
 
 
-        private HttpClientHandler GetSSLForDebugMod()
-        {
-            HttpClientHandler handler = new();
-            handler.ServerCertificateCustomValidationCallback = (message, certificat, chain, error) =>
-            {
-                return true;
-            };
-            return handler;
-        }
+        #region <-------------> VARIABLE <------------->
+
+        public List<GetAllOwnerDto>? ownerList;
+
+        #endregion
 
 
 
+        #region <-------------> CREATE <------------->
 
-        public async Task<List<GetAllOwnerDto>> GetAllOwnerAsync()
+        #endregion
+
+
+
+        #region <-------------> GET <------------->
+
+        public async Task<List<GetAllOwnerDto>?> GetAllOwnerAsync()
         {
             try
             {
@@ -54,7 +62,7 @@ namespace FRONTEND_QuickAppHero.Models.Repository
                 if (response.IsSuccessStatusCode)
                 {
                     string content = await response.Content.ReadAsStringAsync();
-                    ownerList = JsonSerializer.Deserialize<List<GetAllOwnerDto>>(content, _serializerOptions);
+                    ownerList = JsonSerializer.Deserialize<List<GetAllOwnerDto>?>(content, _serializerOptions);
                 }
             }
             catch (Exception ex)
@@ -72,8 +80,38 @@ namespace FRONTEND_QuickAppHero.Models.Repository
                     Debug.WriteLine($"Unexpected error: {ex.Message}");
                 }
             }
-            return ownerList; // Modifica qui
+            return ownerList;
         }
+
+        #endregion
+
+
+
+        #region <-------------> UPDATE <------------->
+
+        #endregion
+
+
+
+        #region <-------------> DELETE <------------->
+
+        #endregion
+
+
+
+        #region <-------------> TOOLS <------------->
+
+        private HttpClientHandler GetSSLForDebugMod()
+        {
+            HttpClientHandler handler = new();
+            handler.ServerCertificateCustomValidationCallback = (message, certificat, chain, error) =>
+            {
+                return true;
+            };
+            return handler;
+        }
+
+        #endregion
 
 
     }
