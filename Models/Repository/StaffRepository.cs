@@ -9,16 +9,17 @@ namespace FRONTEND_QuickAppHero.Models.Repository;
 
 public class StaffRepository
 {
+    // <--------------------------------> TODO <-------------------------------->
+    // 
+    // <--------------------------------> **** <-------------------------------->
 
-    public List<GetStaffDto> staffs;
-    public GetStaffDto? staff;
-    public GetStaffDto? upStaff;
+
+
+    #region <-------------> DEPENDENCY <------------->
 
     private readonly HttpClient _httpClient;
     private readonly JsonSerializerOptions _serializerOptions;
 
-
-    #region DI
     public StaffRepository()
     {
 #if DEBUG
@@ -34,37 +35,41 @@ public class StaffRepository
         };
     }
 
-
-    private HttpClientHandler GetSSLForDebugMod()
-    {
-        HttpClientHandler handler = new();
-        handler.ServerCertificateCustomValidationCallback = (message, certificat, chain, error) =>
-        {
-            return true;
-        };
-        return handler;
-    }
     #endregion
 
 
-    #region Get Region
+
+    #region <-------------> VARIABLE <------------->
+
+    public List<GetStaffDto>? staffs;
+    public GetStaffDto? staff;
+    public GetStaffDto? upStaff;
+
+    #endregion
 
 
-    public async Task<List<GetStaffDto>> GetAllStaffAsync(int restaurantId)
+
+    #region <-------------> CREATE <------------->
+
+    #endregion
+
+
+
+    #region <-------------> GET <------------->
+
+    public async Task<List<GetStaffDto>?> GetAllStaffAsync(int restaurantId)
     {
         try
         {
-            // Get and send Token at httpRequestHeader
             var token = await SecureStorage.GetAsync("token");
             _httpClient.DefaultRequestHeaders.Authorization =
                 new AuthenticationHeaderValue("Bearer", token);
-            //---------------------------------------------
 
             HttpResponseMessage response = await _httpClient.GetAsync("https://10.0.2.2:7187/api/Staff/Restaurant/" + restaurantId);
             if (response.IsSuccessStatusCode)
             {
                 string content = await response.Content.ReadAsStringAsync();
-                staffs = JsonSerializer.Deserialize<List<GetStaffDto>>(content, _serializerOptions);
+                staffs = JsonSerializer.Deserialize<List<GetStaffDto>?>(content, _serializerOptions);
             }
         }
         catch (Exception ex)
@@ -102,7 +107,6 @@ public class StaffRepository
                 staff = JsonSerializer.Deserialize<GetStaffDto>(content, _serializerOptions)
                         ??
                         throw new ArgumentNullException("JsonSerializer.Deserialize<GetStaffDto>", "La valeur de retour est null");
-
             }
         }
         catch (Exception ex)
@@ -113,6 +117,11 @@ public class StaffRepository
         return staff;
     }
 
+    #endregion
+
+
+
+    #region <-------------> UPDATE <------------->
 
     public async Task<GetStaffDto?> Edit(int id, UpdateStaffDto staff)
     {
@@ -148,6 +157,11 @@ public class StaffRepository
         }
     }
 
+    #endregion
+
+
+
+    #region <-------------> DELETE <------------->
 
     public async Task<bool> Delete(int id)
     {
@@ -163,13 +177,29 @@ public class StaffRepository
             {
                 return true;
             }
-            return false;       
+            return false;
         }
         catch (Exception ex)
         {
             Console.WriteLine($"An error occurred: {ex.Message}");
             throw;
         }
+    }
+
+    #endregion
+
+
+
+    #region <-------------> TOOLS <------------->
+
+    private HttpClientHandler GetSSLForDebugMod()
+    {
+        HttpClientHandler handler = new();
+        handler.ServerCertificateCustomValidationCallback = (message, certificat, chain, error) =>
+        {
+            return true;
+        };
+        return handler;
     }
 
     #endregion

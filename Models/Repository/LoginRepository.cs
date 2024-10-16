@@ -9,10 +9,16 @@ namespace FRONTEND_QuickAppHero.Models.Repository;
 
 public class LoginRepository
 {
-    #region DI
+    // <--------------------------------> TODO <-------------------------------->
+    // 
+    // <--------------------------------> **** <-------------------------------->
+
+
+
+    #region <-------------> DEPENDENCY <------------->
+
     private readonly HttpClient _httpClient;
     private readonly JsonSerializerOptions _serializerOptions;
-    public TokenModel? Token { get; private set; }
 
     public LoginRepository()
     {
@@ -28,45 +34,21 @@ public class LoginRepository
             WriteIndented = true
         };
     }
+
     #endregion
 
 
 
-    #region Private methods
-    /// <summary>
-    /// Permet de fake le SSL pour le debug dans un contexte ou l'API appeler est h�berger en local et simule donc le SSL
-    /// Le mobile est super strict et ne reconnais pas le SSL comme legit
-    /// Cette m�thode nous aide donc � r�soudre � ce probl�me
-    /// </summary>
-    /// <returns>Retourne un fake certificat SSL</returns>
-    private HttpClientHandler GetSSLForDebugMod()
-    {
-        HttpClientHandler handler = new();
-        handler.ServerCertificateCustomValidationCallback = (message, certificat, chain, error) =>
-        {
-            return true;
-        };
-        return handler;
-    }
+    #region <-------------> VARIABLE <------------->
+
+    public TokenModel? Token { get; private set; }
+
     #endregion
 
 
-    #region Retrieve datas from API
-    /// <summary>
-    /// Tente de connecter l'utilisateur en envoyant ses informations d'authentification à une API.
-    /// Sérialise les données de `loginUser` en JSON et envoie une requête POST à l'API d'authentification.
-    /// Si la requête réussit, la réponse est désérialisée en un objet `TokenModel`.
-    /// 
-    /// En cas d'erreur, capture et log les exceptions suivantes :
-    /// - <see cref="HttpRequestException"/> : En cas d'échec de la requête HTTP, un message d'erreur est enregistré.
-    ///   Si une exception interne est présente, son message est également logué.
-    /// - Autres exceptions : Toutes les autres erreurs imprévues sont capturées et loguées.
-    /// 
-    /// Cette méthode est principalement utilisée lors du développement local où l'API est hébergée en local.
-    /// </summary>
-    /// <param name="loginUser">Objet `LoginDto` contenant les informations de connexion de l'utilisateur.</param>
-    /// <returns>Retourne un objet `TokenModel` si la connexion est réussie, sinon `null` en cas d'échec.</returns>
-    /// 
+
+    #region <-------------> CREATE <------------->
+
     public async Task<TokenModel?> Login(LoginDto loginUser)
     {
         try
@@ -81,7 +63,6 @@ public class LoginRepository
         }
         catch (Exception ex)
         {
-            // bool error = ex is HttpRequestException && ex.InnerException != null;
             if (ex is HttpRequestException _errorHttp)
             {
                 Debug.WriteLine($"HTTP Request Exception: {ex.Message}");
@@ -96,6 +77,42 @@ public class LoginRepository
             }
         }
         return Token;
+    }
+
+    #endregion
+
+
+
+    #region <-------------> GET <------------->
+
+
+
+    #endregion
+
+
+
+    #region <-------------> UPDATE <------------->
+
+    #endregion
+
+
+
+    #region <-------------> DELETE <------------->
+
+    #endregion
+
+
+
+    #region <-------------> TOOLS <------------->
+
+    private HttpClientHandler GetSSLForDebugMod()
+    {
+        HttpClientHandler handler = new();
+        handler.ServerCertificateCustomValidationCallback = (message, certificat, chain, error) =>
+        {
+            return true;
+        };
+        return handler;
     }
 
     #endregion
