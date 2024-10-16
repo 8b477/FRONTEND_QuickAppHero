@@ -208,7 +208,7 @@ public class RestaurantRepository
 
     private HttpClientHandler GetSSLForDebugMod()
     {
-        HttpClientHandler handler = [];
+        HttpClientHandler handler = new();
         handler.ServerCertificateCustomValidationCallback = (message, certificat, chain, error) =>
         {
             return true;
