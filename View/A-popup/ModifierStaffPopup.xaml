@@ -7,9 +7,9 @@
         <Frame BackgroundColor="White" Margin="20" Padding="20" CornerRadius="10">
             <VerticalStackLayout Spacing="20">
                 <Label Text="Modifier le staff" FontSize="24" HorizontalOptions="Center"/>
-                <Entry x:Name="IdEntry" Placeholder="ID" Text="{Binding Id}" IsEnabled="False"/>
-                <Entry x:Name="NameEntry" Placeholder="Nom" Text="{Binding Name}"/>
-                <Entry x:Name="RoleEntry" Placeholder="Rôle" Text="{Binding Role}"/>
+                <Entry TextColor="Black" x:Name="IdEntry" Placeholder="ID" Text="{Binding Id}" IsEnabled="False"/>
+                <Entry TextColor="Black" x:Name="NameEntry" Placeholder="Nom" Text="{Binding Name}"/>
+                <Entry TextColor="Black" x:Name="RoleEntry" Placeholder="Rôle" Text="{Binding Role}"/>
                 <Button Text="Sauvegarder" Clicked="OnSaveClicked"/>
                 <Button Text="Annuler" Clicked="OnCancelClicked"/>
             </VerticalStackLayout>
