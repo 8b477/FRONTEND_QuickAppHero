@@ -78,3 +78,52 @@
 - [ ] Ajouter le template équivalent à la maquette pour la vue de création d'une catégorie
 - [ ] Ajouter le template équivalent à la maquette pour la vue de mise à jour d'une catégorie
 - [ ] Ajouter le template équivalent à la maquette pour la vue de suppression d'une catégorie
+
+## proposition de template
+```cs
+    // <--------------------------------> TODO <-------------------------------->
+    // 
+    // <--------------------------------> **** <-------------------------------->
+
+
+
+    #region <-------------> DEPENDENCY <------------->
+
+    #endregion
+
+
+
+    #region <-------------> VARIABLE <------------->
+
+    #endregion
+
+
+
+    #region <-------------> CREATE <------------->
+
+    #endregion
+
+
+
+    #region <-------------> GET <------------->
+
+    #endregion
+
+
+
+    #region <-------------> UPDATE <------------->
+
+    #endregion
+
+
+
+    #region <-------------> DELETE <------------->
+
+    #endregion
+
+
+
+    #region <-------------> TOOLS <------------->
+
+    #endregion
+```
