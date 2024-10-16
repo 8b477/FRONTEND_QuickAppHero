@@ -8,4 +8,17 @@ namespace FRONTEND_QuickAppHero.Models.DTO.StaffDtos
         public string Name { get; set; } = string.Empty;
         public Roles Role { get; set; }
     }
+
+    public class UpdateStaffDto
+    {
+        public UpdateStaffDto(string name, Roles role, int restaurantId)
+        {
+            Name = name;
+            Role = role;
+            RestaurantId = restaurantId;
+        }
+        public string Name { get; set; } = string.Empty;
+        public Roles Role { get; set; }
+        public int RestaurantId { get; set; }
+    }
 }

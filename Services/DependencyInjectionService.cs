@@ -39,6 +39,11 @@ namespace FRONTEND_QuickAppHero.Services
             // Products
             service.AddTransient<GetProductsView>();
             service.AddTransient<GetProductsViewModel>();
+
+
+
+            // POPUP / MODAL
+            service.AddTransient<ModifierStaffPopup>();
         }
     }
 }

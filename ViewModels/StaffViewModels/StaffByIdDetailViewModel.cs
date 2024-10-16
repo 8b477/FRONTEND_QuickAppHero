@@ -1,19 +1,21 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Mopups.Services;
 
 using FRONTEND_QuickAppHero.Models.DTO.StaffDtos;
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.View;
 
-using Mopups.Services;
 
 
 namespace FRONTEND_QuickAppHero.ViewModels
 {
     [QueryProperty("StaffId","id")]
+    [QueryProperty("RestaurantId", "restaurantId")]
     public partial class StaffByIdDetailViewModel : ObservableObject
     {
         private readonly StaffRepository _staffRepository;
+        private readonly string _currentRoute;
         public StaffByIdDetailViewModel()
         {
             _staffRepository = new StaffRepository();
@@ -29,6 +31,14 @@ namespace FRONTEND_QuickAppHero.ViewModels
                 _staffId = value;
                 LoadStaffByIdCommand.Execute(null);
             }
+        }
+
+        private string _restaurantId;
+        public string RestaurantId
+        {
+            get => _restaurantId;
+            set => _restaurantId = value;
+            
         }
 
         [ObservableProperty]
@@ -52,12 +62,16 @@ namespace FRONTEND_QuickAppHero.ViewModels
         [RelayCommand]
         private async Task ModifierPopup()
         {
-            if (StaffDto != null)
+            bool conversion = int.TryParse(RestaurantId, out int restauId);
+
+            if (StaffDto != null && conversion)
             {
                 var popup = new ModifierStaffPopup(
-                    StaffDto.Id.ToString(),
+                    StaffDto.Id,
                     StaffDto.Name,
-                    StaffDto.Role.ToString()
+                    StaffDto.Role,
+                    restauId,
+                    _staffRepository
                 );
                 await MopupService.Instance.PushAsync(popup);
             }

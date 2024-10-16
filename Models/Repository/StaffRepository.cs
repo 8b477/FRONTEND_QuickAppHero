@@ -2,6 +2,7 @@ using FRONTEND_QuickAppHero.Models.DTO.StaffDtos;
 
 using System.Diagnostics;
 using System.Net.Http.Headers;
+using System.Net.Http.Json;
 using System.Text.Json;
 
 namespace FRONTEND_QuickAppHero.Models.Repository;
@@ -11,6 +12,7 @@ public class StaffRepository
 
     public List<GetStaffDto> staffs;
     public GetStaffDto? staff;
+    public GetStaffDto? upStaff;
 
     private readonly HttpClient _httpClient;
     private readonly JsonSerializerOptions _serializerOptions;
@@ -111,6 +113,40 @@ public class StaffRepository
         return staff;
     }
 
+
+    public async Task<GetStaffDto?> Edit(int id, UpdateStaffDto staff)
+    {
+        try
+        {
+            var token = await SecureStorage.GetAsync("token");
+            _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+            var editStaffDTO = new
+            {
+                name = staff.Name,
+                role = (int)staff.Role,
+                restaurant_ID = staff.RestaurantId
+            };
+
+            var response = await _httpClient.PutAsJsonAsync($"https://10.0.2.2:7187/api/Staff/{id}", editStaffDTO);
+
+            if (response.IsSuccessStatusCode)
+            {
+                var content = await response.Content.ReadAsStringAsync();
+                return JsonSerializer.Deserialize<GetStaffDto>(content, _serializerOptions);
+            }
+            else
+            {
+                var errorContent = await response.Content.ReadAsStringAsync();
+                throw new HttpRequestException($"Error: {response.StatusCode}, {errorContent}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"An error occurred: {ex.Message}");
+            throw;
+        }
+    }
     #endregion
 
 }
