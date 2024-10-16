@@ -1,71 +1,77 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using FRONTEND_QuickAppHero.Models.DTO.ProductDtos;
+using FRONTEND_QuickAppHero.Models.Repository;
+using System.Collections.ObjectModel;
+
 
 namespace FRONTEND_QuickAppHero.ViewModels;
-[QueryProperty(nameof(RestaurantId), "id")]
+[QueryProperty("RestaurantId", "id")]
 public partial class GetProductsViewModel : ObservableObject
 {
+    private readonly ProductRepository _productRepository;
+
+    private string _restaurantId;
+    public string RestaurantId
+    {
+        get => _restaurantId;
+        set
+        {
+            _restaurantId = value;
+            LoadProductsCommand.Execute(null); //mb remove
+        }
+    }
+
     [ObservableProperty]
-    private int _restaurantId;
-    // public int RestaurantId
-    // {
-    //     get => _restaurantId;
-    //     set
-    //     {
-    //         _restaurantId = value;
-    //         // LoadRestaurantCommand.Execute(null);
-    //     }
-    // }
+    private ObservableCollection<ProductDto>? _products;
+
+    [ObservableProperty]
+    private bool _isLoading;
+
 
     public GetProductsViewModel()
     {
-
+        _productRepository = new ProductRepository();
+        Products = new ObservableCollection<ProductDto>();
+        Task.Run(LoadProducts);
     }
 
-    // partial void OnRestaurantIdChanged(int value)
-    // {
-    //     throw new NotImplementedException();
-    // }
 
-    public async Task NavigateToProduct(int RestaurantId)
+
+    [RelayCommand]
+    private async Task LoadProducts()
     {
+        if (IsLoading) return;
+            try
+            {
+                IsLoading = true;
 
+                if (!int.TryParse(RestaurantId, out int idRestau))
+                {
+                    throw new ArgumentException("Failed to parse string RestaurantId in int idRestau");
+                }
+
+                var products = await _productRepository.GetAllProductsAsync(idRestau);
+
+                Products?.Clear();
+
+            if (products is null)
+                throw new ArgumentNullException("Products","aucune infos à bind dans Products"); 
+
+                foreach (var product in products)
+                {
+                    Products?.Add(product);
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Error loading restaurants: {ex.Message}");
+            }
+            finally
+            {
+                IsLoading = false;
+            }
     }
 }
-// [QueryProperty("RestaurantId", "id")]
-// public partial class RestaurantByIdDetailViewModel : ObservableObject
-// {
-//     private readonly RestaurantRepository _repository;
-
-//     public RestaurantByIdDetailViewModel(RestaurantRepository repo)
-//     {
-//         _repository = repo;
-//     }
-
-//     [ObservableProperty]
-//     private GetOneCompleteDto _restaurant;
-
-//     private int _restaurantId;
-//     public int RestaurantId
-//     {
-//         get => _restaurantId;
-//         set
-//         {
-//             _restaurantId = value;
-//             LoadRestaurantCommand.Execute(null);
-//         }
-//     }
 
 
-//     [RelayCommand]
-//     private async Task LoadRestaurant()
-//     {
-//         Restaurant = await _repository.GetById(RestaurantId);
-//     }
-
-//     [RelayCommand]
-//     private async Task NavigateToHome()
-//     {
-//         await Shell.Current.GoToAsync("///GetView");
-//     }
-
-// }

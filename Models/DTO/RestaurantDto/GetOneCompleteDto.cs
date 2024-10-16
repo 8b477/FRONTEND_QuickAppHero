@@ -11,7 +11,7 @@ namespace FRONTEND_QuickAppHero.Models.DTO.RestaurantDto
         public int TableQuantity { get; set; }
         public int Owner_ID { get; set; }
         public List<GetOrderDto>? Orders { get; set; }
-        public List<GetProductDto>? Menu { get; set; }
+        public List<ProductDto>? Menu { get; set; }
         public List<GetStaffDto>? Staffs { get; set; }
     }
 }
