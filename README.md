@@ -1,1 +1,60 @@
-# FRONTEND_QuickAppHero
+# 📝 TODO List
+
+## 🐛 Bugs à corriger
+
+- [ ] Bug 1
+- [ ] Bug 2
+- [ ] Bug 3
+
+## 🚀 Nouvelles fonctionnalités
+
+- [ ] Fonctionnalité 1
+- [ ] Fonctionnalité 2
+- [ ] Fonctionnalité 3
+
+## 🔧 Refactoring
+
+- [ ] Refactoriser la View GetDetailsStaffView.xaml.cs
+- [ ] Revoir l'organisation des DTO
+
+## ✨ Nice to have
+
+- [ ] Ajouter un loader pendant la redirection après une modification réussie
+- [ ] Ajouter une information visuelle pour confirmer le succès d'une modification
+
+## 🎨 CSS
+
+### Restaurant
+- [ ] Ajouter le template équivalent à la maquette pour la vue des restaurants
+- [ ] Ajouter le template équivalent à la maquette pour la vue d'un restaurant
+- [ ] Ajouter le template équivalent à la maquette pour la vue de création d'un restaurant
+- [ ] Ajouter le template équivalent à la maquette pour la vue de mise à jour d'un restaurant
+- [ ] Ajouter le template équivalent à la maquette pour la vue de suppression d'un restaurant
+
+### Staff
+- [ ] Ajouter le template équivalent à la maquette pour la vue des staffs
+- [ ] Ajouter le template équivalent à la maquette pour la vue d'un staff
+- [ ] Ajouter le template équivalent à la maquette pour la vue de création d'un staff
+- [ ] Ajouter le template équivalent à la maquette pour la vue de mise à jour d'un staff
+- [ ] Ajouter le template équivalent à la maquette pour la vue de suppression d'un staff
+
+### Product
+- [ ] Ajouter le template équivalent à la maquette pour la vue des produits
+- [ ] Ajouter le template équivalent à la maquette pour la vue d'un produit
+- [ ] Ajouter le template équivalent à la maquette pour la vue de création d'un produit
+- [ ] Ajouter le template équivalent à la maquette pour la vue de mise à jour d'un produit
+- [ ] Ajouter le template équivalent à la maquette pour la vue de suppression d'un produit
+
+### Order
+- [ ] Ajouter le template équivalent à la maquette pour la vue des commandes
+- [ ] Ajouter le template équivalent à la maquette pour la vue d'une commande
+- [ ] Ajouter le template équivalent à la maquette pour la vue de création d'une commande
+- [ ] Ajouter le template équivalent à la maquette pour la vue de mise à jour d'une commande
+- [ ] Ajouter le template équivalent à la maquette pour la vue de suppression d'une commande
+
+### Category
+- [ ] Ajouter le template équivalent à la maquette pour la vue des catégories
+- [ ] Ajouter le template équivalent à la maquette pour la vue d'une catégorie
+- [ ] Ajouter le template équivalent à la maquette pour la vue de création d'une catégorie
+- [ ] Ajouter le template équivalent à la maquette pour la vue de mise à jour d'une catégorie
+- [ ] Ajouter le template équivalent à la maquette pour la vue de suppression d'une catégorie
