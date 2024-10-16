@@ -19,8 +19,28 @@
 
 ## ✨ Nice to have
 
+### Restaurant
+- [ ] ...
+- [ ] ...
+
+### Staff
+- [ ] Ajouter une notification, une proposition d'ajouter un staff quand le user visite la liste de staff depuis un restaurant et que celle-ci ne contient pas de données.
 - [ ] Ajouter un loader pendant la redirection après une modification réussie
 - [ ] Ajouter une information visuelle pour confirmer le succès d'une modification
+
+
+### Product
+- [ ] ...
+- [ ] ...
+
+### Order
+- [ ] ...
+- [ ] ...
+
+### Category
+- [ ] ...
+- [ ] ...
+
 
 ## 🎨 CSS
 [➡️ Lien figma pour la maquette](https://www.figma.com/design/mSE1kKICWMp5MffTFHPEOE/QuickAppHero?node-id=0-1&m=dev&t=EZzA8jYt8eAAWyDB-1)
