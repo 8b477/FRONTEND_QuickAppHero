@@ -18,7 +18,7 @@ public partial class GetProductsViewModel : ObservableObject
         set
         {
             _restaurantId = value;
-            LoadProductsCommand.Execute(null); //mb remove
+            LoadProductsCommand.Execute(null);
         }
     }
 
@@ -72,6 +72,15 @@ public partial class GetProductsViewModel : ObservableObject
                 IsLoading = false;
             }
     }
+
+
+    [RelayCommand]
+    private async Task GetProductById(ProductDto product)
+    {
+        await Shell.Current.GoToAsync($"product?idRestau={RestaurantId}&id={product.ProductID}");
+    }
+
+
 }
 
 

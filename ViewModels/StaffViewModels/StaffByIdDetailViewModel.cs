@@ -79,11 +79,11 @@ namespace FRONTEND_QuickAppHero.ViewModels
         }
 
         [RelayCommand]
-        private async Task Delete()
+        private async Task Delete(int idStaff)
         {
             if (StaffDto == null) return;
 
-            bool response = await _staffRepository.Delete(StaffDto.Id);
+            bool response = await _staffRepository.Delete(idStaff);
             if (!response)
             {
                  DialogService.DisplayAlert("Erreur", "Le Staff n'a pas été supprimé", "OK");

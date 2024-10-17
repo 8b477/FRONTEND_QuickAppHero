@@ -23,7 +23,8 @@ namespace FRONTEND_QuickAppHero
             Routing.RegisterRoute("staffs", typeof(GetStaffView));
             Routing.RegisterRoute("staff", typeof(GetDetailsStaffView));
             Routing.RegisterRoute("add", typeof(AddRestaurantView));
-            Routing.RegisterRoute("product", typeof(GetProductsView));
+            Routing.RegisterRoute("products", typeof(GetProductsView));
+            Routing.RegisterRoute("product", typeof(GetProductDetail));
         }
 
 

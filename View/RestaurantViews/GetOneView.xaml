@@ -6,10 +6,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:viewModel="clr-namespace:FRONTEND_QuickAppHero.ViewModels"
     Title="Back to list">
-    <!--  x:DataType="viewModel:RestaurantByIdDetailViewModel"  -->
-    <ContentPage.BindingContext>
-        <viewModel:RestaurantByIdDetailViewModel />
-    </ContentPage.BindingContext>
+
 
     <VerticalStackLayout>
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
@@ -100,8 +97,6 @@
                         Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:RestaurantByIdDetailViewModel}}, Path=NavigateToProductsCommand}"
                         Style="{StaticResource ActionButtonStyle}"
                         Text="Menu" />
-                    <!--  CommandParameter="{Binding Restaurant}"  -->
-                    <!--  Command="{Binding NavigateToProductsCommand }"  -->
 
                     <!--  Add Command  -->
                     <Button

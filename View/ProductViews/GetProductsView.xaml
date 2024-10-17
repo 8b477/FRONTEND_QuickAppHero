@@ -33,6 +33,12 @@
                 <DataTemplate>
                     <Frame CornerRadius="10" Padding="10" Margin="0,5" BorderColor="LightGray">
 
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer 
+                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:GetProductsViewModel}}, Path=GetProductByIdCommand}"
+                            CommandParameter="{Binding .}"/>
+                        </Frame.GestureRecognizers>
+
                         <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto">
                             <!-- Display ID -->
                             <Label Grid.Column="0" Grid.Row="0"

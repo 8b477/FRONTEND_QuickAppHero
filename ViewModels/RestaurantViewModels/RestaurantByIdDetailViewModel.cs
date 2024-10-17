@@ -86,7 +86,7 @@ namespace FRONTEND_QuickAppHero.ViewModels
         {
             try
             {
-                await Shell.Current.GoToAsync($"product?id={RestaurantId}");
+                await Shell.Current.GoToAsync($"products?id={RestaurantId}");
 
             }
             catch (Exception ex)

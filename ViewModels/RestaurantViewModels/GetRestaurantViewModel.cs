@@ -72,7 +72,27 @@ public partial class GetRestaurantViewModel : ObservableObject
     [RelayCommand]
     public async Task GetRestoById(GetAllRestaurantsDto dto)
     {
-        await Shell.Current.GoToAsync($"restaurant?id={dto.Id}");
+        if (dto != null)
+        {
+            try
+            {
+                var navigationParameter = new Dictionary<string, object>
+            {
+                { "id", dto.Id }
+            };
+                await Shell.Current.GoToAsync("restaurant", navigationParameter);
+            }
+            catch (Exception ex)
+            {
+                // Log the exception or show an error message
+                Console.WriteLine($"Navigation error: {ex.Message}");
+            }
+        }
+        else
+        {
+            // Handle the case where dto is null
+            Console.WriteLine("GetRestoById was called with a null dto");
+        }
     }
     #endregion
 

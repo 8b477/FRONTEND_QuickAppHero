@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+    <mopups:PopupPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      xmlns:mopups="clr-namespace:Mopups.Pages;assembly=Mopups"
+                      xmlns:enumerations="clr-namespace:FRONTEND_QuickAppHero.Models.Enumerations"
+                      x:Class="FRONTEND_QuickAppHero.View.ModifierProductPopup"
+                      Title="ModifierProductPopup">
+        
+        <Frame BackgroundColor="White" Margin="20" Padding="20" CornerRadius="10">
+        <VerticalStackLayout Spacing="20">
+            <Label Text="Modifier le staff" FontSize="24" HorizontalOptions="Center"/>
+            <Entry TextColor="Black" Placeholder="Nom" Text="{Binding Name, Mode=TwoWay}"/>
+            <Entry TextColor="Black" Text="{Binding Description, Mode=TwoWay}"/>
+            <Entry TextColor="Black" Text="{Binding Price, Mode=TwoWay}"/>
+
+            <Picker TextColor="Black" Title="Catégorie" SelectedItem="{Binding CateEnum, Mode=TwoWay}">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type enumerations:Categories}">
+                        <enumerations:Categories>Appetizers</enumerations:Categories>
+                        <enumerations:Categories>Main_Courses</enumerations:Categories>
+                        <enumerations:Categories>Desserts</enumerations:Categories>
+                        <enumerations:Categories>Beverages</enumerations:Categories>
+                        <enumerations:Categories>Pizza</enumerations:Categories>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <Button Text="Sauvegarder" Clicked="OnSaveClicked"/>
+            <Button Text="Annuler" Clicked="OnCancelClicked"/>
+        </VerticalStackLayout>
+    </Frame>
+    </mopups:PopupPage>
