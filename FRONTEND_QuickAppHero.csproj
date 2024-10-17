@@ -161,6 +161,9 @@
 	  <MauiXaml Update="View\A-popup\Product\ModifierProductPopup.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="View\A-popup\Staff\AddNewStaffpopup.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="View\A-popup\Staff\ModifierStaffPopup.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>

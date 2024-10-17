@@ -4,60 +4,70 @@
              x:Class="FRONTEND_QuickAppHero.View.GetStaffView"
              xmlns:vm="clr-namespace:FRONTEND_QuickAppHero.ViewModels"
              Title="GetStaffView">
+    
     <ContentPage.BindingContext>
         <vm:GetStaffViewModel />
     </ContentPage.BindingContext>
-    <Grid RowDefinitions="Auto,Auto,*" Padding="10">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="10">
         <!-- Title -->
         <Label Grid.Row="0" 
-           Text="List of Staff"
-           FontSize="24"
-           HorizontalOptions="Center"
-           VerticalOptions="Center"
-           TextColor="Black" 
-           Margin="0,0,0,10"/>
+               Text="List of Staff"
+               FontSize="24"
+               HorizontalOptions="Center"
+               VerticalOptions="Center"
+               TextColor="Black" 
+               Margin="0,0,0,10"/>
 
         <!-- CollectionView for displaying staff -->
-        <CollectionView Grid.Row="2" 
-                    ItemsSource="{Binding Staffs}" 
-                    SelectionMode="None">
+        <CollectionView Grid.Row="1" 
+                        ItemsSource="{Binding Staffs}" 
+                        SelectionMode="None">
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <Frame CornerRadius="10" Padding="10" Margin="0,5" BorderColor="LightGray">
                         <Frame.GestureRecognizers>
                             <TapGestureRecognizer 
-                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:GetStaffViewModel}}, Path=GetStaffByIdCommand}"
-                            CommandParameter="{Binding .}"/>
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:GetStaffViewModel}}, Path=GetStaffByIdCommand}"
+                                CommandParameter="{Binding .}"/>
                         </Frame.GestureRecognizers>
-                        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto">
+                        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto">
                             <!-- Display ID -->
                             <Label Grid.Column="0" Grid.Row="0"
-                               Text="ID:" 
-                               FontAttributes="Bold"
-                               TextColor="Gray"/>
+                                   Text="ID:" 
+                                   FontAttributes="Bold"
+                                   TextColor="Gray"/>
                             <Label Grid.Column="1" Grid.Row="0"
-                               Text="{Binding Id}"
-                               TextColor="Gray"/>
+                                   Text="{Binding Id}"
+                                   TextColor="Gray"/>
                             <!-- Display Name -->
                             <Label Grid.Column="0" Grid.Row="1"
-                               Text="Name:" 
-                               FontAttributes="Bold"
-                               TextColor="Black"/>
+                                   Text="Name:" 
+                                   FontAttributes="Bold"
+                                   TextColor="Black"/>
                             <Label Grid.Column="1" Grid.Row="1"
-                               Text="{Binding Name}"
-                               TextColor="Black"/>
+                                   Text="{Binding Name}"
+                                   TextColor="Black"/>
                             <!-- Display Role -->
                             <Label Grid.Column="0" Grid.Row="2"
-                               Text="Role:" 
-                               FontAttributes="Bold"
-                               TextColor="Black"/>
+                                   Text="Role:" 
+                                   FontAttributes="Bold"
+                                   TextColor="Black"/>
                             <Label Grid.Column="1" Grid.Row="2"
-                               Text="{Binding Role}"
-                               TextColor="Black"/>
+                                   Text="{Binding Role}"
+                                   TextColor="Black"/>
                         </Grid>
                     </Frame>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
+
+        <!-- Button for adding new staff -->
+        <Button Grid.Row="2"
+                Text="Ajouter"
+                Command="{Binding AddNewStaffpopupCommand}"
+                WidthRequest="150"
+                HorizontalOptions="Center"
+                Margin="0,20,0,0"/>
     </Grid>
 </ContentPage>

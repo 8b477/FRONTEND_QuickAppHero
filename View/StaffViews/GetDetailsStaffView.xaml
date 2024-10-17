@@ -5,10 +5,6 @@
              xmlns:vm="clr-namespace:FRONTEND_QuickAppHero.ViewModels"
              Title="GetDetailsStaff">
 
-    <ContentPage.BindingContext>
-        <vm:StaffByIdDetailViewModel/>
-    </ContentPage.BindingContext>
-
     <VerticalStackLayout VerticalOptions="Center">
             
         <Label HorizontalOptions="Center" TextColor="White" FontSize="35" Text="{Binding StaffDto.Id}"/>
