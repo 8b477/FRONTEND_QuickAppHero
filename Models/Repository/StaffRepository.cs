@@ -51,6 +51,30 @@ public class StaffRepository
 
     #region <-------------> CREATE <------------->
 
+    public async Task<bool> AddStaff(CreateStaffDto createStaffDto)
+    {
+        try
+        {
+            var token = await SecureStorage.GetAsync("token");
+            _httpClient.DefaultRequestHeaders.Authorization =
+                new AuthenticationHeaderValue("Bearer", token);
+
+            var wazzaaaa = new
+            {
+                idRestau = createStaffDto.IdRestau,
+                name = createStaffDto.Name,
+                role = (int?)createStaffDto.Role
+            };
+
+            HttpResponseMessage response = await _httpClient.PostAsJsonAsync("https://10.0.2.2:7187/api/Staff", wazzaaaa);
+
+            return response.IsSuccessStatusCode;
+        }
+        catch (Exception ex)
+        {
+            throw new ArgumentException(ex.Message);
+        }
+    }
     #endregion
 
 
