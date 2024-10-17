@@ -24,14 +24,14 @@ namespace FRONTEND_QuickAppHero.Models.DTO.StaffDtos
 
     public class CreateStaffDto
     {
-        public CreateStaffDto(int idRestaurant, string name, Roles role)
+        public CreateStaffDto(int idRestau, string name, Roles role)
         {
-            IdRestaurant = idRestaurant;
+            IdRestau = idRestau;
             Name = name;
             Role = role;
         }
 
-        public int IdRestaurant { get; set; }
+        public int IdRestau { get; set; }
         public string Name { get; set; }
         public Roles Role { get; set; }
     }

@@ -61,7 +61,7 @@ public class StaffRepository
 
             var wazzaaaa = new
             {
-                idRestaurant = createStaffDto.IdRestaurant,
+                idRestau = createStaffDto.IdRestau,
                 name = createStaffDto.Name,
                 role = (int?)createStaffDto.Role
             };

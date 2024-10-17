@@ -56,7 +56,7 @@ public partial class AddNewStaffpopup : PopupPage, INotifyPropertyChanged
             CreateStaffDto staffDto = new (IdRestau,Name, Role);
             await _staffRepository.AddStaff(staffDto);
             await MopupService.Instance.PopAsync();
-            //await Shell.Current.GoToAsync($"staffs?id={IdStaff}");
+            await Shell.Current.GoToAsync($"staffs?id={IdRestau}");
         }
         catch (Exception)
         {
