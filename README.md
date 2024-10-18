@@ -14,8 +14,8 @@
 
 ## 🔧 Refactoring
 
-- [ ] Refactoriser la View GetDetailsStaffView.xaml.cs
-- [ ] Revoir l'organisation des DTO
+- [ ] Refactoriser la View GetDetailsStaffView.xaml.cs  
+- [x] Revoir l'organisation des DTO
 
 ## ✨ Nice to have
 
