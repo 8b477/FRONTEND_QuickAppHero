@@ -5,12 +5,6 @@
              x:Class="FRONTEND_QuickAppHero.View.GetAllOwnersPage"
              Title="GetAllOwnersPage">
     
-    
-    <ContentPage.BindingContext>
-
-        <vm:OwnerViewModel />
-    </ContentPage.BindingContext>
-
 
     <ContentPage.Content>
         <StackLayout Padding="10" Spacing="10">

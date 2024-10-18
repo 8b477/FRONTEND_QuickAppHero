@@ -4,10 +4,7 @@
              x:Class="FRONTEND_QuickAppHero.View.GetStaffView"
              xmlns:vm="clr-namespace:FRONTEND_QuickAppHero.ViewModels"
              Title="GetStaffView">
-    
-    <ContentPage.BindingContext>
-        <vm:GetStaffViewModel />
-    </ContentPage.BindingContext>
+
 
     <Grid RowDefinitions="Auto,*,Auto" Padding="10">
         <!-- Title -->

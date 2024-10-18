@@ -5,9 +5,6 @@
              x:Class="FRONTEND_QuickAppHero.View.GetProductDetail"
              Title="GetProductDetail">
 
-    <ContentPage.BindingContext>
-        <vm:GetProductDetailViewModel/>
-    </ContentPage.BindingContext>
 
     <VerticalStackLayout>
         

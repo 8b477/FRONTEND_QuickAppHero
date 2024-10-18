@@ -1,8 +1,8 @@
 ﻿using FRONTEND_QuickAppHero.Models.Enumerations;
 
-namespace FRONTEND_QuickAppHero.Models.DTO.OrderDtos
+namespace FRONTEND_QuickAppHero.Models.DTO
 {
-    public class GetOrderDto
+    public class OrderDto
     {
         public int OrderId { get; set; }
         public int TableNumber { get; set; }

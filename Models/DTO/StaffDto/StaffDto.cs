@@ -1,8 +1,8 @@
 ﻿using FRONTEND_QuickAppHero.Models.Enumerations;
 
-namespace FRONTEND_QuickAppHero.Models.DTO.StaffDtos
+namespace FRONTEND_QuickAppHero.Models.DTO
 {
-    public class GetStaffDto
+    public class StaffDto
     {
         public int Id { get; set; }
         public string Name { get; set; }

@@ -1,4 +1,4 @@
-using FRONTEND_QuickAppHero.Models.DTO.ProductDtos;
+using FRONTEND_QuickAppHero.Models.DTO;
 
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
@@ -131,16 +131,9 @@ public class ProductRepository
             var token = await SecureStorage.GetAsync("token");
             _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
 
-            var editProductfDTO = new
-            {
-                id = product.ProductID,
-                name = product.ProductName,
-                description = product.ProductDescription,
-                price = product.ProductPrice,
-                categoriesId = product.Categories.ToArray()
-            };
+            var json = JsonSerializer.Serialize(product);
 
-            var response = await _httpClient.PutAsJsonAsync($"https://10.0.2.2:7187/api/Product", editProductfDTO);
+            var response = await _httpClient.PutAsJsonAsync($"https://10.0.2.2:7187/api/Product", product);
 
             if (response.IsSuccessStatusCode)
             {
@@ -149,7 +142,6 @@ public class ProductRepository
             else
             {
                 var errorContent = await response.Content.ReadAsStringAsync();
-                //throw new HttpRequestException($"Error: {response.StatusCode}, {errorContent}");
                 return false;
             }
 

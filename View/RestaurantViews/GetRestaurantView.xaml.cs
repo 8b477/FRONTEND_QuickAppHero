@@ -4,10 +4,12 @@ namespace FRONTEND_QuickAppHero.View;
 
 public partial class GetRestaurantView : ContentPage
 {
-  public GetRestaurantView()
+  private readonly GetRestaurantViewModel _vm;
+  public GetRestaurantView(GetRestaurantViewModel vm)
   {
     InitializeComponent();
-    BindingContext = new GetRestaurantViewModel();
+    _vm = vm;
+    BindingContext = _vm;
   }
  
 }

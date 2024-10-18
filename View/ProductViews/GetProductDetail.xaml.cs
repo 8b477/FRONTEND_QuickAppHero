@@ -4,12 +4,11 @@ namespace FRONTEND_QuickAppHero.View;
 
 public partial class GetProductDetail : ContentPage
 {
-
 	private readonly GetProductDetailViewModel _vm;
-    public GetProductDetail()
+    public GetProductDetail(GetProductDetailViewModel vm)
 	{
 		InitializeComponent();
-		_vm = new GetProductDetailViewModel();
+		_vm = vm;
 		BindingContext = _vm;
 	}
 }

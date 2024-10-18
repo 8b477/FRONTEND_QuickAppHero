@@ -1,10 +1,9 @@
-using FRONTEND_QuickAppHero.Models.DTO.RestaurantDto;
+using FRONTEND_QuickAppHero.Models.DTO;
 
 using System.Diagnostics;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
-
 
 
 namespace FRONTEND_QuickAppHero.Models.Repository;
@@ -43,8 +42,8 @@ public class RestaurantRepository
 
     #region <-------------> VARIABLE <------------->
 
-    public List<GetAllRestaurantsDto>? restaurants;
-    public GetOneCompleteDto? restaurantById;
+    public List<RestaurantDto>? restaurants;
+    public RestaurantDto? restaurantById;
 
     #endregion
 
@@ -56,17 +55,15 @@ public class RestaurantRepository
     {
         try
         {
-            // Get and send Token at httpRequestHeader
             var token = await SecureStorage.GetAsync("token");
             _httpClient.DefaultRequestHeaders.Authorization =
                 new AuthenticationHeaderValue("Bearer", token);
-            //---------------------------------------------
+
             JsonContent jsonContent = JsonContent.Create(dto);
             HttpResponseMessage response = await _httpClient.PostAsync("https://10.0.2.2:7187/api/Restaurant", jsonContent);
         }
         catch (Exception ex)
         {
-            // bool error = ex is HttpRequestException && ex.InnerException != null;
             if (ex is HttpRequestException _errorHttp)
             {
                 Debug.WriteLine($"HTTP Request Exception: {ex.Message}");
@@ -88,7 +85,7 @@ public class RestaurantRepository
 
     #region <-------------> GET <------------->
 
-    public async Task<List<GetAllRestaurantsDto>?> GetAllRestaurantsAsync()
+    public async Task<List<RestaurantDto>?> GetAllRestaurantsAsync()
     {
         try
         {
@@ -100,7 +97,7 @@ public class RestaurantRepository
             if (response.IsSuccessStatusCode)
             {
                 string content = await response.Content.ReadAsStringAsync();
-                restaurants = JsonSerializer.Deserialize<List<GetAllRestaurantsDto>?>(content, _serializerOptions);
+                restaurants = JsonSerializer.Deserialize<List<RestaurantDto>?>(content, _serializerOptions);
             }
         }
         catch (Exception ex)
@@ -122,7 +119,7 @@ public class RestaurantRepository
     }
 
 
-    public async Task<GetOneCompleteDto?> GetById(int id)
+    public async Task<RestaurantDto?> GetById(int id)
     {
         try
         {
@@ -134,7 +131,7 @@ public class RestaurantRepository
             if (response.IsSuccessStatusCode)
             {
                 string content = await response.Content.ReadAsStringAsync();
-                restaurantById = JsonSerializer.Deserialize<GetOneCompleteDto?>(content, _serializerOptions);
+                restaurantById = JsonSerializer.Deserialize<RestaurantDto?>(content, _serializerOptions);
             }
 
         }
@@ -156,7 +153,6 @@ public class RestaurantRepository
         }
         return restaurantById;
     }
-
 
     #endregion
 
@@ -191,14 +187,6 @@ public class RestaurantRepository
             }
         }
     }
-
-    #endregion
-
-
-
-    #region <-------------> DELETE <------------->
-
-
 
     #endregion
 

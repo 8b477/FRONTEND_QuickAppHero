@@ -4,10 +4,6 @@
              xmlns:vm="clr-namespace:FRONTEND_QuickAppHero.Models.Repository"
              x:Class="FRONTEND_QuickAppHero.View.AddRestaurantView"
              Title="AddView">
-
-    <ContentPage.BindingContext>
-        <vm:RestaurantRepository/>
-    </ContentPage.BindingContext>
     
     <VerticalStackLayout Spacing="10" Padding="20">
         <Label Text="Restaurant's name" />

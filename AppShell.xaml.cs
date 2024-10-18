@@ -38,12 +38,9 @@ namespace FRONTEND_QuickAppHero
         {
             base.OnNavigating(args);
 
-            var db1 = args.Target.Location.OriginalString;
-
             if (isResetting)
                 return;
           
-
             if (args.Source == ShellNavigationSource.ShellSectionChanged
                 && args.Target.Location.OriginalString.Contains("//restaurants"))
             {
@@ -59,5 +56,7 @@ namespace FRONTEND_QuickAppHero
                 }
             }
         }
+
+
     }
 }

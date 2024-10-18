@@ -1,43 +1,56 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-using FRONTEND_QuickAppHero.Models.DTO.OwnerDtos;
+using FRONTEND_QuickAppHero.Models.DTO;
 using FRONTEND_QuickAppHero.Models.Repository;
 
 namespace FRONTEND_QuickAppHero.ViewModels
 {
     public partial class OwnerViewModel : ObservableObject
     {
+        // <--------------------------------> TODO <-------------------------------->
+        // 
+        // <--------------------------------> **** <-------------------------------->
+
+
+
+        #region <-------------> DEPENDENCY <------------->
+
         private readonly OwnerRepository _repository;
-
-
-        [ObservableProperty]
-        private List<GetAllOwnerDto> _owners;
-
-        public OwnerViewModel()
-        {
-            _repository = new OwnerRepository();
-        }
-
         public OwnerViewModel(OwnerRepository repository)
         {
             _repository = repository;
         }
 
+        #endregion
+
+
+
+        #region <-------------> VARIABLE <------------->
+
+        [ObservableProperty]
+        private List<OwnerDto> _owners;
+
+        #endregion
+
+
+
+        #region <-------------> GET <------------->
 
         [RelayCommand]
         public async Task GetAllOwnersAsync()
         {
             try
             {
-
                 Owners = await _repository.GetAllOwnerAsync();
             }
             catch (Exception ex)
             {
-
                 System.Diagnostics.Debug.WriteLine($"Error loading owner: {ex.Message}");
             }
         }
+
+        #endregion
+
     }
 }

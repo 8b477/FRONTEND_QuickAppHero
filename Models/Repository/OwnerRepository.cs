@@ -1,4 +1,4 @@
-﻿using FRONTEND_QuickAppHero.Models.DTO.OwnerDtos;
+﻿using FRONTEND_QuickAppHero.Models.DTO;
 
 using System.Diagnostics;
 using System.Text.Json;
@@ -40,7 +40,7 @@ namespace FRONTEND_QuickAppHero.Models.Repository
 
         #region <-------------> VARIABLE <------------->
 
-        public List<GetAllOwnerDto>? ownerList;
+        public List<OwnerDto>? ownerList;
 
         #endregion
 
@@ -54,7 +54,7 @@ namespace FRONTEND_QuickAppHero.Models.Repository
 
         #region <-------------> GET <------------->
 
-        public async Task<List<GetAllOwnerDto>?> GetAllOwnerAsync()
+        public async Task<List<OwnerDto>?> GetAllOwnerAsync()
         {
             try
             {
@@ -62,7 +62,7 @@ namespace FRONTEND_QuickAppHero.Models.Repository
                 if (response.IsSuccessStatusCode)
                 {
                     string content = await response.Content.ReadAsStringAsync();
-                    ownerList = JsonSerializer.Deserialize<List<GetAllOwnerDto>?>(content, _serializerOptions);
+                    ownerList = JsonSerializer.Deserialize<List<OwnerDto>?>(content, _serializerOptions);
                 }
             }
             catch (Exception ex)
@@ -87,18 +87,6 @@ namespace FRONTEND_QuickAppHero.Models.Repository
 
 
 
-        #region <-------------> UPDATE <------------->
-
-        #endregion
-
-
-
-        #region <-------------> DELETE <------------->
-
-        #endregion
-
-
-
         #region <-------------> TOOLS <------------->
 
         private HttpClientHandler GetSSLForDebugMod()
@@ -112,7 +100,6 @@ namespace FRONTEND_QuickAppHero.Models.Repository
         }
 
         #endregion
-
 
     }
 }

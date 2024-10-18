@@ -2,11 +2,10 @@
 using CommunityToolkit.Mvvm.Input;
 using Mopups.Services;
 
-using FRONTEND_QuickAppHero.Models.DTO.StaffDtos;
+using FRONTEND_QuickAppHero.Models.DTO;
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.View;
 using FRONTEND_QuickAppHero.Services;
-
 
 
 namespace FRONTEND_QuickAppHero.ViewModels
@@ -15,13 +14,25 @@ namespace FRONTEND_QuickAppHero.ViewModels
     [QueryProperty("RestaurantId", "restaurantId")]
     public partial class StaffByIdDetailViewModel : ObservableObject
     {
+        // <--------------------------------> TODO <-------------------------------->
+        // 
+        // <--------------------------------> **** <-------------------------------->
+
+
+
+        #region <-------------> DEPENDENCY <------------->
+
         private readonly StaffRepository _staffRepository;
-        private readonly string _currentRoute;
-        public StaffByIdDetailViewModel()
+        public StaffByIdDetailViewModel(StaffRepository staffRepository)
         {
-            _staffRepository = new StaffRepository();
+            _staffRepository = staffRepository;
         }
 
+        #endregion
+
+
+
+        #region <-------------> VARIABLE <------------->
 
         private string _staffId;
         public string StaffId
@@ -39,17 +50,22 @@ namespace FRONTEND_QuickAppHero.ViewModels
         {
             get => _restaurantId;
             set => _restaurantId = value;
-            
+
         }
 
         [ObservableProperty]
-        private GetStaffDto _staffDto;
+        private StaffDto _staffDto;
 
+        #endregion
+
+
+
+        #region <-------------> LOAD <------------->
 
         [RelayCommand]
         private async Task LoadStaffById()
         {
-            if(int.TryParse(StaffId, out int idStaff))
+            if (int.TryParse(StaffId, out int idStaff))
             {
                 var result = await _staffRepository.GetById(idStaff)
                     ??
@@ -59,6 +75,11 @@ namespace FRONTEND_QuickAppHero.ViewModels
             }
         }
 
+        #endregion
+
+
+
+        #region <-------------> UPDATE <------------->
 
         [RelayCommand]
         private async Task ModifierPopup()
@@ -78,6 +99,12 @@ namespace FRONTEND_QuickAppHero.ViewModels
             }
         }
 
+        #endregion
+
+
+
+        #region <-------------> DELETE <------------->
+
         [RelayCommand]
         private async Task Delete(int idStaff)
         {
@@ -86,14 +113,16 @@ namespace FRONTEND_QuickAppHero.ViewModels
             bool response = await _staffRepository.Delete(idStaff);
             if (!response)
             {
-                 DialogService.DisplayAlert("Erreur", "Le Staff n'a pas été supprimé", "OK");
+                DialogService.DisplayAlert("Erreur", "Le Staff n'a pas été supprimé", "OK");
             }
             else
             {
                 DialogService.DisplayAlert("Succès", "Le Staff a été correctement supprimé", "OK");
-                await Shell.Current.GoToAsync("..");
+                await Shell.Current.GoToAsync($"staffs?id={idStaff}");
             }
         }
+
+        #endregion
 
     }
 }

@@ -1,17 +1,38 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using FRONTEND_QuickAppHero.Models.DTO.RestaurantDto;
+
+using FRONTEND_QuickAppHero.Models.DTO;
 using FRONTEND_QuickAppHero.Models.Repository;
 
 namespace FRONTEND_QuickAppHero.ViewModels;
 public partial class GetRestaurantViewModel : ObservableObject
 {
+    // <--------------------------------> TODO <-------------------------------->
+    // 
+    // <--------------------------------> **** <-------------------------------->
 
-    #region Private Variables
+
+
+    #region <-------------> DEPENDENCY <------------->
+
+    private readonly RestaurantRepository _repository;
+    public GetRestaurantViewModel(RestaurantRepository repository)
+    {
+        _repository = repository;
+        Restaurants = [];
+        Task.Run(LoadRestaurantsAsync);
+    }
+
+    #endregion
+
+
+
+    #region <-------------> VARIABLE <------------->
 
     [ObservableProperty]
-    private ObservableCollection<GetAllRestaurantsDto> _restaurants;
+    private ObservableCollection<RestaurantDto> _restaurants;
+
     [ObservableProperty]
     private bool _isLoading;
 
@@ -24,22 +45,9 @@ public partial class GetRestaurantViewModel : ObservableObject
     #endregion
 
 
-    #region DI
-    private readonly RestaurantRepository _repository;
 
+    #region <-------------> LOAD <------------->
 
-    public GetRestaurantViewModel()
-    {
-        _repository = new RestaurantRepository();
-        Restaurants = new ObservableCollection<GetAllRestaurantsDto>();
-        // Chargement initial des données
-        Task.Run(LoadRestaurantsAsync);
-    }
-
-    #endregion
-
-
-    #region GetAllMethod
     [RelayCommand]
     private async Task LoadRestaurantsAsync()
     {
@@ -56,8 +64,7 @@ public partial class GetRestaurantViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"Error loading restaurants: {ex.Message}");
-            // Vous pourriez ajouter ici une logique pour afficher une erreur à l'utilisateur
+            Console.WriteLine($"Error loading restaurants: {ex.Message}");
         }
         finally
         {
@@ -68,39 +75,34 @@ public partial class GetRestaurantViewModel : ObservableObject
     #endregion
 
 
-    #region GetByIdMethod
+
+    #region <-------------> GET <------------->
+
     [RelayCommand]
-    public async Task GetRestoById(GetAllRestaurantsDto dto)
+    public async Task GetRestoById(RestaurantDto dto)
     {
         if (dto != null)
         {
-            try
-            {
-                var navigationParameter = new Dictionary<string, object>
+            var navigationParameter = new Dictionary<string, object>
             {
                 { "id", dto.Id }
             };
-                await Shell.Current.GoToAsync("restaurant", navigationParameter);
-            }
-            catch (Exception ex)
-            {
-                // Log the exception or show an error message
-                Console.WriteLine($"Navigation error: {ex.Message}");
-            }
-        }
-        else
-        {
-            // Handle the case where dto is null
-            Console.WriteLine("GetRestoById was called with a null dto");
+            await Shell.Current.GoToAsync("restaurant", navigationParameter);
         }
     }
+
     #endregion
 
-    #region Navigation Methods
+
+
+    #region <-------------> NAVIGATIONG <------------->
+
     [RelayCommand]
     private async Task NavigateToAddResto()
     {
         await Shell.Current.GoToAsync($"add");
     }
+
     #endregion
+
 }

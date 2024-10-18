@@ -1,14 +1,12 @@
-﻿
-
+﻿using Mopups.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-using FRONTEND_QuickAppHero.Models.DTO.ProductDtos;
+using FRONTEND_QuickAppHero.Models.DTO;
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.Services;
 using FRONTEND_QuickAppHero.View;
 
-using Mopups.Services;
 
 namespace FRONTEND_QuickAppHero.ViewModels
 {
@@ -17,7 +15,8 @@ namespace FRONTEND_QuickAppHero.ViewModels
     public partial class GetProductDetailViewModel : ObservableObject
     {
         // <--------------------------------> TODO <-------------------------------->
-        // 
+        // UPDATE :
+        // -> Need to add default value for Category list when product is modified
         // <--------------------------------> **** <-------------------------------->
 
 
@@ -71,18 +70,26 @@ namespace FRONTEND_QuickAppHero.ViewModels
         #endregion
 
 
+
+        #region <-------------> LOAD <------------->
+
         [RelayCommand]
         private async Task LoadProduct()
         {
-            if (!int.TryParse(IdProduct, out int id)) 
+            if (!int.TryParse(IdProduct, out int id))
                 throw new ArgumentException("Erreur de conversion, impossible de convertir le string en int, dans la méthode LoadProduct dans la classe GetProductDetailViewModel", "param : IdProduct");
 
-            if(id == 0)
-                    throw new ArgumentException("Erreur : l'id est égal à zéro dans la méthode LoadProduct() dans la classe GetProductDetailViewModel", "param : id");
+            if (id == 0)
+                throw new ArgumentException("Erreur : l'id est égal à zéro dans la méthode LoadProduct() dans la classe GetProductDetailViewModel", "param : id");
 
             Product = await _productRepository.GetProductAsync(id);
         }
 
+        #endregion
+
+
+
+        #region <-------------> UPDATE <------------->
 
         [RelayCommand]
         private async Task ModifierPopup()
@@ -105,11 +112,16 @@ namespace FRONTEND_QuickAppHero.ViewModels
             }
         }
 
+        #endregion
+
+
+
+        #region <-------------> DELETE <------------->
 
         [RelayCommand]
         private async Task Delete()
         {
-            if(!int.TryParse(IdProduct, out int id))
+            if (!int.TryParse(IdProduct, out int id))
                 return;
 
             bool response = await _productRepository.Delete(id);
@@ -124,5 +136,8 @@ namespace FRONTEND_QuickAppHero.ViewModels
                 await Shell.Current.GoToAsync("..");
             }
         }
+
+        #endregion
+
     }
 }
