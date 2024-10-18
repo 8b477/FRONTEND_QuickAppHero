@@ -1,11 +1,10 @@
-using FRONTEND_QuickAppHero.Models.DTO.StaffDtos;
+using FRONTEND_QuickAppHero.Models.DTO;
 using FRONTEND_QuickAppHero.Models.Enumerations;
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.Services;
 
 using Mopups.Pages;
 using Mopups.Services;
-
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
@@ -14,35 +13,15 @@ namespace FRONTEND_QuickAppHero.View
 {
     public partial class ModifierStaffPopup : PopupPage, INotifyPropertyChanged
     {
+        // <--------------------------------> TODO <-------------------------------->
+        // 
+        // <--------------------------------> **** <-------------------------------->
+
+
+
+        #region <-------------> DEPENDENCY <------------->
+
         private readonly StaffRepository _staffRepository;
-        private int _idStaff;
-        private int _idRestau;
-        private string _name = string.Empty;
-        private Roles _role;
-
-        public int IdStaff
-        {
-            get => _idStaff;
-            set => SetProperty(ref _idStaff, value);
-        }
-
-        public string Name
-        {
-            get => _name;
-            set => SetProperty(ref _name, value);
-        }
-
-        public Roles Role
-        {
-            get => _role;
-            set => SetProperty(ref _role, value);
-        }
-
-        public int IdRestau
-        {
-            get => _idRestau;
-            set => SetProperty(ref _idRestau, value);
-        }
 
         public ModifierStaffPopup(int id, string name, Roles role, int idRestaurant, StaffRepository staffRepo)
         {
@@ -65,6 +44,51 @@ namespace FRONTEND_QuickAppHero.View
             }
         }
 
+        #endregion
+
+
+
+        #region <-------------> VARIABLE <------------->
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        private int _idStaff;
+        public int IdStaff
+        {
+            get => _idStaff;
+            set => SetProperty(ref _idStaff, value);
+        }
+
+
+        private string _name = string.Empty;
+        public string Name
+        {
+            get => _name;
+            set => SetProperty(ref _name, value);
+        }
+
+
+        private Roles _role;
+        public Roles Role
+        {
+            get => _role;
+            set => SetProperty(ref _role, value);
+        }
+
+
+        private int _idRestau;
+        public int IdRestau
+        {
+            get => _idRestau;
+            set => SetProperty(ref _idRestau, value);
+        }
+
+        #endregion
+
+
+
+        #region <-------------> SAVE <------------->
+
         private async void OnSaveClicked(object sender, EventArgs e)
         {
             try
@@ -80,12 +104,22 @@ namespace FRONTEND_QuickAppHero.View
             }
         }
 
+        #endregion
+
+
+
+        #region <-------------> CANCEL <------------->
+
         private async void OnCancelClicked(object sender, EventArgs e)
         {
             await MopupService.Instance.PopAsync();
         }
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        #endregion
+
+
+
+        #region <-------------> TOOLS <------------->
 
         protected bool SetProperty<T>(ref T field, T value, [CallerMemberName] string propertyName = null)
         {
@@ -99,5 +133,8 @@ namespace FRONTEND_QuickAppHero.View
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
+
+        #endregion
+
     }
 }

@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using FRONTEND_QuickAppHero.Models.DTO.RestaurantDto;
+
+using FRONTEND_QuickAppHero.Models.DTO;
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.Services;
 
@@ -9,15 +10,28 @@ namespace FRONTEND_QuickAppHero.ViewModels
     [QueryProperty("RestaurantId", "id")]
     public partial class RestaurantByIdDetailViewModel : ObservableObject
     {
-        private readonly RestaurantRepository _repository;
+        // <--------------------------------> TODO <-------------------------------->
+        // 
+        // <--------------------------------> **** <-------------------------------->
 
-        public RestaurantByIdDetailViewModel()
+
+
+        #region <-------------> DEPENDENCY <------------->
+
+        private readonly RestaurantRepository _repository;
+        public RestaurantByIdDetailViewModel(RestaurantRepository repository)
         {
-            _repository = new RestaurantRepository();
+            _repository = repository;
         }
 
+        #endregion
+
+
+
+        #region <-------------> VARIABLE <------------->
+
         [ObservableProperty]
-        private GetOneCompleteDto _restaurant;
+        private RestaurantDto _restaurant;
 
         private int _restaurantId;
         public int RestaurantId
@@ -39,16 +53,37 @@ namespace FRONTEND_QuickAppHero.ViewModels
         [ObservableProperty]
         private bool _dialogIsOpen = false;
 
+        #endregion
+
+
+
+        #region <-------------> LOAD <------------->
 
         [RelayCommand]
         private async Task LoadRestaurant()
         {
             Restaurant = await _repository.GetById(RestaurantId);
             NewName = Restaurant.Name;
-            NewTables_qnt = Restaurant.TableQuantity;
+            NewTables_qnt = Restaurant.Tables_qnt;
         }
 
+        #endregion
 
+
+
+        #region <-------------> GET <------------->
+
+        [RelayCommand]
+        private async Task NavigateToStaffs(RestaurantDto dto)
+        {
+            await Shell.Current.GoToAsync($"staffs?id={dto.Id}");
+        }
+
+        #endregion
+
+
+
+        #region <-------------> UPDATE <------------->
 
         [RelayCommand]
         private async Task EditRestaurant()
@@ -60,7 +95,6 @@ namespace FRONTEND_QuickAppHero.ViewModels
             }
             else
             {
-                
                 EditRestaurantDto dto = new EditRestaurantDto
                 {
                     Name = NewName,
@@ -73,13 +107,11 @@ namespace FRONTEND_QuickAppHero.ViewModels
             }
         }
 
+        #endregion
 
-        [RelayCommand]
-        private async Task GetStaffs(GetOneCompleteDto dto)
-        {
-            await Shell.Current.GoToAsync($"staffs?id={dto.Id}");
-        }
 
+
+        #region <-------------> NAVIGATION <------------->
 
         [RelayCommand]
         public async Task NavigateToProducts()
@@ -87,7 +119,6 @@ namespace FRONTEND_QuickAppHero.ViewModels
             try
             {
                 await Shell.Current.GoToAsync($"products?id={RestaurantId}");
-
             }
             catch (Exception ex)
             {
@@ -95,12 +126,19 @@ namespace FRONTEND_QuickAppHero.ViewModels
             }
         }
 
+        #endregion
+
+
+
+        #region <-------------> TOOLS <------------->
+
         [RelayCommand]
         private void SwitchDialog()
         {
             DialogIsOpen = !DialogIsOpen;
         }
 
-       
+        #endregion
+
     }
 }

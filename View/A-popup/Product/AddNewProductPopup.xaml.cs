@@ -1,4 +1,4 @@
-using FRONTEND_QuickAppHero.Models.DTO.ProductDtos;
+using FRONTEND_QuickAppHero.Models.DTO;
 using FRONTEND_QuickAppHero.Models.Enumerations;
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.Services;
@@ -12,48 +12,15 @@ namespace FRONTEND_QuickAppHero.View;
 
 public partial class AddNewProductPopup : PopupPage, INotifyPropertyChanged
 {
-    private int _idRestau;
-    private string _name;
-    private string _description;
-    private double _price;
-    private Categories _category;
-    private List<int> categoriesConvert = [];
+    // <--------------------------------> TODO <-------------------------------->
+    // 
+    // <--------------------------------> **** <-------------------------------->
+
+
+
+    #region <-------------> DEPENDENCY <------------->
+
     private readonly ProductRepository _productRepository;
-
-
-
-
-    public int IdRestau
-    {
-        get => _idRestau;
-        set => SetProperty(ref _idRestau, value);
-    }
-
-    public string Name
-    {
-        get => _name;
-        set => SetProperty(ref _name, value);
-    }
-
-    public string Description
-    {
-        get => _description;
-        set => SetProperty(ref _description, value);
-    }
-
-    public double Price
-    {
-        get => _price;
-        set => SetProperty(ref _price, value);
-    }
-
-
-    public Categories Category
-    {
-        get => _category;
-        set => SetProperty(ref _category, value);
-    }
-
 
     public AddNewProductPopup(int idRestau, ProductRepository productRepo)
     {
@@ -63,6 +30,61 @@ public partial class AddNewProductPopup : PopupPage, INotifyPropertyChanged
 
         _productRepository = productRepo ?? throw new ArgumentNullException(nameof(productRepo));
     }
+
+    #endregion
+
+
+
+    #region <-------------> VARIABLE <------------->
+
+    private List<int> categoriesConvert = [];
+
+    public event PropertyChangedEventHandler PropertyChanged;
+
+    private int _idRestau;
+    public int IdRestau
+    {
+        get => _idRestau;
+        set => SetProperty(ref _idRestau, value);
+    }
+
+
+    private string _name;
+    public string Name
+    {
+        get => _name;
+        set => SetProperty(ref _name, value);
+    }
+
+
+    private string _description;
+    public string Description
+    {
+        get => _description;
+        set => SetProperty(ref _description, value);
+    }
+
+
+    private double _price;
+    public double Price
+    {
+        get => _price;
+        set => SetProperty(ref _price, value);
+    }
+
+
+    private Categories _category;
+    public Categories Category
+    {
+        get => _category;
+        set => SetProperty(ref _category, value);
+    }
+
+    #endregion
+
+
+
+    #region <-------------> SAVE <------------->
 
     private async void OnSaveClicked(object sender, EventArgs e)
     {
@@ -89,12 +111,22 @@ public partial class AddNewProductPopup : PopupPage, INotifyPropertyChanged
         }
     }
 
+    #endregion
+
+
+
+    #region <-------------> CANCEL <------------->
+
     private async void OnCancelClicked(object sender, EventArgs e)
     {
         await MopupService.Instance.PopAsync();
     }
 
-    public event PropertyChangedEventHandler PropertyChanged;
+    #endregion
+
+
+
+    #region <-------------> TOOLS <------------->
 
     protected bool SetProperty<T>(ref T field, T value, [CallerMemberName] string propertyName = null)
     {
@@ -108,4 +140,7 @@ public partial class AddNewProductPopup : PopupPage, INotifyPropertyChanged
     {
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
+
+    #endregion
+
 }

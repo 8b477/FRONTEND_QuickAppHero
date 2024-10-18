@@ -1,4 +1,4 @@
-using FRONTEND_QuickAppHero.Models.DTO.StaffDtos;
+using FRONTEND_QuickAppHero.Models.DTO;
 
 using System.Diagnostics;
 using System.Net.Http.Headers;
@@ -41,9 +41,9 @@ public class StaffRepository
 
     #region <-------------> VARIABLE <------------->
 
-    public List<GetStaffDto>? staffs;
-    public GetStaffDto? staff;
-    public GetStaffDto? upStaff;
+    public List<StaffDto>? staffs;
+    public StaffDto? staff;
+    public StaffDto? upStaff;
 
     #endregion
 
@@ -81,7 +81,7 @@ public class StaffRepository
 
     #region <-------------> GET <------------->
 
-    public async Task<List<GetStaffDto>?> GetAllStaffAsync(int restaurantId)
+    public async Task<List<StaffDto>?> GetAllStaffAsync(int restaurantId)
     {
         try
         {
@@ -93,7 +93,7 @@ public class StaffRepository
             if (response.IsSuccessStatusCode)
             {
                 string content = await response.Content.ReadAsStringAsync();
-                staffs = JsonSerializer.Deserialize<List<GetStaffDto>?>(content, _serializerOptions);
+                staffs = JsonSerializer.Deserialize<List<StaffDto>?>(content, _serializerOptions);
             }
         }
         catch (Exception ex)
@@ -116,7 +116,7 @@ public class StaffRepository
     }
 
 
-    public async Task<GetStaffDto?> GetById(int id)
+    public async Task<StaffDto?> GetById(int id)
     {
         try
         {
@@ -128,7 +128,7 @@ public class StaffRepository
             if (response.IsSuccessStatusCode)
             {
                 string content = await response.Content.ReadAsStringAsync();
-                staff = JsonSerializer.Deserialize<GetStaffDto>(content, _serializerOptions)
+                staff = JsonSerializer.Deserialize<StaffDto>(content, _serializerOptions)
                         ??
                         throw new ArgumentNullException("JsonSerializer.Deserialize<GetStaffDto>", "La valeur de retour est null");
             }
@@ -147,7 +147,7 @@ public class StaffRepository
 
     #region <-------------> UPDATE <------------->
 
-    public async Task<GetStaffDto?> Edit(int id, UpdateStaffDto staff)
+    public async Task<StaffDto?> Edit(int id, UpdateStaffDto staff)
     {
         try
         {
@@ -166,7 +166,7 @@ public class StaffRepository
             if (response.IsSuccessStatusCode)
             {
                 var content = await response.Content.ReadAsStringAsync();
-                return JsonSerializer.Deserialize<GetStaffDto>(content, _serializerOptions);
+                return JsonSerializer.Deserialize<StaffDto>(content, _serializerOptions);
             }
             else
             {

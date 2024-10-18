@@ -9,44 +9,57 @@ namespace FRONTEND_QuickAppHero.Services
     {
         public static void AddDependencyInjection(this IServiceCollection service)
         {
-            // Restaurant
+
+            #region <-------------> RESTAURANT <------------->
+
             service.AddTransient<RestaurantRepository>();
+
+            service.AddTransient<AddRestaurantView>();
             service.AddTransient<AddRestaurantViewModel>();
-            service.AddTransient<GetRestaurantViewModel>();
+
             service.AddTransient<GetRestaurantView>();
-            service.AddTransient<RestaurantByIdDetailViewModel>();
+            service.AddTransient<GetRestaurantViewModel>();
+
             service.AddTransient<GetOneView>();
+            service.AddTransient<RestaurantByIdDetailViewModel>();
+
+            #endregion
 
 
+            #region <-------------> STAFF <------------->
 
-            // Staff
             service.AddTransient<StaffRepository>();
-            service.AddTransient<GetStaffViewModel>();
+
             service.AddTransient<GetStaffView>();
-            service.AddTransient<StaffByIdDetailViewModel>();
+            service.AddTransient<GetStaffViewModel>();
+
             service.AddTransient<GetDetailsStaffView>();
+            service.AddTransient<StaffByIdDetailViewModel>();
+
+            #endregion
 
 
-            // Login
+            #region <-------------> LOGIN <------------->
+
             service.AddTransient<LoginRepository>();
-            service.AddTransient<LoginViewModel>();
+
             service.AddTransient<LoginPageView>();
             service.AddTransient<LoginViewModel>();
-            service.AddTransient<LoginPageView>();
+
+            #endregion
 
 
+            #region <-------------> PRODUCT <------------->
 
-            // Products
+            service.AddTransient<ProductRepository>();
+
             service.AddTransient<GetProductsView>();
             service.AddTransient<GetProductsViewModel>();
-            //service.AddTransient<GetProductDetailViewModel>();
-            //service.AddTransient<GetProductDetail>();
 
+            service.AddTransient<GetProductDetail>();
+            service.AddTransient<GetProductDetailViewModel>();
 
-
-            // POPUP / MODAL
-            service.AddTransient<ModifierStaffPopup>();
-            //service.AddTransient<ModifierProductPopup>();
+            #endregion
         }
     }
 }

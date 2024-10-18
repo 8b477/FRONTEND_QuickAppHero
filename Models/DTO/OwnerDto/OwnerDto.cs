@@ -1,9 +1,8 @@
-﻿namespace FRONTEND_QuickAppHero.Models.DTO.OwnerDtos
+﻿namespace FRONTEND_QuickAppHero.Models.DTO
 {
-    public class GetAllOwnerDto
+    public class OwnerDto
     {
         public int Id { get; set; }
         public string Name { get; set; }
-
     }
 }

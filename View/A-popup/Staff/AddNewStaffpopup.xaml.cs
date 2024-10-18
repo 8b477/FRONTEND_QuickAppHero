@@ -1,4 +1,4 @@
-using FRONTEND_QuickAppHero.Models.DTO.StaffDtos;
+using FRONTEND_QuickAppHero.Models.DTO;
 using FRONTEND_QuickAppHero.Models.Enumerations;
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.Services;
@@ -12,48 +12,70 @@ namespace FRONTEND_QuickAppHero.View;
 
 public partial class AddNewStaffpopup : PopupPage, INotifyPropertyChanged
 {
-    private int _idRestau;
-    private string _name;
-    private Roles _role;
+    // <--------------------------------> TODO <-------------------------------->
+    // 
+    // <--------------------------------> **** <-------------------------------->
+
+
+
+    #region <-------------> DEPENDENCY <------------->
 
     private readonly StaffRepository _staffRepository;
 
+    public AddNewStaffpopup(int idRestau, string name, Roles role, StaffRepository staffRepo)
+    {
+        InitializeComponent();
+
+        BindingContext = this;
+
+        IdRestau = idRestau;
+        Name = name;
+        Role = role;
+        _staffRepository = staffRepo ?? throw new ArgumentNullException(nameof(staffRepo));
+    }
+
+    #endregion
+
+
+
+    #region <-------------> VARIABLE <------------->
+
+    public event PropertyChangedEventHandler PropertyChanged;
+
+    private int _idRestau;
     public int IdRestau
     {
         get => _idRestau;
         set => SetProperty(ref _idRestau, value);
     }
 
+
+    private string _name;
     public string Name
     {
         get => _name;
         set => SetProperty(ref _name, value);
     }
 
+
+    private Roles _role;
     public Roles Role
     {
         get => _role;
         set => SetProperty(ref _role, value);
     }
 
+    #endregion
 
-    public AddNewStaffpopup(int idRestau, string name, Roles role, StaffRepository staffRepo)
-    {
-            InitializeComponent();
 
-            BindingContext = this;
 
-            IdRestau = idRestau;
-            Name = name;
-            Role = role;
-            _staffRepository = staffRepo ?? throw new ArgumentNullException(nameof(staffRepo));
-    }
+    #region <-------------> SAVE <------------->
 
     private async void OnSaveClicked(object sender, EventArgs e)
     {
         try
         {
-            CreateStaffDto staffDto = new (IdRestau,Name, Role);
+            CreateStaffDto staffDto = new(IdRestau, Name, Role);
             await _staffRepository.AddStaff(staffDto);
             await MopupService.Instance.PopAsync();
             await Shell.Current.GoToAsync($"staffs?id={IdRestau}");
@@ -64,12 +86,22 @@ public partial class AddNewStaffpopup : PopupPage, INotifyPropertyChanged
         }
     }
 
+    #endregion
+
+
+
+    #region <-------------> CANCEL <------------->
+
     private async void OnCancelClicked(object sender, EventArgs e)
     {
         await MopupService.Instance.PopAsync();
     }
 
-    public event PropertyChangedEventHandler PropertyChanged;
+    #endregion
+
+
+
+    #region <-------------> TOOLS <------------->
 
     protected bool SetProperty<T>(ref T field, T value, [CallerMemberName] string propertyName = null)
     {
@@ -83,4 +115,7 @@ public partial class AddNewStaffpopup : PopupPage, INotifyPropertyChanged
     {
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
+
+    #endregion
+
 }

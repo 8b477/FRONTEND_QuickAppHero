@@ -9,23 +9,30 @@ namespace FRONTEND_QuickAppHero.ViewModels;
 
 public partial class LoginViewModel : ObservableObject
 {
+    // <--------------------------------> TODO <-------------------------------->
+    // 
+    // <--------------------------------> **** <-------------------------------->
 
-    #region DI
+
+
+    #region <-------------> DEPENDENCY <------------->
+
     private readonly LoginRepository _loginService;
     public ColumnDefinitionCollection GridColumns => GridHelpers.LoginGridDisplay(isWide);
 
-    public LoginViewModel()
+    public LoginViewModel(LoginRepository loginService)
     {
-        _loginService = new LoginRepository();
+        _loginService = loginService;
     }
+
     #endregion
 
 
-    #region Variables (normal)
+
+    #region <-------------> VARIABLE <------------->
+
     public bool isWide => ScreenWidth > 600;
-    #endregion
 
-    #region Variables (observable)
     [ObservableProperty]
     private string _mail = "michel@mail.be";
 
@@ -37,9 +44,13 @@ public partial class LoginViewModel : ObservableObject
 
     [ObservableProperty]
     private double _screenWidth;
+
     #endregion
 
-    #region Command methods (event)
+
+
+    #region <-------------> LOGIN <------------->
+
     [RelayCommand]
     private async Task LoginMethod()
     {
@@ -49,9 +60,9 @@ public partial class LoginViewModel : ObservableObject
 
         if (responseAPI is null)
         {
-            DialogService.DisplayAlert("erreur interne", "oups une erreure interne s'est produite veuillez réitérer votre requête","OK");
-        }    
-  
+            DialogService.DisplayAlert("erreur interne", "oups une erreure interne s'est produite veuillez réitérer votre requête", "OK");
+        }
+
         if (!string.IsNullOrEmpty(responseAPI?.Token))
         {
             await SecureStorage.SetAsync("token", responseAPI.Token);
@@ -65,7 +76,7 @@ public partial class LoginViewModel : ObservableObject
         }
         else
         {
-            Token = await SecureStorage.GetAsync("token") ?? throw new ArgumentNullException("SecureStorage.GetAsync(\"token\")","The get value is null");
+            Token = await SecureStorage.GetAsync("token") ?? throw new ArgumentNullException("SecureStorage.GetAsync(\"token\")", "The get value is null");
 
             if (Application.Current == null)
                 throw new ArgumentNullException("Application.Current", "Can implement this element because is null");
@@ -74,6 +85,12 @@ public partial class LoginViewModel : ObservableObject
             return;
         }
     }
+
+    #endregion
+
+
+
+    #region <-------------> TOOLS <------------->
 
     [RelayCommand]
     private void SetNewScreenWidth(double screenWidth)
@@ -86,7 +103,7 @@ public partial class LoginViewModel : ObservableObject
         OnPropertyChanged(nameof(GridColumns));
         OnPropertyChanged(nameof(isWide));
     }
-    #endregion
 
+    #endregion
 
 }

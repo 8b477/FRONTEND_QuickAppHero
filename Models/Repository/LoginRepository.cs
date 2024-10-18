@@ -54,7 +54,7 @@ public class LoginRepository
         try
         {
             JsonContent jsonContent = JsonContent.Create(loginUser);
-            HttpResponseMessage response = _httpClient.PostAsync("https://10.0.2.2:7187/api/Authentication", jsonContent).Result;
+            HttpResponseMessage response = await _httpClient.PostAsync("https://10.0.2.2:7187/api/Authentication", jsonContent);
             if (response.IsSuccessStatusCode)
             {
                 string content = await response.Content.ReadAsStringAsync();
@@ -78,26 +78,6 @@ public class LoginRepository
         }
         return Token;
     }
-
-    #endregion
-
-
-
-    #region <-------------> GET <------------->
-
-
-
-    #endregion
-
-
-
-    #region <-------------> UPDATE <------------->
-
-    #endregion
-
-
-
-    #region <-------------> DELETE <------------->
 
     #endregion
 

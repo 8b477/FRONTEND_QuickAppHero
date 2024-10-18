@@ -1,19 +1,11 @@
-﻿using FRONTEND_QuickAppHero.Models.DTO.CategoryDtos;
-
-namespace FRONTEND_QuickAppHero.Models.DTO.ProductDtos
+﻿
+namespace FRONTEND_QuickAppHero.Models.DTO
 {
     public class ProductDto
     {
         public ProductDto()
         {
             
-        }
-        public ProductDto(int productID, string productName, string productDescription, double productPrice)
-        {
-            ProductID = productID;
-            ProductName = productName;
-            ProductDescription = productDescription;
-            ProductPrice = productPrice;
         }
 
         public ProductDto(int productID, string productName, string productDescription, double productPrice, List<CategoryDto> categories)
@@ -36,20 +28,20 @@ namespace FRONTEND_QuickAppHero.Models.DTO.ProductDtos
     {
         public UpProductDto() {}
 
-        public UpProductDto(int productID, string productName, string productDescription, double productPrice, List<int> categories)
+        public UpProductDto(int id, string name, string description, double price, List<int> categoriesId)
         {
-            ProductID = productID;
-            ProductName = productName;
-            ProductDescription = productDescription;
-            ProductPrice = productPrice;
-            Categories = categories;
+            Id = id;
+            Name = name;
+            Description = description;
+            Price = price;
+            CategoriesId = categoriesId;
         }
 
-        public int ProductID { get; set; }
-        public string ProductName { get; set; }
-        public string ProductDescription { get; set; }
-        public double ProductPrice { get; set; }
-        public List<int> Categories { get; set; }
+        public int Id { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public string Description { get; set; } = string.Empty;
+        public double Price { get; set; }
+        public List<int> CategoriesId { get; set; }
     }
 
     public class AddProductDto

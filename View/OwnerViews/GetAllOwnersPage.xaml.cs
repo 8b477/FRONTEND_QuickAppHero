@@ -4,18 +4,12 @@ namespace FRONTEND_QuickAppHero.View;
 
 public partial class GetAllOwnersPage : ContentPage
 {
-    public GetAllOwnersPage()
+    private readonly OwnerViewModel _vm;
+    public GetAllOwnersPage(OwnerViewModel vm)
     {
         InitializeComponent();
-
-        BindingContext = new OwnerViewModel();
-
-
-        if (BindingContext is OwnerViewModel viewModel)
-        {
-            viewModel.GetAllOwnersAsync();
-        }
+        _vm = vm;
+        BindingContext = _vm;
+        _vm.GetAllOwnersAsync();
     }
-
-
 }

@@ -1,5 +1,5 @@
 ﻿
-namespace FRONTEND_QuickAppHero.Models.DTO.CategoryDtos
+namespace FRONTEND_QuickAppHero.Models.DTO
 {
     public class CategoryDto
     {

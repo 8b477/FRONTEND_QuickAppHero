@@ -5,10 +5,7 @@
              xmlns:viewModel="clr-namespace:FRONTEND_QuickAppHero.ViewModels"
              Title="GetProducts">
 
-    <ContentPage.BindingContext>
-        <viewModel:GetProductsViewModel />
-    </ContentPage.BindingContext>
-
+    
     <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="10">
 
         <ActivityIndicator Grid.Row="2" IsVisible="True" IsRunning="{Binding IsLoading}" />

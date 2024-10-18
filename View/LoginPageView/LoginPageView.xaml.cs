@@ -4,16 +4,16 @@ namespace FRONTEND_QuickAppHero.View;
 
 public partial class LoginPageView : ContentPage
 {
-    private LoginViewModel _viewModel;
-    public LoginPageView()
+    private readonly LoginViewModel _viewModel;
+    public LoginPageView(LoginViewModel vm)
     {
         InitializeComponent();
-        _viewModel = new LoginViewModel();
-        this.BindingContext = _viewModel;
+        _viewModel = vm;
+        BindingContext = _viewModel;
 
-        this.SizeChanged += (s, e) =>
+        SizeChanged += (s, e) =>
         {
-            _viewModel.SetNewScreenWidthCommand.Execute(this.Width);
+            _viewModel.SetNewScreenWidthCommand.Execute(Width);
         };
     }
 }

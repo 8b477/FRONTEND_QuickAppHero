@@ -1,7 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-using FRONTEND_QuickAppHero.Models.DTO.RestaurantDto;
+using FRONTEND_QuickAppHero.Models.DTO;
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.Services;
 
@@ -9,19 +9,25 @@ namespace FRONTEND_QuickAppHero.ViewModels;
 
 public partial class AddRestaurantViewModel : ObservableObject
 {
+    // <--------------------------------> TODO <-------------------------------->
+    // 
+    // <--------------------------------> **** <-------------------------------->
 
-    #region DI
+
+
+    #region <-------------> DEPENDENCY <------------->
+
     private readonly RestaurantRepository _repository;
-
-    public AddRestaurantViewModel()
+    public AddRestaurantViewModel(RestaurantRepository repository)
     {
-        _repository = new RestaurantRepository();
+        _repository = repository;
     }
+
     #endregion
 
 
 
-    #region Private Variables
+    #region <-------------> VARIABLE <------------->
 
     [ObservableProperty]
     private string _newName = string.Empty;
@@ -33,7 +39,7 @@ public partial class AddRestaurantViewModel : ObservableObject
 
 
 
-    #region AddMethod
+    #region <-------------> CREATE <------------->
 
     [RelayCommand]
     private async Task AddRestaurant()
@@ -45,21 +51,18 @@ public partial class AddRestaurantViewModel : ObservableObject
 
         }
 
-        AddRestaurantDto dto = new AddRestaurantDto
+        AddRestaurantDto dto = new()
         {
             Name = NewName,
             Tables_qnt = NewTables_qnt
         };
 
-
         await _repository.AddRestaurant(dto);
         DialogService.DisplayAlert("Success", "Le restaurant as bien �t� enrengistr�", "ok");
         await Shell.Current.GoToAsync("restaurants");
-
     }
 
     #endregion
-
 
 }
 

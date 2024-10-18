@@ -1,6 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using FRONTEND_QuickAppHero.Models.DTO.StaffDtos;
+using FRONTEND_QuickAppHero.Models.DTO;
 using FRONTEND_QuickAppHero.Models.Enumerations;
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.View;
@@ -9,19 +9,31 @@ using Mopups.Services;
 
 namespace FRONTEND_QuickAppHero.ViewModels
 {
-
     [QueryProperty("RestaurantId", "id")]
     public partial class GetStaffViewModel : ObservableObject
     {
-        private readonly StaffRepository _repository;
+        // <--------------------------------> TODO <-------------------------------->
+        // 
+        // <--------------------------------> **** <-------------------------------->
 
-        public GetStaffViewModel()
+
+
+        #region <-------------> DEPENDENCY <------------->
+
+        public readonly StaffRepository _repository;
+        public GetStaffViewModel(StaffRepository repository)
         {
-            _repository = new StaffRepository();
+            _repository = repository;
         }
 
+        #endregion
+
+
+
+        #region <-------------> VARIABLE <------------->
+
         [ObservableProperty]
-        private List<GetStaffDto> _staffs;
+        private List<StaffDto>? _staffs;
 
         [ObservableProperty]
         private string _name;
@@ -40,6 +52,11 @@ namespace FRONTEND_QuickAppHero.ViewModels
             }
         }
 
+        #endregion
+
+
+
+        #region <-------------> LOAD <------------->
 
         [RelayCommand]
         private async Task LoadStaff()
@@ -47,12 +64,11 @@ namespace FRONTEND_QuickAppHero.ViewModels
             Staffs = await _repository.GetAllStaffAsync(RestaurantId);
         }
 
+        #endregion
 
-        [RelayCommand]
-        public async Task GetStaffById(GetStaffDto staff)
-        {
-            await Shell.Current.GoToAsync($"staff?id={staff.Id}&restaurantId={RestaurantId}");
-        }
+
+
+        #region <-------------> CREATE <------------->
 
         [RelayCommand]
         private async Task AddNewStaffpopup()
@@ -65,9 +81,22 @@ namespace FRONTEND_QuickAppHero.ViewModels
                );
             await MopupService.Instance.PushAsync(popup);
         }
+
+        #endregion
+
+
+
+        #region <-------------> GET <------------->
+
+        [RelayCommand]
+        public async Task GetStaffById(StaffDto staff)
+        {
+            await Shell.Current.GoToAsync($"staff?id={staff.Id}&restaurantId={RestaurantId}");
+        }
+
+        #endregion
+
+
     }
-
-
-
 }
 
