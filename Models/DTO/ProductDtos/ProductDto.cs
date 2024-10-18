@@ -51,4 +51,22 @@ namespace FRONTEND_QuickAppHero.Models.DTO.ProductDtos
         public double ProductPrice { get; set; }
         public List<int> Categories { get; set; }
     }
+
+    public class AddProductDto
+    {
+        public AddProductDto(string name, string description, double price, List<int> categoriesId, int restaurantId)
+        {
+            Name = name;
+            Description = description;
+            Price = price;
+            CategoriesId = categoriesId;
+            RestaurantId = restaurantId;
+        }
+
+        public string Name { get; set; }
+        public string Description { get; set; }
+        public double Price { get; set; }
+        public List<int> CategoriesId { get; set; }
+        public int RestaurantId { get; set; }
+    }
 }
