@@ -9,9 +9,7 @@
         <viewModel:GetProductsViewModel />
     </ContentPage.BindingContext>
 
-
-
-    <Grid RowDefinitions="Auto,Auto,*" Padding="10">
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="10">
 
         <ActivityIndicator Grid.Row="2" IsVisible="True" IsRunning="{Binding IsLoading}" />
 
@@ -23,7 +21,6 @@
                VerticalOptions="Center"
                TextColor="Black" 
                Margin="0,0,0,10"/>
-        <!-- Add Restaurant Button -->
 
         <!-- CollectionView for displaying restaurants -->
         <CollectionView Grid.Row="2" 
@@ -32,7 +29,6 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <Frame CornerRadius="10" Padding="10" Margin="0,5" BorderColor="LightGray">
-
                         <Frame.GestureRecognizers>
                             <TapGestureRecognizer 
                             Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:GetProductsViewModel}}, Path=GetProductByIdCommand}"
@@ -77,6 +73,15 @@
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
+
+        <!-- Button for adding new staff -->
+        <Button Grid.Row="3"
+                Text="Ajouter"
+                Command="{Binding AddNewProductpopupCommand}"
+                WidthRequest="150"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                Margin="0,20,0,20"/>
 
     </Grid>
 </ContentPage>

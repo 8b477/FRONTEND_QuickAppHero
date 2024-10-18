@@ -2,6 +2,9 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FRONTEND_QuickAppHero.Models.DTO.ProductDtos;
 using FRONTEND_QuickAppHero.Models.Repository;
+using FRONTEND_QuickAppHero.View;
+
+using Mopups.Services;
 using System.Collections.ObjectModel;
 
 
@@ -78,6 +81,19 @@ public partial class GetProductsViewModel : ObservableObject
     private async Task GetProductById(ProductDto product)
     {
         await Shell.Current.GoToAsync($"product?idRestau={RestaurantId}&id={product.ProductID}");
+    }
+
+
+    [RelayCommand]
+    private async Task AddNewProductpopup()
+    {
+        bool conversion = int.TryParse(RestaurantId, out int idRestau);
+
+        if (conversion)
+        {
+            var popup = new AddNewProductPopup(idRestau, _productRepository);
+            await MopupService.Instance.PushAsync(popup);
+        }
     }
 
 

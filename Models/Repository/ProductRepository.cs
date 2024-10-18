@@ -49,6 +49,24 @@ public class ProductRepository
 
     #region <-------------> CREATE <------------->
 
+    public async Task<bool> AddProduct(AddProductDto createStaffDto)
+    {
+        try
+        {
+            var token = await SecureStorage.GetAsync("token");
+            _httpClient.DefaultRequestHeaders.Authorization =
+                new AuthenticationHeaderValue("Bearer", token);
+
+            HttpResponseMessage response = await _httpClient.PostAsJsonAsync("https://10.0.2.2:7187/api/Product", createStaffDto);
+
+            return response.IsSuccessStatusCode;
+        }
+        catch (Exception ex)
+        {
+            throw new ArgumentException(ex.Message);
+        }
+    }
+
     #endregion
 
 
