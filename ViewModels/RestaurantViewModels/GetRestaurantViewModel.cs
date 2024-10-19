@@ -52,6 +52,7 @@ public partial class GetRestaurantViewModel : ObservableObject
     private async Task LoadRestaurantsAsync()
     {
         if (IsLoading) return;
+
         try
         {
             IsLoading = true;
@@ -75,11 +76,17 @@ public partial class GetRestaurantViewModel : ObservableObject
     #endregion
 
 
-
-    #region <-------------> GET <------------->
+    #region <-------------> NAVIGATION <------------->
 
     [RelayCommand]
-    public async Task GetRestoById(RestaurantDto dto)
+    private async Task NavigateToAddResto()
+    {
+        await Shell.Current.GoToAsync($"add");
+    }
+
+
+    [RelayCommand]
+    public async Task NavigateToResto(RestaurantDto dto)
     {
         if (dto != null)
         {
@@ -89,18 +96,6 @@ public partial class GetRestaurantViewModel : ObservableObject
             };
             await Shell.Current.GoToAsync("restaurant", navigationParameter);
         }
-    }
-
-    #endregion
-
-
-
-    #region <-------------> NAVIGATIONG <------------->
-
-    [RelayCommand]
-    private async Task NavigateToAddResto()
-    {
-        await Shell.Current.GoToAsync($"add");
     }
 
     #endregion

@@ -49,7 +49,7 @@ public class ProductRepository
 
     #region <-------------> CREATE <------------->
 
-    public async Task<bool> AddProduct(AddProductDto createStaffDto)
+    public async Task<bool> AddProduct(AddProductDto product)
     {
         try
         {
@@ -57,7 +57,7 @@ public class ProductRepository
             _httpClient.DefaultRequestHeaders.Authorization =
                 new AuthenticationHeaderValue("Bearer", token);
 
-            HttpResponseMessage response = await _httpClient.PostAsJsonAsync("https://10.0.2.2:7187/api/Product", createStaffDto);
+            HttpResponseMessage response = await _httpClient.PostAsJsonAsync("https://10.0.2.2:7187/api/Product", product);
 
             return response.IsSuccessStatusCode;
         }

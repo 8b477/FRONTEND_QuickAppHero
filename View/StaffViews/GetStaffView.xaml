@@ -62,7 +62,7 @@
         <!-- Button for adding new staff -->
         <Button Grid.Row="2"
                 Text="Ajouter"
-                Command="{Binding AddNewStaffpopupCommand}"
+                Command="{Binding AddNewOrderAsyncCommand}"
                 WidthRequest="150"
                 HorizontalOptions="Center"
                 Margin="0,20,0,0"/>
