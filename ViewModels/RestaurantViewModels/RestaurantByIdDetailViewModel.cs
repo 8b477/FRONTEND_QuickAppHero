@@ -71,18 +71,6 @@ namespace FRONTEND_QuickAppHero.ViewModels
 
 
 
-        #region <-------------> GET <------------->
-
-        [RelayCommand]
-        private async Task NavigateToStaffs(RestaurantDto dto)
-        {
-            await Shell.Current.GoToAsync($"staffs?id={dto.Id}");
-        }
-
-        #endregion
-
-
-
         #region <-------------> UPDATE <------------->
 
         [RelayCommand]
@@ -114,6 +102,13 @@ namespace FRONTEND_QuickAppHero.ViewModels
         #region <-------------> NAVIGATION <------------->
 
         [RelayCommand]
+        private async Task NavigateToStaffs(RestaurantDto dto)
+        {
+            await Shell.Current.GoToAsync($"staffs?id={dto.Id}");
+        }
+
+
+        [RelayCommand]
         public async Task NavigateToProducts()
         {
             try
@@ -123,6 +118,21 @@ namespace FRONTEND_QuickAppHero.ViewModels
             catch (Exception ex)
             {
                 throw new Exception(ex.Message);
+            }
+        }
+
+
+        [RelayCommand]
+        public async Task NavigateToOrders()
+        {
+            if (RestaurantId != 0)
+            {
+                var navigationParameter = new Dictionary<string, object>
+                {
+                    { "id", RestaurantId }
+                };
+
+                await Shell.Current.GoToAsync("orders", navigationParameter);
             }
         }
 

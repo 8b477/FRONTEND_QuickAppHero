@@ -60,6 +60,19 @@ namespace FRONTEND_QuickAppHero.Services
             service.AddTransient<GetProductDetailViewModel>();
 
             #endregion
+
+
+
+            #region <-------------> ORDER <------------->
+
+            service.AddTransient<OrderRepository>();
+
+            service.AddTransient<GetOrderView>();
+            service.AddTransient<GetOrderViewModel>();
+
+            #endregion
+
+
         }
     }
 }

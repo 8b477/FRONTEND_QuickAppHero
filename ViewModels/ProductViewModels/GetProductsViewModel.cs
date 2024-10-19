@@ -57,7 +57,7 @@ public partial class GetProductsViewModel : ObservableObject
 
 
 
-    #region <-------------> CREATE <------------->
+    #region <-------------> LOAD <------------->
 
     [RelayCommand]
     private async Task LoadProducts()

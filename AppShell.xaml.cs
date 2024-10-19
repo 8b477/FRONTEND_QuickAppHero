@@ -20,11 +20,15 @@ namespace FRONTEND_QuickAppHero
         private static void AddRoutes()
         {
             Routing.RegisterRoute("restaurant", typeof(GetOneView));
+            Routing.RegisterRoute("add", typeof(AddRestaurantView));
+
             Routing.RegisterRoute("staffs", typeof(GetStaffView));
             Routing.RegisterRoute("staff", typeof(GetDetailsStaffView));
-            Routing.RegisterRoute("add", typeof(AddRestaurantView));
+
             Routing.RegisterRoute("products", typeof(GetProductsView));
             Routing.RegisterRoute("product", typeof(GetProductDetail));
+
+            Routing.RegisterRoute("orders", typeof(GetOrderView));
         }
 
 
