@@ -12,22 +12,50 @@ namespace FRONTEND_QuickAppHero.View;
 
 public partial class AddNewOrderPopup : PopupPage, INotifyPropertyChanged
 {
-    // Enable user to add more of one product by order
+    // <--------------------------------> TODO <-------------------------------->
+    // Enable user to add more of one product by order 
+    // <--------------------------------> **** <-------------------------------->
+
+
+
+    #region <-------------> DEPENDENCY <------------->
+
+    private readonly OrderRepository _orderRepository;
+
+    public AddNewOrderPopup(AddOrderDto order, List<ProductDto> products, List<int> tableNbr, int idRestau, OrderRepository orderRepository)
+    {
+        InitializeComponent();
+
+        Order = order;
+        Products = products;
+        TableNrb = tableNbr;
+        _idRestau = idRestau;
+        _orderRepository = orderRepository;
+
+        BindingContext = this;
+    }
+
+    #endregion
+
+
+
+    #region <-------------> VARIABLE <------------->
 
     public event PropertyChangedEventHandler PropertyChanged;
 
     private List<int> _productConvertInt = [];
+
     private int _idRestau;
 
-	private AddOrderDto _order;
-	public AddOrderDto Order
-	{
-		get => _order;
-		set
-		{
-			SetProperty(ref  _order, value);
-		}
-	}
+    private AddOrderDto _order;
+    public AddOrderDto Order
+    {
+        get => _order;
+        set
+        {
+            SetProperty(ref _order, value);
+        }
+    }
 
     private List<ProductDto> _products;
     public List<ProductDto> Products
@@ -59,20 +87,8 @@ public partial class AddNewOrderPopup : PopupPage, INotifyPropertyChanged
         }
     }
 
-    private readonly OrderRepository _orderRepository;
+    #endregion
 
-    public AddNewOrderPopup(AddOrderDto order, List<ProductDto> products, List<int> tableNbr, int idRestau, OrderRepository orderRepository)
-	{
-		InitializeComponent();
-
-        Order = order;
-        Products = products;
-        TableNrb = tableNbr;
-        _idRestau = idRestau;
-        _orderRepository = orderRepository;
-
-        BindingContext = this;
-	}
 
 
     #region <-------------> SAVE <------------->
