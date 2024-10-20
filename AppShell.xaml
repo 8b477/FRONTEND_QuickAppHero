@@ -10,7 +10,7 @@
             Title="Profil"
             Icon="profil.png"
             Route="profile">
-            <ShellContent ContentTemplate="{DataTemplate pages:ProfilPageView}" />
+            <ShellContent ContentTemplate="{DataTemplate pages:ProfilView}" />
         </Tab>
 
         <Tab
@@ -18,14 +18,14 @@
             Title="Home"
             Icon="home.png"
             Route="restaurants">
-            <ShellContent ContentTemplate="{DataTemplate pages:GetRestaurantView}" />
+            <ShellContent ContentTemplate="{DataTemplate pages:RestaurantsView}" />
         </Tab>
 
         <Tab
             Title="Setting"
             Icon="setting.png"
             Route="setting">
-            <ShellContent ContentTemplate="{DataTemplate pages:SettingPageView}" />
+            <ShellContent ContentTemplate="{DataTemplate pages:SettingView}" />
         </Tab>
     </TabBar>
     

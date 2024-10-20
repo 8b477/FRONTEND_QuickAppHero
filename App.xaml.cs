@@ -9,7 +9,7 @@ namespace FRONTEND_QuickAppHero
         {
             _serviceProvider = serviceProvider;
             InitializeComponent();
-            MainPage = _serviceProvider.GetRequiredService<LoginPageView>();
+            MainPage = _serviceProvider.GetRequiredService<LoginView>();
         }
     }
 }

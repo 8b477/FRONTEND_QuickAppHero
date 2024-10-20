@@ -73,69 +73,54 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Folder Include="View/CategoryViews/" />
-	  <Folder Include="View/OrderViews/" />
-	  <Folder Include="ViewModels/OrderViewModels/" />
 	  <Folder Include="ViewModels/OwnerViewModels/" />
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Compile Update="View\StaffViews\GetDetailsStaffView.xaml.cs">
-	    <DependentUpon>GetDetailsStaffView.xaml</DependentUpon>
+	  <Compile Update="View\LoginPageView\LoginView.xaml.cs">
+	    <DependentUpon>LoginView.xaml</DependentUpon>
 	  </Compile>
-	  <Compile Update="View\StaffViews\GetStaffView.xaml.cs">
+	  <Compile Update="View\OwnerViews\OwnersView.xaml.cs">
+	    <DependentUpon>OwnersView.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="View\ProductViews\ProductDetailView.xaml.cs">
+	    <DependentUpon>ProductDetailView.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="View\ProfilViews\ProfiView.xaml.cs">
+	    <DependentUpon>ProfiView.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="View\RestaurantViews\RestaurantDetailView.xaml.cs">
+	    <DependentUpon>RestaurantDetailView.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="View\SettingViews\SettingView.xaml.cs">
+	    <DependentUpon>SettingView.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="View\StaffViews\StaffDetailView.xaml.cs">
+	    <DependentUpon>StaffDetailView.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="View\StaffViews\StaffsView.xaml.cs">
 	    <DependentUpon>GetStaffView.xaml</DependentUpon>
 	  </Compile>
-	  <Compile Update="View/CategoryViews/AddCategoryView.xaml.cs">
-	    <DependentUpon>AddCategoryView.xaml</DependentUpon>
+	  <Compile Update="View\CategoryViews\CategoryView.xaml.cs">
+	    <DependentUpon>CategoryView.xaml</DependentUpon>
 	  </Compile>
-	  <Compile Update="View/CategoryViews/DeleteCategoryView.xaml.cs">
-	    <DependentUpon>DeleteCategoryView.xaml</DependentUpon>
+	  <Compile Update="View\OrderViews\OrdersView.xaml.cs">
+	    <DependentUpon>OrdersView.xaml</DependentUpon>
 	  </Compile>
-	  <Compile Update="View/CategoryViews/GetCategoryView.xaml.cs">
-	    <DependentUpon>GetCategoryView.xaml</DependentUpon>
+	  <Compile Update="View\OwnerViews\OwnerDetailView.xaml.cs">
+	    <DependentUpon>OwnerDetailView.xaml</DependentUpon>
 	  </Compile>
-	  <Compile Update="View/CategoryViews/UpdateCategoryView.xaml.cs">
-	    <DependentUpon>UpdateCategoryView.xaml</DependentUpon>
-	  </Compile>
-	  <Compile Update="View/OrderViews/AddOrderView.xaml.cs">
-	    <DependentUpon>AddOrderView.xaml</DependentUpon>
-	  </Compile>
-	  <Compile Update="View/OrderViews/DeleteOrderView.xaml.cs">
-	    <DependentUpon>DeleteOrderView.xaml</DependentUpon>
-	  </Compile>
-	  <Compile Update="View/OrderViews/GetOrderView.xaml.cs">
-	    <DependentUpon>GetOrderView.xaml</DependentUpon>
-	  </Compile>
-	  <Compile Update="View/OrderViews/UpdateOrderView.xaml.cs">
-	    <DependentUpon>UpdateOrderView.xaml</DependentUpon>
-	  </Compile>
-	  <Compile Update="View/OwnerViews/AddOwnerView.xaml.cs">
-	    <DependentUpon>AddOwnerView.xaml</DependentUpon>
-	  </Compile>
-	  <Compile Update="View/OwnerViews/DeleteOwnerView.xaml.cs">
-	    <DependentUpon>DeleteOwnerView.xaml</DependentUpon>
-	  </Compile>
-	  <Compile Update="View/OwnerViews/GetOwnerView.xaml.cs">
-	    <DependentUpon>GetOwnerView.xaml</DependentUpon>
-	  </Compile>
-	  <Compile Update="View/OwnerViews/UpdateOwnerView.xaml.cs">
-	    <DependentUpon>UpdateOwnerView.xaml</DependentUpon>
-	  </Compile>
-	  <Compile Update="View/ProductViews/GetProductsView.xaml.cs">
-	    <DependentUpon>GetProductsView.xaml</DependentUpon>
+	  <Compile Update="View\ProductViews\ProductsView.xaml.cs">
+	    <DependentUpon>ProductsView.xaml</DependentUpon>
 	  </Compile>
 	  <Compile Update="View/RestaurantViews/AddRestaurantView.xaml.cs">
 	    <DependentUpon>AddRestaurantView.xaml</DependentUpon>
 	  </Compile>
-	  <Compile Update="View/RestaurantViews/DeleteRestaurantView.xaml.cs">
-	    <DependentUpon>DeleteRestaurantView.xaml</DependentUpon>
+	  <Compile Update="View\RestaurantViews\RestaurantsView.xaml.cs">
+	    <DependentUpon>RestaurantsView.xaml</DependentUpon>
 	  </Compile>
-	  <Compile Update="View/RestaurantViews/GetRestaurantView.xaml.cs">
-	    <DependentUpon>GetRestaurantView.xaml</DependentUpon>
-	  </Compile>
-	  <Compile Update="View/StaffViews/GetStaffView.xaml.cs">
-	    <DependentUpon>GetStaffView.xaml</DependentUpon>
+	  <Compile Update="View\StaffViews\StaffsView.xaml.cs">
+	    <DependentUpon>StaffsView.xaml</DependentUpon>
 	  </Compile>
 	</ItemGroup>
 
@@ -155,26 +140,23 @@
 	  <MauiXaml Update="View\A-popup\Staff\ModifierStaffPopup.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="View\OwnerViews\GetAllOwnersPage.xaml">
+	  <MauiXaml Update="View\OwnerViews\OwnersView.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="View\Pages\HomePage.xaml">
+	  <MauiXaml Update="View\ProductViews\ProductDetailView.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="View\ProductViews\GetProductDetail.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	  </MauiXaml>
-	  <MauiXaml Update="View\ProfilPageView\ProfilPageView.xaml">
+	  <MauiXaml Update="View\ProfilViews\ProfiView.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 
-	  <MauiXaml Update="View\RestaurantViews\GetOneView.xaml">
+	  <MauiXaml Update="View\RestaurantViews\RestaurantDetailView.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="View\SettingPageView\SettingPageView.xaml">
+	  <MauiXaml Update="View\SettingViews\SettingView.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="View\StaffViews\GetDetailsStaffView.xaml">
+	  <MauiXaml Update="View\StaffViews\StaffDetailView.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	</ItemGroup>
