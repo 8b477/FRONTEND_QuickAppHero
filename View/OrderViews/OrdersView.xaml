@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FRONTEND_QuickAppHero.View.OrdersView"
+             Title="Orders List">
+    <Grid RowDefinitions="Auto,*">
+        <Label Text="Orders List"
+               FontSize="24"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               Margin="0,20,0,20"/>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout>
+                <ActivityIndicator IsVisible="{Binding IsLoading}" 
+                                   IsRunning="{Binding IsLoading}"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="CenterAndExpand"/>
+
+                <CollectionView ItemsSource="{Binding Orders}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="10" Padding="10" BorderColor="LightGray">
+                                <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,*">
+                                    
+                                    <Label Text="{Binding OrderId, StringFormat='Order ID: {0}'}"
+                                           FontAttributes="Bold" Grid.ColumnSpan="2"/>
+                                    
+                                    <Label Text="{Binding TableNumber, StringFormat='Table: {0}'}"
+                                           Grid.Row="1" Grid.Column="0"/>
+                                    
+                                    <Label Text="{Binding Amount}"
+                                           Grid.Row="1" Grid.Column="1"/>
+                                    
+                                    <Label Text="{Binding State}"
+                                           Grid.Row="2" Grid.Column="0"/>
+
+                                    <Label Text="{Binding SendAt}"
+                                           Grid.Row="2" Grid.Column="1"/>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+                                <Button 
+                                    Text="Créer une commande"
+                                    Command="{Binding AddNewOrderCommand}"
+                                    WidthRequest="200"
+                                    HeightRequest="50"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"
+                                    Margin="0,10,0,20"/>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

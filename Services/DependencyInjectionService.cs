@@ -17,11 +17,11 @@ namespace FRONTEND_QuickAppHero.Services
             service.AddTransient<AddRestaurantView>();
             service.AddTransient<AddRestaurantViewModel>();
 
-            service.AddTransient<GetRestaurantView>();
-            service.AddTransient<GetRestaurantViewModel>();
+            service.AddTransient<RestaurantsView>();
+            service.AddTransient<RestaurantsViewModel>();
 
-            service.AddTransient<GetOneView>();
-            service.AddTransient<RestaurantByIdDetailViewModel>();
+            service.AddTransient<RestaurantDetailView>();
+            service.AddTransient<RestaurantDetailViewModel>();
 
             #endregion
 
@@ -30,11 +30,11 @@ namespace FRONTEND_QuickAppHero.Services
 
             service.AddTransient<StaffRepository>();
 
-            service.AddTransient<GetStaffView>();
-            service.AddTransient<GetStaffViewModel>();
+            service.AddTransient<StaffsView>();
+            service.AddTransient<StaffsViewModel>();
 
-            service.AddTransient<GetDetailsStaffView>();
-            service.AddTransient<StaffByIdDetailViewModel>();
+            service.AddTransient<StaffDetailView>();
+            service.AddTransient<StaffDetailViewModel>();
 
             #endregion
 
@@ -43,7 +43,7 @@ namespace FRONTEND_QuickAppHero.Services
 
             service.AddTransient<LoginRepository>();
 
-            service.AddTransient<LoginPageView>();
+            service.AddTransient<LoginView>();
             service.AddTransient<LoginViewModel>();
 
             #endregion
@@ -53,11 +53,11 @@ namespace FRONTEND_QuickAppHero.Services
 
             service.AddTransient<ProductRepository>();
 
-            service.AddTransient<GetProductsView>();
-            service.AddTransient<GetProductsViewModel>();
+            service.AddTransient<ProductsView>();
+            service.AddTransient<ProductsViewModel>();
 
-            service.AddTransient<GetProductDetail>();
-            service.AddTransient<GetProductDetailViewModel>();
+            service.AddTransient<ProductDetailView>();
+            service.AddTransient<ProductDetailViewModel>();
 
             #endregion
 
@@ -67,8 +67,8 @@ namespace FRONTEND_QuickAppHero.Services
 
             service.AddTransient<OrderRepository>();
 
-            service.AddTransient<GetOrderView>();
-            service.AddTransient<GetOrderViewModel>();
+            service.AddTransient<OrdersView>();
+            service.AddTransient<OrderViewModel>();
 
             #endregion
 
