@@ -18,20 +18,14 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
         <!--  Banner  -->
-        <Frame
-            Grid.Row="0"
-            Grid.ColumnSpan="3"
-            BackgroundColor="Violet"
-            BorderColor="Transparent"
-            CornerRadius="0">
-            <Label
-                FontAttributes="Bold"
-                FontSize="Large"
-                HorizontalOptions="Center"
-                Text="Banner, Images, ..."
-                TextColor="Black"
-                VerticalOptions="Center" />
-        </Frame>
+        <Image
+               Grid.Row="0"
+               Grid.ColumnSpan="3"
+               Source="banner.jfif"
+               HeightRequest="170"
+               HorizontalOptions="Fill"
+               Aspect="Fill"
+               Margin="0, 25, 0, 0"/>
         <!--  Content Page  -->
         <FlexLayout
             Grid.Row="1"
@@ -41,6 +35,7 @@
             <!--  Title  -->
             <Label
                 TextColor="{StaticResource TextPrimary}"
+                Margin="0,20,0,0"
                 FontAttributes="Bold"
                 FontSize="30"
                 HorizontalTextAlignment="Center"
@@ -59,7 +54,7 @@
                     <Frame
                         Padding="0"
                         BackgroundColor="{StaticResource BGForm}"
-                        BorderColor="Transparent"
+                        BorderColor="Black"
                         CornerRadius="0">
                         <Entry
                             Margin="10,0"
