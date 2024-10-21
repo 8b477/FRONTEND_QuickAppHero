@@ -57,6 +57,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <None Remove="Resources\Images\banner.jfif" />
 	  <None Remove="Resources\Images\home.png" />
 	  <None Remove="Resources\Images\pencil.jpg" />
 	  <None Remove="Resources\Images\profil.png" />
