@@ -53,6 +53,9 @@ namespace FRONTEND_QuickAppHero.ViewModels
         [ObservableProperty]
         private bool _dialogIsOpen = false;
 
+        [ObservableProperty]
+        private bool _isLoading = false;
+
         #endregion
 
 
@@ -62,9 +65,24 @@ namespace FRONTEND_QuickAppHero.ViewModels
         [RelayCommand]
         private async Task LoadRestaurant()
         {
-            Restaurant = await _repository.GetById(RestaurantId);
-            NewName = Restaurant.Name;
-            NewTables_qnt = Restaurant.Tables_qnt;
+            if (IsLoading) return;
+
+            try
+            {
+                IsLoading = true;
+
+                Restaurant = await _repository.GetById(RestaurantId);
+                NewName = Restaurant.Name;
+                NewTables_qnt = Restaurant.Tables_qnt;
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                IsLoading = false;
+            }
         }
 
         #endregion

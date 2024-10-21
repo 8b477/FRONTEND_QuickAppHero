@@ -8,7 +8,12 @@
              >
 
     <Grid RowDefinitions="Auto,Auto,*,Auto">
-        
+
+        <ActivityIndicator IsVisible="{Binding IsLoading}" 
+                                   IsRunning="{Binding IsLoading}"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="CenterAndExpand"/>
+
         <!-- Title -->
         <Label Grid.Row="0" 
                Text="Tes restaurants"
@@ -37,7 +42,7 @@
                             BackgroundColor="#3C4973"
                             TextColor="{StaticResource TextPrimary}"
                             CornerRadius="5"
-                            Margin="0,28,0,0"
+                            Margin="0,27,0,0"
                             FontSize="20"
                             HeightRequest="65"
                             Command="{Binding Source={RelativeSource AncestorType={x:Type vm:RestaurantsViewModel}}, Path=NavigateToRestoCommand}"
