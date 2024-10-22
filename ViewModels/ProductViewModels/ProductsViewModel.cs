@@ -28,6 +28,7 @@ public partial class ProductsViewModel : ObservableObject
         _productRepository = productRepository;
         Products = new ObservableCollection<ProductDto>();
         Task.Run(LoadProducts);
+        InitializeAlphabet();
     }
 
     #endregion
@@ -53,6 +54,14 @@ public partial class ProductsViewModel : ObservableObject
     [ObservableProperty]
     private bool _isLoading;
 
+    [ObservableProperty]
+    private ObservableCollection<string> _alphabetList;
+
+    [ObservableProperty]
+    private bool _isCategoriesVisible = false;
+
+    [ObservableProperty]
+    private bool _isAlphabetVisible = true;
     #endregion
 
 
@@ -94,6 +103,13 @@ public partial class ProductsViewModel : ObservableObject
         }
     }
 
+    private void InitializeAlphabet()
+    {
+        AlphabetList = new ObservableCollection<string>(
+            Enumerable.Range('A', 26).Select(c => ((char)c).ToString())
+        );
+    }
+
     #endregion
 
 
@@ -126,6 +142,16 @@ public partial class ProductsViewModel : ObservableObject
 
     #endregion
 
+
+
+    #region <-------------> TOOLS <------------->
+    [RelayCommand]
+    private async Task ToggleCategoryVisibility()
+    {
+        IsCategoriesVisible = !IsCategoriesVisible;
+        IsAlphabetVisible = !IsAlphabetVisible;
+    }
+    #endregion
 }
 
 

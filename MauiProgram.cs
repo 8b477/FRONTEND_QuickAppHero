@@ -13,6 +13,10 @@ namespace FRONTEND_QuickAppHero
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
+                //nee read more link below
+                //https://github.com/CommunityToolkit/Maui
+                // Initialize the .NET MAUI Community Toolkit by adding the below line of code
+                //.UseMauiCommunityToolkit()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -31,3 +35,5 @@ namespace FRONTEND_QuickAppHero
         }
     }
 }
+
+//https://github.com/jsuarezruiz/awesome-dotnet-maui#ui
