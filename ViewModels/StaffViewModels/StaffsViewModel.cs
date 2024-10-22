@@ -41,6 +41,9 @@ namespace FRONTEND_QuickAppHero.ViewModels
         [ObservableProperty]
         private Roles _role;
 
+        [ObservableProperty]
+        private bool _isLoading = false;
+
         private int _restaurantId;
         public int RestaurantId
         {
@@ -61,7 +64,21 @@ namespace FRONTEND_QuickAppHero.ViewModels
         [RelayCommand]
         private async Task LoadStaff()
         {
-            Staffs = await _repository.GetAllStaffAsync(RestaurantId);
+            if (IsLoading) return;
+
+            try
+            {
+                IsLoading = true;
+                Staffs = await _repository.GetAllStaffAsync(RestaurantId);
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                IsLoading = false;
+            }
         }
 
         #endregion

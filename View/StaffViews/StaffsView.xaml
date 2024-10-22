@@ -3,68 +3,124 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="FRONTEND_QuickAppHero.View.StaffsView"
              xmlns:vm="clr-namespace:FRONTEND_QuickAppHero.ViewModels"
-             Title="GetStaffView">
+             Title="Options restaurant">
+
+    <Grid RowSpacing="50">
+        
+       <Grid.RowDefinitions>
+            <!--Header-->
+            <RowDefinition Height="Auto"/>
+            <!--Filter-->
+            <RowDefinition Height="Auto"/>
+            <!--Main-->
+            <RowDefinition Height="*"/>
+            <!--Add button-->
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
 
 
-    <Grid RowDefinitions="Auto,*,Auto" Padding="10">
-        <!-- Title -->
-        <Label Grid.Row="0" 
-               Text="List of Staff"
-               FontSize="24"
+        <!-- Header -->
+        <Label Grid.Row="0"              
+               Text="Ton staff"
+               FontSize="30"
+               TextColor="{StaticResource TextPrimary}"
                HorizontalOptions="Center"
                VerticalOptions="Center"
-               TextColor="Black" 
-               Margin="0,0,0,10"/>
+               Margin="0,50,0,0"/>
 
-        <!-- CollectionView for displaying staff -->
-        <CollectionView Grid.Row="1" 
-                        ItemsSource="{Binding Staffs}" 
-                        SelectionMode="None">
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <Frame CornerRadius="10" Padding="10" Margin="0,5" BorderColor="LightGray">
-                        <Frame.GestureRecognizers>
-                            <TapGestureRecognizer 
-                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:StaffsViewModel}}, Path=GetStaffByIdCommand}"
-                                CommandParameter="{Binding .}"/>
-                        </Frame.GestureRecognizers>
-                        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto">
-                            <!-- Display ID -->
-                            <Label Grid.Column="0" Grid.Row="0"
-                                   Text="ID:" 
-                                   FontAttributes="Bold"
-                                   TextColor="Gray"/>
-                            <Label Grid.Column="1" Grid.Row="0"
-                                   Text="{Binding Id}"
-                                   TextColor="Gray"/>
-                            <!-- Display Name -->
-                            <Label Grid.Column="0" Grid.Row="1"
-                                   Text="Name:" 
-                                   FontAttributes="Bold"
-                                   TextColor="Black"/>
-                            <Label Grid.Column="1" Grid.Row="1"
-                                   Text="{Binding Name}"
-                                   TextColor="Black"/>
-                            <!-- Display Role -->
-                            <Label Grid.Column="0" Grid.Row="2"
-                                   Text="Role:" 
-                                   FontAttributes="Bold"
-                                   TextColor="Black"/>
-                            <Label Grid.Column="1" Grid.Row="2"
-                                   Text="{Binding Role}"
-                                   TextColor="Black"/>
-                        </Grid>
-                    </Frame>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+        <!-- Filter -->
+        <Frame BackgroundColor="{StaticResource BGForm}" 
+               Grid.Row="1" 
+               Margin="18,0,18,0" 
+               BorderColor="Black">
+            
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="7">
+                
+                <Button Text="COOK" 
+                Padding="12" 
+                WidthRequest="100" 
+                FontSize="18"/>
+                
+                <Button Text="BARMAN" 
+                Padding="12" 
+                WidthRequest="100" 
+                FontSize="18"/>
+                
+                <Button Text="WAITER" 
+                Padding="12" 
+                WidthRequest="100" 
+                FontSize="18"/>
+                
+            </HorizontalStackLayout>
+            
+        </Frame>
 
-        <!-- Button for adding new staff -->
-        <Button Grid.Row="2"
-                Text="Ajouter"
+        <!-- Main -->
+        <Frame HeightRequest="270"
+               CornerRadius="10" 
+               Grid.Row="2"
+               BackgroundColor="{StaticResource BGForm}"
+               Padding="10" 
+               Margin="35,0,35,0"
+               BorderColor="Black"
+               VerticalOptions="Center">
+
+            <Grid>
+                
+                <CollectionView ItemsSource="{Binding Staffs}" 
+                       SelectionMode="None"
+                       IsVisible="{Binding IsNotLoading}">
+
+                    <CollectionView.ItemTemplate>
+                        
+                        <DataTemplate>
+                            
+                            <Frame  Padding="5"
+                                    Margin="10,5" 
+                                    BackgroundColor="{StaticResource BGButton}">
+                                
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:StaffsViewModel}}, 
+                                                          Path=GetStaffByIdCommand}"
+                                                          CommandParameter="{Binding .}"/>
+                                </Frame.GestureRecognizers>
+                                
+                                <Label Text="{Binding Name}"
+                                       TextColor="{StaticResource TextPrimary}"
+                                       TextTransform="Uppercase"
+                                       FontSize="18"
+                                       HeightRequest="40"
+                                       HorizontalOptions="Center"
+                                       VerticalTextAlignment="Center"/>
+                                
+                            </Frame>
+                            
+                        </DataTemplate>
+                        
+                    </CollectionView.ItemTemplate>
+                    
+                </CollectionView>
+
+
+                <ActivityIndicator 
+                            IsVisible="{Binding IsLoading}"
+                            IsRunning="{Binding IsLoading}"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            Color="{StaticResource TextPrimary}"/>
+            </Grid>
+            
+        </Frame>
+
+        <!-- Add button -->
+        <Button Grid.Row="3"
+                Text="AJOUTER UN STAFF"
                 Command="{Binding AddNewStaffpopupCommand}"
-                WidthRequest="150"
+                WidthRequest="340"
                 HorizontalOptions="Center"
-                Margin="0,20,0,0"/>
+                FontSize="19"
+                Margin="0,0,0,20"/>
+        
     </Grid>
+
 </ContentPage>

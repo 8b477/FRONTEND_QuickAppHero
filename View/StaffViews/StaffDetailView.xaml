@@ -5,15 +5,136 @@
              xmlns:vm="clr-namespace:FRONTEND_QuickAppHero.ViewModels"
              Title="GetDetailsStaff">
 
-    <VerticalStackLayout VerticalOptions="Center">
+
+    <Grid RowSpacing="75" Margin="0,45,0,0">
+        
+        <Grid.RowDefinitions>
+            <!-- Filter -->
+            <RowDefinition Height="Auto"/>
+            <!-- Main -->
+            <RowDefinition Height="Auto"/>
+            <!-- Buttons -->
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Filter -->
+        <Frame BackgroundColor="{StaticResource BGForm}" 
+               Grid.Row="0" 
+               Margin="40,0,40,0" 
+               BorderColor="Black"
+               CornerRadius="15">
             
-        <Label HorizontalOptions="Center" TextColor="White" FontSize="35" Text="{Binding StaffDto.Id}"/>
-        <Label HorizontalOptions="Center" TextColor="White" FontSize="35" Text="{Binding StaffDto.Name}"/>
-        <Label HorizontalOptions="Center" TextColor="White" FontSize="35" Text="{Binding StaffDto.Role}"/>
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                
+                <Button Text="PROFIL" 
+                        Padding="12" 
+                        WidthRequest="120" 
+                        FontSize="18"
+                        BackgroundColor="{StaticResource BGButton}"
+                        TextColor="{StaticResource TextPrimary}"/>
+                
+                <Button Text="ROLE" 
+                        Padding="12" 
+                        WidthRequest="120" 
+                        FontSize="18"
+                        BackgroundColor="{StaticResource BGButton}"
+                        TextColor="{StaticResource TextPrimary}"/>
+                
+            </HorizontalStackLayout>
+            
+        </Frame>
 
-        <Button WidthRequest="150" Margin="20" Text="Modifier" Command="{Binding ModifierPopupCommand}"/>
-        <Button WidthRequest="150" Text="Supprimer" Command="{Binding DeleteCommand}" CommandParameter="{Binding StaffDto.Id}"/>
+        <!--Main-->
+        <Frame BackgroundColor="{StaticResource BGForm}" 
+               Grid.Row="1"
+               Padding="50,0"
+               BorderColor="Black"
+               CornerRadius="15"
+               HorizontalOptions="Center">
 
-    </VerticalStackLayout>
-    
+
+            <VerticalStackLayout Spacing="15">
+
+
+                <ActivityIndicator  IsVisible="{Binding IsLoading}" 
+                                    IsRunning="{Binding IsLoading}"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="CenterAndExpand"
+                                    Color="{StaticResource TextPrimary}"/>
+
+                <!-- Nom -->
+                <Label FontSize="30"
+                       Padding="10"
+                       HorizontalOptions="Center"
+                       TextColor="{StaticResource TextPrimary}"
+                       Text="{Binding StaffDto.Name}"/>
+
+                <!-- Informations -->
+                <Grid RowSpacing="25" Padding="15">
+                    
+                    <Grid.RowDefinitions>
+                        <!-- Engager le -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- Âge -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- Genre -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- Taille du sex -->
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    
+                    <Grid.ColumnDefinitions>
+                        <!-- Label info -->
+                        <ColumnDefinition Width="Auto"/>
+                        <!-- Séparation ':' -->
+                        <ColumnDefinition Width="Auto"/>
+                        <!-- Binding info -->
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Label Grid.Row="0" Grid.Column="0" Text="Engager le" TextColor="White" FontAttributes="Bold" FontSize="18"/>
+                    <Label Grid.Row="0" Grid.Column="1" Text=" : " TextColor="White" FontAttributes="Bold" FontSize="18"/>
+                    <Label Grid.Row="0" Grid.Column="2" Text="05/08/2024" TextColor="White" FontAttributes="Bold" FontSize="18"/>
+
+                    <Label Grid.Row="1" Grid.Column="0" Text="Âge" TextColor="White" FontAttributes="Bold" FontSize="18"/>
+                    <Label Grid.Row="1" Grid.Column="1" Text=" : " TextColor="White" FontAttributes="Bold" FontSize="18"/>
+                    <Label Grid.Row="1" Grid.Column="2" Text="30 ans" TextColor="White" FontAttributes="Bold" FontSize="18"/>
+
+                    <Label Grid.Row="2" Grid.Column="0" Text="Genre" TextColor="White" FontAttributes="Bold" FontSize="18"/>
+                    <Label Grid.Row="2" Grid.Column="1" Text=" : " TextColor="White" FontAttributes="Bold" FontSize="18"/>
+                    <Label Grid.Row="2" Grid.Column="2" Text="Inconnus" TextColor="White" FontAttributes="Bold" FontSize="18"/>
+
+                    <Label Grid.Row="3" Grid.Column="0" Text="Taille du sexe" TextColor="White" FontAttributes="Bold" FontSize="18"/>
+                    <Label Grid.Row="3" Grid.Column="1" Text=" : " TextColor="White" FontAttributes="Bold" FontSize="18" Margin="2,0"/>
+                    <Label Grid.Row="3" Grid.Column="2" Text="32 cm" TextColor="White" FontAttributes="Bold" FontSize="18"/>
+                    
+                </Grid>
+                
+            </VerticalStackLayout>
+            
+        </Frame>
+
+        <!-- Buttons -->
+        <HorizontalStackLayout Grid.Row="2" HorizontalOptions="Center" Spacing="10">
+            
+            <Button Text="EDIT" 
+                    Padding="12" 
+                    WidthRequest="120" 
+                    FontSize="18"
+                    BackgroundColor="{StaticResource BGButton}"
+                    TextColor="{StaticResource TextPrimary}"
+                    Command="{Binding ModifierPopupCommand}"/>
+            
+            <Button Text="DELETE" 
+                    Padding="12" 
+                    WidthRequest="120" 
+                    FontSize="18"
+                    BackgroundColor="{StaticResource BGButton}"
+                    Command="{Binding DeleteCommand}"
+                    CommandParameter="{Binding StaffDto.Id}"/>
+            
+        </HorizontalStackLayout>
+        
+    </Grid>
+
 </ContentPage>
