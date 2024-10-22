@@ -56,6 +56,9 @@ namespace FRONTEND_QuickAppHero.ViewModels
         [ObservableProperty]
         private StaffDto _staffDto;
 
+        [ObservableProperty]
+        private bool _isLoading = false;
+
         #endregion
 
 
@@ -65,13 +68,28 @@ namespace FRONTEND_QuickAppHero.ViewModels
         [RelayCommand]
         private async Task LoadStaffById()
         {
-            if (int.TryParse(StaffId, out int idStaff))
-            {
-                var result = await _staffRepository.GetById(idStaff)
-                    ??
-                    throw new ArgumentNullException("result", "la valeur récupérer est null, dans ViewModel -> StaffByIdDetailViewModel");
+            if (IsLoading) return;
 
-                StaffDto = result;
+            try
+            {
+                IsLoading = true;
+
+                if (int.TryParse(StaffId, out int idStaff))
+                {
+                    var result = await _staffRepository.GetById(idStaff)
+                        ??
+                        throw new ArgumentNullException("result", "la valeur récupérer est null, dans ViewModel -> StaffByIdDetailViewModel");
+
+                    StaffDto = result;
+                }
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                IsLoading = false;
             }
         }
 
