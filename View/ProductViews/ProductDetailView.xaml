@@ -63,7 +63,7 @@
                         <Label 
                             Grid.Row="2" Grid.Column="1"
                             FontSize="16"
-                            Text="{Binding Product.ProductPrice, StringFormat='{0} EUR'}"
+                            Text="{Binding Product.ProductPrice, StringFormat='{0} €'}"
                             VerticalOptions="Center"/>
 
                         <!-- Categories -->
@@ -96,15 +96,15 @@
                 <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
 
 
+                        <!-- Style="{StaticResource ActionButtonStyle}" -->
                     <Button
                         Grid.Column="1"
-                        Style="{StaticResource ActionButtonStyle}"
                         Command="{Binding ModifierPopupCommand}"
                         Text="Modifier" />
 
+                        <!-- Style="{StaticResource ActionButtonStyle}" -->
                     <Button
                         Grid.Column="2"
-                        Style="{StaticResource ActionButtonStyle}"
                         Command="{Binding DeleteCommand}"
                         CommandParameter="{Binding IdProduct}"
                         Text="Supprimer" />

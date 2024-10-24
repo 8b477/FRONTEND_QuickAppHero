@@ -15,7 +15,12 @@ namespace FRONTEND_QuickAppHero.ViewModels
     public partial class StaffDetailViewModel : ObservableObject
     {
         // <--------------------------------> TODO <-------------------------------->
-        // 
+        // Faire les filtre
+        // Faire les DTO Des Staff
+        // Afficher Role
+        // Afficher Nom
+        // Afficher Date D'engagement
+        // Modiffier Profile avec prestations (front + back)
         // <--------------------------------> **** <-------------------------------->
 
 
