@@ -75,6 +75,7 @@
 
 	<ItemGroup>
 	  <Folder Include="ViewModels/OwnerViewModels/" />
+	  <Folder Include="ViewModels/PopupViewModel/" />
 	</ItemGroup>
 
 	<ItemGroup>
