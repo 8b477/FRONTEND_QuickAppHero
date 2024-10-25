@@ -6,6 +6,8 @@ using FRONTEND_QuickAppHero.Models.DTO;
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.View;
 using FRONTEND_QuickAppHero.Services;
+using CommunityToolkit.Mvvm.Messaging;
+using FRONTEND_QuickAppHero.View.A_popup.Staff;
 
 
 namespace FRONTEND_QuickAppHero.ViewModels
@@ -31,6 +33,10 @@ namespace FRONTEND_QuickAppHero.ViewModels
         public StaffDetailViewModel(StaffRepository staffRepository)
         {
             _staffRepository = staffRepository;
+            WeakReferenceMessenger.Default.Register<StaffEditMessaging>(this,async (r,message)=>
+            {
+                await LoadStaffById();
+            });
         }
 
         #endregion
