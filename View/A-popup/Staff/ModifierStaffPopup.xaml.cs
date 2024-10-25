@@ -1,8 +1,9 @@
+using CommunityToolkit.Mvvm.Messaging;
 using FRONTEND_QuickAppHero.Models.DTO;
 using FRONTEND_QuickAppHero.Models.Enumerations;
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.Services;
-
+using FRONTEND_QuickAppHero.View.A_popup.Staff;
 using Mopups.Pages;
 using Mopups.Services;
 using System.ComponentModel;
@@ -96,7 +97,8 @@ namespace FRONTEND_QuickAppHero.View
                 var staffDto = new UpdateStaffDto(Name, Role, IdRestau);
                 await _staffRepository.Edit(IdStaff, staffDto);
                 await MopupService.Instance.PopAsync();
-                await Shell.Current.GoToAsync($"staffs?id={IdRestau}");
+                WeakReferenceMessenger.Default.Send(new StaffEditMessaging("update"));
+                // await Shell.Current.GoToAsync($"staffs?id={IdRestau}");
             }
             catch (Exception)
             {
