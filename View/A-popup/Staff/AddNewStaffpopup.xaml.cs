@@ -1,10 +1,12 @@
+using CommunityToolkit.Mvvm.Messaging;
 using FRONTEND_QuickAppHero.Models.DTO;
 using FRONTEND_QuickAppHero.Models.Enumerations;
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.Services;
-
+using FRONTEND_QuickAppHero.View.A_popup.Staff;
 using Mopups.Pages;
 using Mopups.Services;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
@@ -73,12 +75,17 @@ public partial class AddNewStaffpopup : PopupPage, INotifyPropertyChanged
 
     private async void OnSaveClicked(object sender, EventArgs e)
     {
+        MakeValidation();
+
+        if (errors.Count > 0)
+            return;
+        
         try
         {
             CreateStaffDto staffDto = new(IdRestau, Name, Role);
             await _staffRepository.AddStaff(staffDto);
             await MopupService.Instance.PopAsync();
-            await Shell.Current.GoToAsync($"staffs?id={IdRestau}");
+            WeakReferenceMessenger.Default.Send(new StaffEditMessaging("update"));
         }
         catch (Exception)
         {
@@ -90,6 +97,48 @@ public partial class AddNewStaffpopup : PopupPage, INotifyPropertyChanged
 
 
 
+    #region <-------------> Validations <------------->
+
+    private async void MakeValidation()
+    {
+        errors.Clear();
+        bool isRole = Role > 0 ? true : false;
+        if (string.IsNullOrEmpty(Name) || string.IsNullOrWhiteSpace(Name))
+        {
+            var error = new Label()
+            {
+                FontSize = 16,
+                HorizontalOptions = LayoutOptions.Center,
+                TextColor = Colors.Red,
+                Text = "+ Veuillez remplire le champ Name"
+            };
+            errors.Add(error);
+            NameBorder.Stroke = Brush.Red;
+        }
+        else
+        {
+            NameBorder.Stroke = Brush.Green;
+        }
+
+        if (!isRole)
+        {
+            var error = new Label()
+            {
+                FontSize = 16,
+                HorizontalOptions = LayoutOptions.Center,
+                TextColor = Colors.Red,
+                Text = "+ Veuillez Selectionné un rôle"
+            };
+            errors.Add(error);
+            RoleBorder.Stroke = Brush.Red;
+        }
+        else
+        {
+            RoleBorder.Stroke = Brush.Green;
+        }
+    }
+
+    #endregion
     #region <-------------> CANCEL <------------->
 
     private async void OnCancelClicked(object sender, EventArgs e)
