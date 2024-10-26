@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 
 using FRONTEND_QuickAppHero.Models.DTO;
 using FRONTEND_QuickAppHero.Models.Repository;
@@ -18,9 +19,11 @@ public partial class AddRestaurantViewModel : ObservableObject
     #region <-------------> DEPENDENCY <------------->
 
     private readonly RestaurantRepository _repository;
-    public AddRestaurantViewModel(RestaurantRepository repository)
+    private readonly IMessenger _messenger;
+    public AddRestaurantViewModel(RestaurantRepository repository, IMessenger messenger)
     {
         _repository = repository;
+        _messenger = messenger;
     }
 
     #endregion
@@ -42,7 +45,7 @@ public partial class AddRestaurantViewModel : ObservableObject
     #region <-------------> CREATE <------------->
 
     [RelayCommand]
-    private async Task AddRestaurant()
+    private async Task AddRestaurant(RestaurantDto restau)
     {
         if (string.IsNullOrEmpty(NewName) || NewTables_qnt <= 0)
         {
@@ -58,8 +61,9 @@ public partial class AddRestaurantViewModel : ObservableObject
         };
 
         await _repository.AddRestaurant(dto);
-        DialogService.DisplayAlert("Success", "Le restaurant as bien �t� enrengistr�", "ok");
-        await Shell.Current.GoToAsync("restaurants");
+        DialogService.DisplayAlert("Success", "Le restaurant as bien été enrengistrer", "ok");
+        _messenger.Send(new RestaurantAddedMessage());
+        await Shell.Current.GoToAsync("..");
     }
 
     #endregion

@@ -1,9 +1,12 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 
 using FRONTEND_QuickAppHero.Models.DTO;
 using FRONTEND_QuickAppHero.Models.Repository;
+using FRONTEND_QuickAppHero.Services;
+
 
 namespace FRONTEND_QuickAppHero.ViewModels;
 public partial class RestaurantsViewModel : ObservableObject
@@ -17,11 +20,18 @@ public partial class RestaurantsViewModel : ObservableObject
     #region <-------------> DEPENDENCY <------------->
 
     private readonly RestaurantRepository _repository;
-    public RestaurantsViewModel(RestaurantRepository repository)
+    private readonly IMessenger _messenger;
+    public RestaurantsViewModel(RestaurantRepository repository, IMessenger messenger)
     {
         _repository = repository;
+        _messenger = messenger;
         Restaurants = [];
         Task.Run(LoadRestaurantsAsync);
+
+        _messenger.Register<RestaurantAddedMessage>(this, async (r,m) =>
+        {
+            await LoadRestaurantsAsync();
+        });
     }
 
     #endregion
