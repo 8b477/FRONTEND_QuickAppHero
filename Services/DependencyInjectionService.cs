@@ -1,4 +1,6 @@
-﻿using FRONTEND_QuickAppHero.Models.Repository;
+﻿using CommunityToolkit.Mvvm.Messaging;
+
+using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.View;
 using FRONTEND_QuickAppHero.ViewModels;
 
@@ -62,7 +64,6 @@ namespace FRONTEND_QuickAppHero.Services
             #endregion
 
 
-
             #region <-------------> ORDER <------------->
 
             service.AddTransient<OrderRepository>();
@@ -73,6 +74,19 @@ namespace FRONTEND_QuickAppHero.Services
             #endregion
 
 
+            #region <-------------> CATEGORY <------------->
+
+            service.AddTransient<CategoryRepository>();
+
+            #endregion
+
+
+
+            #region <-------------> CATEGORY <------------->
+
+            service.AddSingleton<IMessenger>(WeakReferenceMessenger.Default);
+
+            #endregion
         }
     }
 }

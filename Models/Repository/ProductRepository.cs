@@ -78,21 +78,22 @@ public class ProductRepository
         try
         {
             var token = await SecureStorage.GetAsync("token");
+
             _httpClient.DefaultRequestHeaders.Authorization =
                 new AuthenticationHeaderValue("Bearer", token);
 
             HttpResponseMessage response = await _httpClient.GetAsync($"https://10.0.2.2:7187/api/Product/Restaurant/{idRestau}");
             if (response.IsSuccessStatusCode)
             {
-                string content = await response.Content.ReadAsStringAsync();
-                products = JsonSerializer.Deserialize<List<ProductDto>?>(content, _serializerOptions);
+                return await response.Content.ReadFromJsonAsync<List<ProductDto>>(_serializerOptions);
             }
+            return null;
         }
         catch (Exception ex)
         {
             Console.WriteLine(ex);
+            return null;
         }
-        return products;
     }
 
 

@@ -60,7 +60,9 @@ public partial class LoginViewModel : ObservableObject
 
         if (responseAPI is null)
         {
-            DialogService.DisplayAlert("erreur interne", "oups une erreure interne s'est produite veuillez réitérer votre requête", "OK");
+            DialogService.DisplayAlert("Erreur de connexion",
+                            "échec de la connexion. Veuillez vérifier vos identifiants.", "OK");
+            return;
         }
 
         if (!string.IsNullOrEmpty(responseAPI?.Token))
@@ -68,22 +70,10 @@ public partial class LoginViewModel : ObservableObject
             await SecureStorage.SetAsync("token", responseAPI.Token);
         }
 
-        if (responseAPI is null)
-        {
-            DialogService.DisplayAlert("Erreur de connexion",
-                            "échec de la connexion. Veuillez vérifier vos identifiants.", "OK");
-            return;
-        }
-        else
-        {
-            Token = await SecureStorage.GetAsync("token") ?? throw new ArgumentNullException("SecureStorage.GetAsync(\"token\")", "The get value is null");
+        if (Application.Current == null)
+            throw new ArgumentNullException("Application.Current", "Can implement this element because is null");
 
-            if (Application.Current == null)
-                throw new ArgumentNullException("Application.Current", "Can implement this element because is null");
-
-            Application.Current.MainPage = new AppShell();
-            return;
-        }
+        Application.Current.MainPage = new AppShell();     
     }
 
     #endregion

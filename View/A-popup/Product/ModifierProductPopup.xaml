@@ -8,21 +8,21 @@
         
         <Frame BackgroundColor="White" Margin="20" Padding="20" CornerRadius="10">
         <VerticalStackLayout Spacing="20">
-            <Label Text="Modifier le staff" FontSize="24" HorizontalOptions="Center"/>
-            <Entry TextColor="Black" Placeholder="Nom" Text="{Binding Name, Mode=TwoWay}"/>
+            <Label Text="{Binding Name}" FontSize="24" HorizontalOptions="Center"/>
+            <Label Text="Nom :" FontSize="20"/>
+            <Entry TextColor="Black" Text="{Binding Name, Mode=TwoWay}"/>
+            <Label Text="Description :" FontSize="20"/>
             <Entry TextColor="Black" Text="{Binding Description, Mode=TwoWay}"/>
-            <Entry TextColor="Black" Text="{Binding Price, Mode=TwoWay}"/>
-
-            <Picker TextColor="Black" Title="Catégorie" SelectedItem="{Binding CateEnum, Mode=TwoWay}">
-                <Picker.ItemsSource>
-                    <x:Array Type="{x:Type enumerations:Categories}">
-                        <enumerations:Categories>Appetizers</enumerations:Categories>
-                        <enumerations:Categories>Main_Courses</enumerations:Categories>
-                        <enumerations:Categories>Desserts</enumerations:Categories>
-                        <enumerations:Categories>Beverages</enumerations:Categories>
-                        <enumerations:Categories>Pizza</enumerations:Categories>
-                    </x:Array>
-                </Picker.ItemsSource>
+            <Label Text="Prix :" FontSize="20"/>
+            <Entry Keyboard="Numeric" TextColor="Black" Text="{Binding Price, Mode=TwoWay}"/>
+            
+            <Picker 
+                 Title="Sélectionnez une catégorie"
+                 FontSize="20"
+                 ItemsSource="{Binding Categories}"
+                 SelectedItem="{Binding Category}"
+                 ItemDisplayBinding="{Binding CategoryName}"             
+                >
             </Picker>
 
             <Button Text="Sauvegarder" Clicked="OnSaveClicked"/>

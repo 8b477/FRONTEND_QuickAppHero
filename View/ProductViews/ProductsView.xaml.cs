@@ -1,7 +1,5 @@
 using FRONTEND_QuickAppHero.ViewModels;
 
-using System.Collections.ObjectModel;
-
 namespace FRONTEND_QuickAppHero.View;
 
 public partial class ProductsView : ContentPage
@@ -13,6 +11,19 @@ public partial class ProductsView : ContentPage
         InitializeComponent();
         _vm = vm;
         BindingContext = _vm;
+
+        Loaded += OnPageLoaded;
     }
 
+    private async void OnPageLoaded(object sender, EventArgs e)
+    {
+        try
+        {
+            await _vm.WaitForInitialisation();
+        }
+        catch (Exception)
+        {
+
+        }
+    }
 }
