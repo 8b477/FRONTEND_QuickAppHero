@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 
 using FRONTEND_QuickAppHero.Models.DTO;
 using FRONTEND_QuickAppHero.Models.Repository;
@@ -19,9 +20,11 @@ namespace FRONTEND_QuickAppHero.ViewModels
         #region <-------------> DEPENDENCY <------------->
 
         private readonly RestaurantRepository _repository;
-        public RestaurantDetailViewModel(RestaurantRepository repository)
+        private readonly IMessenger _messenger;
+        public RestaurantDetailViewModel(RestaurantRepository repository, IMessenger messenger)
         {
             _repository = repository;
+            _messenger = messenger;
         }
 
         #endregion
@@ -152,6 +155,40 @@ namespace FRONTEND_QuickAppHero.ViewModels
 
                 await Shell.Current.GoToAsync("orders", navigationParameter);
             }
+        }
+
+        #endregion
+
+
+
+        #region <-------------> DELETE <------------->
+
+        [RelayCommand]
+        private async Task DeleteRestaurant(int idRestau)
+        {
+            if (idRestau == 0) return;
+
+            // Demande de confirmation
+            bool userConfirmed = await DialogService.DisplayConfirmation(
+                "Confirmation",
+                "Êtes-vous sûr de vouloir supprimer ce restaurant ?",
+                "Oui",
+                "Non"
+            );
+
+            if (!userConfirmed)
+                return;
+
+            bool isDeleted = await _repository.DeleteRestau(idRestau);
+            if (!isDeleted)
+            {
+                await DialogService.DisplayAlert("Erreur", "Une erreur s'est produite, veuillez recommencer", "OK");
+                return;
+            }
+
+            _messenger.Send(new RestaurantDeletedMessage());
+            await Shell.Current.GoToAsync("..");
+            await DialogService.DisplayAlert("Succès", "Le restaurant a été correctement supprimé", "OK");
         }
 
         #endregion

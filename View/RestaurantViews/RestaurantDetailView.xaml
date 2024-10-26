@@ -70,5 +70,18 @@
             </Frame>
         </Grid>
 
+        <Grid Grid.Row="2" Margin="20,0,20,30">
+            
+            <Button 
+                Text="Supprimer ce restaurant"
+                TextTransform="Uppercase"
+                WidthRequest="250"
+                FontAttributes="Bold"
+                Command="{Binding DeleteRestaurantCommand}"
+                CommandParameter="{Binding Restaurant.Id}"
+                />
+            
+        </Grid>
+        
     </Grid>
 </ContentPage>

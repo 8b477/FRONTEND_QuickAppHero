@@ -1,3 +1,5 @@
+using CommunityToolkit.Mvvm.Input;
+
 using FRONTEND_QuickAppHero.Models.DTO;
 
 using System.Diagnostics;
@@ -191,6 +193,25 @@ public class RestaurantRepository
     #endregion
 
 
+
+    public async Task<bool> DeleteRestau(int idRestau)
+    {
+        try
+        {
+            var token = await SecureStorage.GetAsync("token");
+            _httpClient.DefaultRequestHeaders.Authorization =
+                new AuthenticationHeaderValue("Bearer", token);
+
+            HttpResponseMessage response = await _httpClient.DeleteAsync($"https://10.0.2.2:7187/api/Restaurant/{idRestau}");
+
+            return response.IsSuccessStatusCode;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+            return false;
+        }
+    }
 
     #region <-------------> TOOLS <------------->
 

@@ -32,6 +32,11 @@ public partial class RestaurantsViewModel : ObservableObject
         {
             await LoadRestaurantsAsync();
         });
+
+        _messenger.Register<RestaurantDeletedMessage>(this, async (r, m) =>
+        {
+            await LoadRestaurantsAsync();
+        });
     }
 
     #endregion
