@@ -1,10 +1,11 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 using FRONTEND_QuickAppHero.Models.DTO;
 using FRONTEND_QuickAppHero.Models.Enumerations;
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.View;
-
+using FRONTEND_QuickAppHero.View.A_popup.Staff;
 using Mopups.Services;
 
 namespace FRONTEND_QuickAppHero.ViewModels
@@ -24,6 +25,10 @@ namespace FRONTEND_QuickAppHero.ViewModels
         public StaffsViewModel(StaffRepository repository)
         {
             _repository = repository;
+            WeakReferenceMessenger.Default.Register<StaffEditMessaging>(this, async (r, message) =>
+            {
+                await LoadStaff();
+            });
         }
 
         #endregion
