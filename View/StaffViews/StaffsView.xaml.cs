@@ -1,3 +1,4 @@
+using FRONTEND_QuickAppHero.Models.DTO;
 using FRONTEND_QuickAppHero.ViewModels;
 
 namespace FRONTEND_QuickAppHero.View;

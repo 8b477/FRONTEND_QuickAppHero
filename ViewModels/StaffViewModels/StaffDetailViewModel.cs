@@ -6,16 +6,23 @@ using FRONTEND_QuickAppHero.Models.DTO;
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.View;
 using FRONTEND_QuickAppHero.Services;
+using CommunityToolkit.Mvvm.Messaging;
+using FRONTEND_QuickAppHero.View.A_popup.Staff;
 
 
 namespace FRONTEND_QuickAppHero.ViewModels
 {
-    [QueryProperty("StaffId","id")]
+    [QueryProperty("StaffId", "id")]
     [QueryProperty("RestaurantId", "restaurantId")]
     public partial class StaffDetailViewModel : ObservableObject
     {
         // <--------------------------------> TODO <-------------------------------->
-        // 
+        // Faire les filtre
+        // Faire les DTO Des Staff
+        // Afficher Role
+        // Afficher Nom
+        // Afficher Date D'engagement
+        // Modiffier Profile avec prestations (front + back)
         // <--------------------------------> **** <-------------------------------->
 
 
@@ -26,6 +33,10 @@ namespace FRONTEND_QuickAppHero.ViewModels
         public StaffDetailViewModel(StaffRepository staffRepository)
         {
             _staffRepository = staffRepository;
+            WeakReferenceMessenger.Default.Register<StaffEditMessaging>(this, async (r, message) =>
+            {
+                await LoadStaffById();
+            });
         }
 
         #endregion
@@ -126,17 +137,22 @@ namespace FRONTEND_QuickAppHero.ViewModels
         [RelayCommand]
         private async Task Delete(int idStaff)
         {
-            if (StaffDto == null) return;
+            try
+            {
+                // Confirmation De Supression
+                // Pour avoir le oui a gauche et le non a droite dans le display alert
+                // Non = true / / Oui = False => 
+                bool answer = await Shell.Current.DisplayAlert("Voulez-vous vraiments supprimé ce staff", "La supression de ce staff sera irreversible", "Non", "Oui");
 
-            bool response = await _staffRepository.Delete(idStaff);
-            if (!response)
-            {
-                DialogService.DisplayAlert("Erreur", "Le Staff n'a pas été supprimé", "OK");
+                if (!answer)
+                {
+                    await _staffRepository.Delete(idStaff);
+                    await Shell.Current.GoToAsync($"..");
+                }
             }
-            else
+            catch (Exception)
             {
-                DialogService.DisplayAlert("Succès", "Le Staff a été correctement supprimé", "OK");
-                await Shell.Current.GoToAsync($"staffs?id={idStaff}");
+                DialogService.DisplayAlert("Erreur", "Il y a eu un probleme lors de la Supression de ce staff", "OK");
             }
         }
 
