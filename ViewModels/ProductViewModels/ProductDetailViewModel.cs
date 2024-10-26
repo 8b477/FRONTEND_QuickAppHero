@@ -18,7 +18,7 @@ namespace FRONTEND_QuickAppHero.ViewModels
     {
         // <--------------------------------> TODO <-------------------------------->
         // UPDATE :
-        // -> Need to add default value for Category list when product is modified
+        // -> Need to add manager error
         // <--------------------------------> **** <-------------------------------->
 
 
@@ -186,6 +186,7 @@ namespace FRONTEND_QuickAppHero.ViewModels
             else
             {
                 DialogService.DisplayAlert("Succès", "Le Produit a été correctement supprimé", "OK");
+                _messenger.Send(new ProductDeletedMessage(idRestau));
                 await Shell.Current.GoToAsync("..");
             }
         }

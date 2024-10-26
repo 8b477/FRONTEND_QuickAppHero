@@ -53,6 +53,11 @@ public partial class ProductsViewModel : ObservableObject
             await LoadProducts();
         });
 
+        _messenger.Register<ProductDeletedMessage>(this, async (r, m) =>
+        {
+            await LoadProducts();
+        });
+
         _messenger.Register<ProductModifiedMessage>(this, async (r, m) =>
         {
             await LoadProducts();
