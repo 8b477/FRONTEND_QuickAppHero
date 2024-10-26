@@ -2,119 +2,123 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:FRONTEND_QuickAppHero.ViewModels"
+             xmlns:converters="clr-namespace:FRONTEND_QuickAppHero.Services"
              x:Class="FRONTEND_QuickAppHero.View.ProductDetailView"
-             Title="GetProductDetail">
+             Title="Les produits">
 
+    <ContentPage.Resources>
+        <converters:InverseBoolConverter x:Key="InverseBoolConverter"/>
+    </ContentPage.Resources>
 
-    <VerticalStackLayout>
-        
-        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
-            
-            <Label
-                FontAttributes="Bold"
-                FontSize="28"
-                HorizontalOptions="Center"
-                Text="What do you want to handle?"
-                VerticalOptions="Center" />
-        </Grid>
+    <Grid RowDefinitions="Auto,*" HorizontalOptions="Center">
 
+        <!-- Header -->
+        <Label Grid.Row="0"
+               Text="Détail du produit" 
+               TextColor="{StaticResource TextPrimary}" 
+               FontSize="30" 
+               FontAttributes="Bold" 
+               HorizontalOptions="Center" 
+               Padding="50"/>
 
-        <ScrollView>
-            <VerticalStackLayout Padding="20" Spacing="20">
-                <Frame
-                    Padding="15"
-                    BackgroundColor="{AppThemeBinding Light=White,Dark=#2C2C2C}"
-                    BorderColor="{AppThemeBinding Light=LightGray,Dark=DarkGray}"
-                    CornerRadius="10">
+        <!-- Contenu principal -->
+        <Grid Grid.Row="1" Margin="20">
 
-                    <Grid RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="Auto,*" RowSpacing="10" ColumnSpacing="15">
-                        <!-- Name -->
-                        <Label 
-                            Grid.Row="0" Grid.Column="0"
-                            Text="Name : " 
-                            FontAttributes="Bold"
-                            TextColor="Black"
-                            VerticalOptions="Center"/>
-                                            <Label
-                            Grid.Row="0" Grid.Column="1"
-                            FontSize="20"
-                            Text="{Binding Product.ProductName}"
-                            VerticalOptions="Center"/>
+            <!-- Loader -->
+            <ActivityIndicator  IsVisible="{Binding IsLoading}"
+                                IsRunning="{Binding IsLoading}"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"
+                                Color="{StaticResource TextPrimary}"/>
 
-                        <!-- Description -->
-                        <Label 
-                            Grid.Row="1" Grid.Column="0"
-                            Text="Description : " 
-                            FontAttributes="Bold"
-                            TextColor="Black"
-                            VerticalOptions="Center"/>
-                        <Label 
-                            Grid.Row="1" Grid.Column="1"
-                            FontSize="16"
-                            Text="{Binding Product.ProductDescription}"
-                            VerticalOptions="Center"/>
+            <!-- Contenu -->
+            <ScrollView IsVisible="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}">
 
-                        <!-- Prix -->
-                        <Label 
-                            Grid.Row="2" Grid.Column="0"
-                            FontSize="16"
-                            Text="Prix : "
-                            VerticalOptions="Center"/>
-                        <Label 
-                            Grid.Row="2" Grid.Column="1"
-                            FontSize="16"
-                            Text="{Binding Product.ProductPrice, StringFormat='{0} €'}"
-                            VerticalOptions="Center"/>
+                <VerticalStackLayout Spacing="20">
 
-                        <!-- Categories -->
-                        <Label 
-                            Grid.Row="3" Grid.Column="0"
-                            Text="Categories : " 
-                            FontAttributes="Bold"
-                            TextColor="Black"
-                            VerticalOptions="Start"/>
-                        
-                        <CollectionView 
-                            Grid.Row="3" Grid.Column="1"
-                            ItemsSource="{Binding Product.Categories}"
-                            VerticalOptions="Start">
-                            
-                            <CollectionView.ItemTemplate>
-                                
-                                <DataTemplate>
-                                    <Label Text="{Binding CategoryName}" TextColor="Black"/>
-                                </DataTemplate>
-                                
-                            </CollectionView.ItemTemplate>
-                            
-                        </CollectionView>
-                        
+                    <!-- Frame avec les détails -->
+                    <Frame Padding="15"
+                           BackgroundColor="{AppThemeBinding Light=White,Dark=#2C2C2C}"
+                           BorderColor="{AppThemeBinding Light=LightGray,Dark=DarkGray}"
+                           CornerRadius="10">
+
+                        <Grid RowDefinitions="Auto,Auto,Auto,Auto"
+                              ColumnDefinitions="Auto,*"
+                              RowSpacing="10" 
+                              ColumnSpacing="15">
+
+                            <!-- Name -->
+                            <Label Grid.Row="0" 
+                                   Grid.Column="0"
+                                   Text="Name : " 
+                                   FontAttributes="Bold"
+                                   TextColor="Black"
+                                   VerticalOptions="Center"/>
+                            <Label Grid.Row="0" 
+                                   Grid.Column="1"
+                                   FontSize="20"
+                                   Text="{Binding Product.ProductName}"
+                                   VerticalOptions="Center"/>
+
+                            <!-- Description -->
+                            <Label Grid.Row="1" 
+                                   Grid.Column="0"
+                                   Text="Description : " 
+                                   FontAttributes="Bold"
+                                   TextColor="Black"
+                                   VerticalOptions="Center"/>
+                            <Label Grid.Row="1" 
+                                   Grid.Column="1"
+                                   FontSize="16"
+                                   Text="{Binding Product.ProductDescription}"
+                                   VerticalOptions="Center"/>
+
+                            <!-- Prix -->
+                            <Label Grid.Row="2" 
+                                   Grid.Column="0"
+                                   FontSize="16"
+                                   Text="Prix : "
+                                   VerticalOptions="Center"/>
+                            <Label Grid.Row="2" 
+                                   Grid.Column="1"
+                                   FontSize="16"
+                                   Text="{Binding Product.ProductPrice, StringFormat='{0} EUR'}"
+                                   VerticalOptions="Center"/>
+
+                            <!-- Categories -->
+                            <Label Grid.Row="3" 
+                                   Grid.Column="0"
+                                   Text="Categories : " 
+                                   FontAttributes="Bold"
+                                   TextColor="Black"
+                                   VerticalOptions="Start"/>
+                            <Label Grid.Row="3" 
+                                   Grid.Column="1"
+                                   Text="{Binding Product.Category.CategoryName}"/>
+                        </Grid>
+                    </Frame>
+
+                    <!-- Boutons d'action -->
+                    <Grid ColumnDefinitions="*,Auto,Auto" 
+                          ColumnSpacing="5" 
+                          HorizontalOptions="Center">
+
+                        <Button Grid.Column="1"
+                                Style="{StaticResource ActionButtonStyle}"
+                                Command="{Binding ModifierPopupCommand}"
+                                Text="Modifier"
+                                WidthRequest="100"/>
+
+                        <Button Grid.Column="2"
+                                Style="{StaticResource ActionButtonStyle}"
+                                Command="{Binding DeleteCommand}"
+                                CommandParameter="{Binding IdProduct}"
+                                Text="Supprimer"
+                                WidthRequest="100"/>
                     </Grid>
-                    
-                </Frame>
-                
-                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
 
-
-                        <!-- Style="{StaticResource ActionButtonStyle}" -->
-                    <Button
-                        Grid.Column="1"
-                        Command="{Binding ModifierPopupCommand}"
-                        Text="Modifier" />
-
-                        <!-- Style="{StaticResource ActionButtonStyle}" -->
-                    <Button
-                        Grid.Column="2"
-                        Command="{Binding DeleteCommand}"
-                        CommandParameter="{Binding IdProduct}"
-                        Text="Supprimer" />
-
-                </Grid>
-
-            </VerticalStackLayout>
-            
-        </ScrollView>
-        
-    </VerticalStackLayout>
-
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+    </Grid>
 </ContentPage>

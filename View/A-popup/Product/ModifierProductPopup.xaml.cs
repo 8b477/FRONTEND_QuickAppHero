@@ -1,10 +1,13 @@
+using CommunityToolkit.Mvvm.Messaging;
+
 using FRONTEND_QuickAppHero.Models.DTO;
-using FRONTEND_QuickAppHero.Models.Enumerations;
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.Services;
 
 using Mopups.Pages;
 using Mopups.Services;
+
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
@@ -22,8 +25,18 @@ public partial class ModifierProductPopup : PopupPage, INotifyPropertyChanged
     #region <-------------> DEPENDENCY <------------->
 
     private readonly ProductRepository _productRepo;
+    private readonly IMessenger _messenger;
 
-    public ModifierProductPopup(int idProduct, string name, string desc, double price, List<CategoryDto> categories, int restauId, ProductRepository productRepo)
+    public ModifierProductPopup(
+        int idProduct,
+        string name,
+        string desc,
+        double price,
+        CategoryDto currentCategory,
+        ObservableCollection<CategoryDto> categories,
+        int restauId,
+        ProductRepository productRepo,
+        IMessenger messenger)
     {
         try
         {
@@ -36,6 +49,8 @@ public partial class ModifierProductPopup : PopupPage, INotifyPropertyChanged
             Price = price;
             Categories = categories;
             RestauId = restauId;
+            CurrentCategory = currentCategory;
+            _messenger = messenger;
             _productRepo = productRepo ?? throw new ArgumentNullException(nameof(productRepo));
         }
         catch (Exception ex)
@@ -94,21 +109,28 @@ public partial class ModifierProductPopup : PopupPage, INotifyPropertyChanged
     }
 
 
-    private List<CategoryDto> _categories;
-    public List<CategoryDto> Categories
+    private ObservableCollection<CategoryDto> _categories;
+    public ObservableCollection<CategoryDto> Categories
     {
         get => _categories;
         set => SetProperty(ref _categories, value);
     }
 
 
-    public Categories CateEnum
+    private CategoryDto _category;
+    public CategoryDto Category
     {
-        get => _cateEnum;
-        set => SetProperty(ref _cateEnum, value);
+        get => _category;
+        set => SetProperty(ref _category, value);
     }
 
-    private Categories _cateEnum;
+
+    private CategoryDto _currentCategory;
+    public CategoryDto CurrentCategory
+    {
+        get => _currentCategory;
+        set => SetProperty(ref _currentCategory, value);
+    }
 
     #endregion
 
@@ -120,18 +142,38 @@ public partial class ModifierProductPopup : PopupPage, INotifyPropertyChanged
     {
         try
         {
-            List<int> cateId = new() { (int)CateEnum };
-            UpProductDto productDto = new(IdProduct, Name, Description, Price, cateId);
+            var validationErrors = new List<string>();
+
+            if (string.IsNullOrWhiteSpace(Name))
+                validationErrors.Add("Le champ 'Nom' est requis");
+
+            if (string.IsNullOrWhiteSpace(Description))
+                validationErrors.Add("Le champ 'Description' est requis");
+
+            if (Price <= 0)
+                validationErrors.Add("Le champ 'Prix' est requis et ne peut pas être négatif");
+
+            if (validationErrors.Any())
+            {
+                DialogService.DisplayAlert("Erreur", string.Join("\n", validationErrors), "OK");
+                return;
+            }
+
+            Category ??= CurrentCategory;
+
+            UpProductDto productDto = new(IdProduct, Name, Description, Price, Category.IdCategory);
 
             bool result = await _productRepo.EditProduct(productDto);
+
 
             if (!result)
                 DialogService.DisplayAlert("Error", "Mise à jour échoué, veuillez recomencer", "OK");
 
+            _messenger.Send(new ProductModifiedMessage(IdProduct));
+
             await MopupService.Instance.PopAsync();
-            await Shell.Current.GoToAsync($"products?id={RestauId}");
         }
-        catch (Exception)
+        catch (Exception ex)
         {
             DialogService.DisplayAlert("Error", "An error occurred while saving. Please try again.", "OK");
         }

@@ -3,17 +3,20 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="FRONTEND_QuickAppHero.View.ProductsView"
              xmlns:viewModel="clr-namespace:FRONTEND_QuickAppHero.ViewModels"
-             Title="Products">
+             Title="Options restaurant">
 
     <Grid RowSpacing="10">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
             <!-- Bouton Catégories -->
             <RowDefinition Height="Auto"/>
-            <!-- Frame Catégories -->
+            <!-- Frame Catégories & search alphabetique-->
+            <RowDefinition Height="Auto"/>           
+            <!-- Indication search -->
             <RowDefinition Height="Auto"/>
-            <!-- Reste du contenu -->
+            <!-- Liste des produits -->
             <RowDefinition Height="*"/>
+            <!-- Add button -->
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <!-- Bouton Catégories -->
@@ -28,92 +31,36 @@
 
         <!-- Categories List -->
         <Frame Grid.Row="1" 
-           BackgroundColor="{StaticResource BGForm}"
-           Margin="18,0" 
-           Padding="10"
-           BorderColor="Black"
-           IsVisible="{Binding IsCategoriesVisible}">
-            <Grid ColumnSpacing="10" 
-              RowSpacing="10">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                </Grid.RowDefinitions>
-
-                <Button Text="Entrée chaude" 
-                    Grid.Row="0"
-                    Grid.Column="0"
-                    TextTransform="Uppercase"
-                    LineBreakMode="WordWrap"
-                    Padding="5"
-                    HeightRequest="60"
-                    FontSize="16"/>
-                <Button Text="Entrée froide" 
-                    Grid.Row="0" 
-                    Grid.Column="1"
-                    TextTransform="Uppercase"
-                    LineBreakMode="WordWrap"
-                    Padding="5"
-                    HeightRequest="60"
-                    FontSize="16"/>
-                <!-- Ligne 2 -->
-                <Button Text="Plat principal chaud" 
-                    Grid.Row="1" 
-                    Grid.Column="0"
-                    TextTransform="Uppercase"
-                    LineBreakMode="WordWrap"
-                    Padding="5"
-                    HeightRequest="60"
-                    FontSize="16"/>
-                <Button Text="Plat principal froid" 
-                    Grid.Row="1" 
-                    Grid.Column="1"
-                    TextTransform="Uppercase"
-                    LineBreakMode="WordWrap"
-                    Padding="5"
-                    HeightRequest="60"
-                    FontSize="16"/>
-                <!-- Ligne 3 -->
-                <Button Text="Dessert" 
-                    Grid.Row="2" 
-                    Grid.Column="0"
-                    TextTransform="Uppercase"
-                    LineBreakMode="WordWrap"
-                    Padding="5"
-                    HeightRequest="60"
-                    FontSize="16"/>
-                <Button Text="Boisson chaude" 
-                    Grid.Row="2" 
-                    Grid.Column="1"
-                    TextTransform="Uppercase"
-                    LineBreakMode="WordWrap"
-                    Padding="5"
-                    HeightRequest="60"
-                    FontSize="16"/>
-                <!-- Ligne 4 -->
-                <Button Text="Boisson alcool" 
-                    Grid.Row="3" 
-                    Grid.Column="0"
-                    TextTransform="Uppercase"
-                    LineBreakMode="WordWrap"
-                    Padding="5"
-                    HeightRequest="60"
-                    FontSize="16"/>
-                <Button Text="Boisson sans alcool" 
-                    Grid.Row="3" 
-                    Grid.Column="1"
-                    TextTransform="Uppercase"
-                    LineBreakMode="WordWrap"
-                    Padding="5"
-                    HeightRequest="60"
-                    FontSize="16"/>
-            </Grid>
+               ZIndex="999"
+               BackgroundColor="{StaticResource BGForm}"
+               Margin="18,0" 
+               Padding="10"
+               BorderColor="Black"
+               IsVisible="{Binding IsCategoriesVisible}">
+            
+            <CollectionView ItemsSource="{Binding Categories}" ItemsLayout="VerticalGrid, 2">
+                
+                <CollectionView.ItemTemplate>
+                    
+                    <DataTemplate>
+                        
+                        <Button Text="{Binding CategoryName}"
+                                TextTransform="Uppercase"
+                                LineBreakMode="WordWrap"
+                                Padding="5"
+                                Margin="5"
+                                HeightRequest="60"
+                                FontSize="16"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:ProductsViewModel}}, Path=CategorySelectedCommand}"
+                                CommandParameter="{Binding}"
+                                />
+                        
+                    </DataTemplate>
+                    
+                </CollectionView.ItemTemplate>
+                
+            </CollectionView>
+            
         </Frame>
 
         <!-- Alphabet List -->
@@ -134,11 +81,14 @@
                             <Border Padding="4"
                                     BackgroundColor="{StaticResource BGButton}"
                                     StrokeShape="RoundRectangle 5">
-                                <Label Text="{Binding}"
-                                       FontSize="14"
-                                       TextColor="White"
-                                       HorizontalOptions="Center"
-                                       VerticalOptions="Center"/>
+                                <Button Text="{Binding}"
+                                        FontSize="14"
+                                        TextColor="White"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:ProductsViewModel}}, Path=AlphabetLetterSelectedCommand}"
+                                        CommandParameter="{Binding}"
+                                       /> 
                             </Border>
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
@@ -146,27 +96,61 @@
             </ScrollView>
         </Frame>
 
+        <!-- Indication search -->
+        <Frame Grid.Row="2" Margin="20,0" Padding="5" IsVisible="{Binding InfoSearchIsActived}">
+            
+            <Grid ColumnSpacing="4">
+                
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                
+                <Label Grid.Row="0" Grid.Column="0" Text="Catégorie sélectionner"/>
+                <Label Grid.Row="0" Grid.Column="1" Text=":"/>
+                <Label Grid.Row="0" Grid.Column="2" FontAttributes="Bold" Text="{Binding ValueCateSelected}"/>
 
+                <Label Grid.Row="1" Grid.Column="0" Text="Lettre sélectionner"/>
+                <Label Grid.Row="1" Grid.Column="1" Text=":"/>
+                <Label Grid.Row="1" Grid.Column="2" FontAttributes="Bold" Text="{Binding ValueLetterSelected}"/>
+
+                <Button Grid.RowSpan="2" Grid.Column="3"
+                        Text="Reset"
+                        HorizontalOptions="End"
+                        CornerRadius="50"
+                        Command="{Binding ResetSearchCommand}"
+                        />
+
+            </Grid>
+            
+        </Frame>
+        
         <!-- Main -->
-        <Frame HeightRequest="270"
+        <Frame Grid.Row="3"
+               ZIndex="1"
                CornerRadius="10" 
-               Grid.Row="2"
                BackgroundColor="{StaticResource BGForm}"
                Padding="10" 
                Margin="20,0"
                BorderColor="Black"
                VerticalOptions="Center">
-            
+
             <Grid>
-                
-                <CollectionView ItemsSource="{Binding Products}" 
-                              SelectionMode="None"
-                              IsVisible="{Binding IsNotLoading}">
-                    
+
+                <CollectionView ItemsSource="{Binding ProductsFiltered}" 
+                              SelectionMode="None">
+
                     <CollectionView.ItemTemplate>
-                        
+
                         <DataTemplate>
-                            
+
                             <Frame Padding="5"
                                    Margin="10,5" 
                                    BackgroundColor="MintCream">
@@ -174,40 +158,63 @@
                                     <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:ProductsViewModel}}, Path=GetProductByIdCommand}"
                                                          CommandParameter="{Binding .}"/>
                                 </Frame.GestureRecognizers>
-                                
+
                                 <Grid RowDefinitions="Auto,Auto,Auto,Auto">
-                                    
+
                                     <Label Grid.Row="1"
                                            Text="{Binding ProductName}"
                                            TextColor="Black"
-                                           FontSize="20" />
-                                    
-                                    <Label Grid.Row="2"
-                                           Text="{Binding ProductDescription}"
-                                           TextColor="Black"
-                                           FontSize="20"/>
-                                    
-                                    <Label Grid.Row="3"
-                                           Text="{Binding ProductPrice}"
-                                           TextColor="Black"
-                                           FontSize="20" />
-                                    
+                                           FontSize="20"
+                                           FontAttributes="Bold"
+                                           Padding="10"
+                                           />
                                 </Grid>
-                                
+
                             </Frame>
-                            
+
                         </DataTemplate>
-                        
+
                     </CollectionView.ItemTemplate>
-                    
+
                 </CollectionView>
 
-                <ActivityIndicator IsVisible="{Binding IsLoading}"
-                                 IsRunning="{Binding IsLoading}"
-                                 HorizontalOptions="Center"
-                                 VerticalOptions="Center"
-                                 Color="{StaticResource TextPrimary}"/>
+                <ActivityIndicator  IsVisible="{Binding IsLoading}"
+                                    IsRunning="{Binding IsLoading}"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"
+                                    Color="{StaticResource TextPrimary}"/>
+                
             </Grid>
+            
         </Frame>
+
+        <!-- Action Buttons -->
+        <Grid Grid.Row="4" Padding="15" ZIndex="-1">
+
+            <Border HorizontalOptions="Center">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8" />
+                </Border.StrokeShape>
+
+                <Border.Shadow>
+                    <Shadow
+                        Brush="Black"
+                        Opacity="0.5"
+                        Radius="10"
+                        Offset="0,5" />
+                </Border.Shadow>
+
+                <Button
+                    Command="{Binding AddNewProductpopupCommand}"
+                    FontAttributes="Bold"
+                    FontSize="Medium"
+                    HorizontalOptions="Center"
+                    Text="AJOUTER UN PRODUIT" />
+            </Border>
+
+        </Grid>
+
     </Grid>
+    
 </ContentPage>

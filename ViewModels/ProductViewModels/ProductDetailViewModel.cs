@@ -6,6 +6,8 @@ using FRONTEND_QuickAppHero.Models.DTO;
 using FRONTEND_QuickAppHero.Models.Repository;
 using FRONTEND_QuickAppHero.Services;
 using FRONTEND_QuickAppHero.View;
+using System.Collections.ObjectModel;
+using CommunityToolkit.Mvvm.Messaging;
 
 
 namespace FRONTEND_QuickAppHero.ViewModels
@@ -24,9 +26,23 @@ namespace FRONTEND_QuickAppHero.ViewModels
         #region <-------------> DEPENDENCY <------------->
 
         private readonly ProductRepository _productRepository;
-        public ProductDetailViewModel()
+        private readonly CategoryRepository _categoryRepository;
+        private readonly IMessenger _messenger;
+        public ProductDetailViewModel(
+            ProductRepository productRepository,
+            CategoryRepository categoryRepository,
+            IMessenger messenger)
         {
-            _productRepository = new();
+            _productRepository = productRepository;
+            _categoryRepository = categoryRepository;
+            _messenger = messenger;
+
+            Categories = [];
+            
+            _messenger.Register<ProductModifiedMessage>(this, async (r, m) =>
+            {
+                await LoadProduct();
+            });
         }
 
         #endregion
@@ -67,6 +83,11 @@ namespace FRONTEND_QuickAppHero.ViewModels
             }
         }
 
+        [ObservableProperty]
+        private bool _isLoading;
+
+        [ObservableProperty]
+        private ObservableCollection<CategoryDto> _categories;
         #endregion
 
 
@@ -76,13 +97,40 @@ namespace FRONTEND_QuickAppHero.ViewModels
         [RelayCommand]
         private async Task LoadProduct()
         {
-            if (!int.TryParse(IdProduct, out int id))
-                throw new ArgumentException("Erreur de conversion, impossible de convertir le string en int, dans la méthode LoadProduct dans la classe GetProductDetailViewModel", "param : IdProduct");
+            try
+            {
+                IsLoading = true;
 
-            if (id == 0)
-                throw new ArgumentException("Erreur : l'id est égal à zéro dans la méthode LoadProduct() dans la classe GetProductDetailViewModel", "param : id");
+                if (!int.TryParse(IdProduct, out int id))
+                    throw new ArgumentException("Erreur de conversion, impossible de convertir le string en int, dans la méthode LoadProduct dans la classe GetProductDetailViewModel", "param : IdProduct");
 
-            Product = await _productRepository.GetProductAsync(id);
+                if (id == 0)
+                    throw new ArgumentException("Erreur : l'id est égal à zéro dans la méthode LoadProduct() dans la classe GetProductDetailViewModel", "param : id");
+
+                Product = await _productRepository.GetProductAsync(id);
+                await LoadCategories();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                IsLoading = false;
+            }
+        }
+
+
+        private async Task LoadCategories()
+        {
+            var categories = await _categoryRepository.GetAllCategoriesAsync();
+
+            Categories?.Clear();
+
+            foreach (var cate in categories)
+            {
+                Categories?.Add(cate);
+            }
         }
 
         #endregion
@@ -104,9 +152,11 @@ namespace FRONTEND_QuickAppHero.ViewModels
                     Product.ProductName,
                     Product.ProductDescription,
                     Product.ProductPrice,
-                    Product.Categories,
+                    Product.Category,
+                    Categories,
                     restauId,
-                    _productRepository
+                    _productRepository,
+                    _messenger
                 );
                 await MopupService.Instance.PushAsync(popup);
             }
@@ -122,6 +172,9 @@ namespace FRONTEND_QuickAppHero.ViewModels
         private async Task Delete()
         {
             if (!int.TryParse(IdProduct, out int id))
+                return;
+
+            if (!int.TryParse(IdRestau, out int idRestau))
                 return;
 
             bool response = await _productRepository.Delete(id);
