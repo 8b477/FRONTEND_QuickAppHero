@@ -41,6 +41,12 @@ namespace FRONTEND_QuickAppHero.ViewModels
         private List<StaffDto>? _staffs;
 
         [ObservableProperty]
+        private List<StaffDto>? _displayedStaffs;
+
+        [ObservableProperty]
+        private int _filter = 0;
+
+        [ObservableProperty]
         private string _name;
 
         [ObservableProperty]
@@ -75,6 +81,7 @@ namespace FRONTEND_QuickAppHero.ViewModels
             {
                 IsLoading = true;
                 Staffs = await _repository.GetAllStaffAsync(RestaurantId);
+                DisplayedStaffs = Staffs;
             }
             catch (Exception)
             {
@@ -118,7 +125,31 @@ namespace FRONTEND_QuickAppHero.ViewModels
 
         #endregion
 
+        #region <-------------> Change Filter <-------------->
+        [RelayCommand]
+        private void SetFilter(string value)
+        {
+            int number;
+            bool succes = int.TryParse(value, out number);
 
+            if (succes)
+            {
+                Filter = number;
+            }
+        }
+        partial void OnFilterChanged(int value)
+        {
+            if (value == 0)
+            {
+                DisplayedStaffs = Staffs;
+            }
+            else
+            {
+                Roles role = (Roles)value;
+                DisplayedStaffs = Staffs?.Where(s => s.Role == role).ToList();
+            }
+        }
+        #endregion
     }
 }
 
