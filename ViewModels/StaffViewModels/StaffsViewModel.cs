@@ -82,6 +82,7 @@ namespace FRONTEND_QuickAppHero.ViewModels
                 IsLoading = true;
                 Staffs = await _repository.GetAllStaffAsync(RestaurantId);
                 DisplayedStaffs = Staffs;
+                Filter = 0;
             }
             catch (Exception)
             {
