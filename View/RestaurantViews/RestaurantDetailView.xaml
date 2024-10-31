@@ -11,10 +11,10 @@
 
     <Grid RowDefinitions="Auto,*,Auto">
 
-        <ActivityIndicator IsVisible="{Binding IsLoading}" 
+        <!--<ActivityIndicator IsVisible="{Binding IsLoading}" 
                                    IsRunning="{Binding IsLoading}"
                                    HorizontalOptions="Center"
-                                   VerticalOptions="CenterAndExpand"/>
+                                   VerticalOptions="CenterAndExpand"/>-->
 
         <!-- Restaurant Name -->
         <Grid VerticalOptions="Center" HeightRequest="130">
