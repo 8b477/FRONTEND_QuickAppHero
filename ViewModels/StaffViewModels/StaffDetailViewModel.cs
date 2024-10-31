@@ -70,6 +70,15 @@ namespace FRONTEND_QuickAppHero.ViewModels
         [ObservableProperty]
         private bool _isLoading = false;
 
+        // proprietè pour formatter la date/heure en date uniquement
+        public string StartDateFormatted => StaffDto?.StartDate.ToString("dd/MM/yyyy") ?? string.Empty;
+
+        // mettre a jour la formattation a chaque changement de staff
+        partial void OnStaffDtoChanged(StaffDto value)
+        {
+            OnPropertyChanged(nameof(StartDateFormatted));
+        }
+
         #endregion
 
 
@@ -92,6 +101,7 @@ namespace FRONTEND_QuickAppHero.ViewModels
                         throw new ArgumentNullException("result", "la valeur récupérer est null, dans ViewModel -> StaffByIdDetailViewModel");
 
                     StaffDto = result;
+                    
                 }
             }
             catch (Exception)

@@ -53,6 +53,9 @@ namespace FRONTEND_QuickAppHero.ViewModels
         private Roles _role;
 
         [ObservableProperty]
+        private DateTime _startDate;
+
+        [ObservableProperty]
         private bool _isLoading = false;
 
         private int _restaurantId;
@@ -105,9 +108,10 @@ namespace FRONTEND_QuickAppHero.ViewModels
         {
             var popup = new AddNewStaffpopup(
                 RestaurantId,
-                   Name,
-                   Role,
-                   _repository
+                Name,
+                Role,
+                StartDate,
+                _repository
                );
             await MopupService.Instance.PushAsync(popup);
         }

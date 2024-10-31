@@ -24,7 +24,7 @@ public partial class AddNewStaffpopup : PopupPage, INotifyPropertyChanged
 
     private readonly StaffRepository _staffRepository;
 
-    public AddNewStaffpopup(int idRestau, string name, Roles role, StaffRepository staffRepo)
+    public AddNewStaffpopup(int idRestau, string name, Roles role, DateTime startdate, StaffRepository staffRepo)
     {
         InitializeComponent();
 
@@ -33,6 +33,7 @@ public partial class AddNewStaffpopup : PopupPage, INotifyPropertyChanged
         IdRestau = idRestau;
         Name = name;
         Role = role;
+        StartDate = startdate.Date;
         _staffRepository = staffRepo ?? throw new ArgumentNullException(nameof(staffRepo));
     }
 
@@ -67,6 +68,24 @@ public partial class AddNewStaffpopup : PopupPage, INotifyPropertyChanged
         set => SetProperty(ref _role, value);
     }
 
+    private DateTime _startDate;
+    public DateTime StartDate
+    {
+        get => _startDate;
+        set => SetProperty(ref _startDate, value);
+
+    }
+
+
+    private DateTime _hireDate = DateTime.Today;
+    public DateTime HireDate
+    {
+        get => _hireDate;
+        set
+        {
+            _hireDate = value;
+        }
+    }
     #endregion
 
 
@@ -82,7 +101,7 @@ public partial class AddNewStaffpopup : PopupPage, INotifyPropertyChanged
         
         try
         {
-            CreateStaffDto staffDto = new(IdRestau, Name, Role);
+            CreateStaffDto staffDto = new(IdRestau, Name, Role, StartDate);
             await _staffRepository.AddStaff(staffDto);
             await MopupService.Instance.PopAsync();
             WeakReferenceMessenger.Default.Send(new StaffEditMessaging("update"));
