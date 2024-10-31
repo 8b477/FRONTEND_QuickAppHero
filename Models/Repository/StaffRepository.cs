@@ -63,7 +63,8 @@ public class StaffRepository
             {
                 idRestau = createStaffDto.IdRestau,
                 name = createStaffDto.Name,
-                role = (int?)createStaffDto.Role
+                role = (int?)createStaffDto.Role,
+                startDate = createStaffDto.StartDate
             };
 
             HttpResponseMessage response = await _httpClient.PostAsJsonAsync("https://10.0.2.2:7187/api/Staff", wazzaaaa);

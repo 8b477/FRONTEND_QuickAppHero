@@ -38,6 +38,12 @@
                     </Picker.ItemsSource>
                 </Picker>
             </Border>
+            <Border x:Name="HireDateBorder">
+                <DatePicker 
+                    Date="{Binding StartDate, Mode=TwoWay}"
+                    TextColor="Black">
+                </DatePicker>
+            </Border>
             <Button Clicked="OnSaveClicked" Text="Sauvegarder" />
             <Button Clicked="OnCancelClicked" Text="Annuler" />
         </VerticalStackLayout>

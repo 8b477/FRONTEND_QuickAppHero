@@ -7,6 +7,7 @@ namespace FRONTEND_QuickAppHero.Models.DTO
         public int Id { get; set; }
         public string Name { get; set; }
         public Roles Role { get; set; }
+        public DateTime StartDate { get; set; }
     }
 
     public class UpdateStaffDto 
@@ -24,15 +25,18 @@ namespace FRONTEND_QuickAppHero.Models.DTO
 
     public class CreateStaffDto
     {
-        public CreateStaffDto(int idRestau, string name, Roles role)
+        public CreateStaffDto(int idRestau, string name, Roles role, DateTime date)
         {
             IdRestau = idRestau;
             Name = name;
             Role = role;
+            StartDate = date;   
+            
         }
 
         public int IdRestau { get; set; }
         public string Name { get; set; }
         public Roles Role { get; set; }
+        public DateTime StartDate { get; set; }
     }
 }
