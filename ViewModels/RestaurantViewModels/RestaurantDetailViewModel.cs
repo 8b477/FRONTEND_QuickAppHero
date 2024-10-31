@@ -8,8 +8,7 @@ using FRONTEND_QuickAppHero.Services;
 
 namespace FRONTEND_QuickAppHero.ViewModels
 {
-    [QueryProperty("RestaurantId", "id")]
-    public partial class RestaurantDetailViewModel : ObservableObject
+    public partial class RestaurantDetailViewModel : ObservableObject, IQueryAttributable
     {
         // <--------------------------------> TODO <-------------------------------->
         // 
@@ -36,15 +35,9 @@ namespace FRONTEND_QuickAppHero.ViewModels
         [ObservableProperty]
         private RestaurantDto _restaurant;
 
-        private int _restaurantId;
-        public int RestaurantId
+        async partial void OnRestaurantChanged(RestaurantDto value)
         {
-            get => _restaurantId;
-            set
-            {
-                _restaurantId = value;
-                LoadRestaurantCommand.Execute(null);
-            }
+            await LoadRestaurant();
         }
 
         [ObservableProperty]
@@ -74,7 +67,7 @@ namespace FRONTEND_QuickAppHero.ViewModels
             {
                 IsLoading = true;
 
-                Restaurant = await _repository.GetById(RestaurantId);
+                Restaurant = await _repository.GetById(Restaurant.Id);
                 NewName = Restaurant.Name;
                 NewTables_qnt = Restaurant.Tables_qnt;
             }
@@ -110,7 +103,7 @@ namespace FRONTEND_QuickAppHero.ViewModels
                     Tables_qnt = NewTables_qnt
                 };
 
-                await _repository.EditRestaurant(dto, RestaurantId);
+                await _repository.EditRestaurant(dto, Restaurant.Id);
                 DialogService.DisplayAlert("Success", "Le restaurant as bien été modifiè", "ok");
                 SwitchDialog();
             }
@@ -134,7 +127,7 @@ namespace FRONTEND_QuickAppHero.ViewModels
         {
             try
             {
-                await Shell.Current.GoToAsync($"products?id={RestaurantId}");
+                await Shell.Current.GoToAsync($"products?id={Restaurant.Id}");
             }
             catch (Exception ex)
             {
@@ -146,11 +139,11 @@ namespace FRONTEND_QuickAppHero.ViewModels
         [RelayCommand]
         public async Task NavigateToOrders()
         {
-            if (RestaurantId != 0)
+            if (Restaurant.Id != 0)
             {
                 var navigationParameter = new Dictionary<string, object>
                 {
-                    { "id", RestaurantId }
+                    { "id", Restaurant.Id }
                 };
 
                 await Shell.Current.GoToAsync("orders", navigationParameter);
@@ -205,5 +198,24 @@ namespace FRONTEND_QuickAppHero.ViewModels
 
         #endregion
 
+
+        #region
+
+        public void ApplyQueryAttributes(IDictionary<string, object> query)
+        {
+            if (query is null || query.Count == 0)
+                throw new ArgumentNullException("query", "Value recovery is null");
+
+            if (query.ContainsKey("restaurantDto"))
+            {
+                if (query["restaurantDto"] is RestaurantDto dto)
+                {
+                    Restaurant = dto;
+                }
+            }
+            var dbg = Restaurant;
+        }
+
+        #endregion
     }
 }

@@ -107,7 +107,7 @@ public partial class RestaurantsViewModel : ObservableObject
         {
             var navigationParameter = new Dictionary<string, object>
             {
-                { "id", dto.Id }
+                { "restaurantDto", dto }
             };
             await Shell.Current.GoToAsync("restaurant", navigationParameter);
         }
