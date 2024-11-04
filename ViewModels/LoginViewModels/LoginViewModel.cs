@@ -45,8 +45,24 @@ public partial class LoginViewModel : ObservableObject
     [ObservableProperty]
     private double _screenWidth;
 
+    [ObservableProperty]
+    private bool _isLoading = false;
+
+    [ObservableProperty]
+    private string _buttonText = "Connexion";
     #endregion
 
+
+
+    partial void OnIsLoadingChanged(bool value)
+    {
+        if (value)
+            ButtonText = "En cours de connexion";
+        else
+        {
+            ButtonText = "Connexion";
+        }
+    }
 
 
     #region <-------------> LOGIN <------------->
@@ -54,26 +70,42 @@ public partial class LoginViewModel : ObservableObject
     [RelayCommand]
     private async Task LoginMethod()
     {
-        LoginDto identifiant = new(Mail, Mdp);
+        if (IsLoading) return;
 
-        TokenModel? responseAPI = await _loginService.Login(identifiant);
-
-        if (responseAPI is null)
+        try
         {
-            DialogService.DisplayAlert("Erreur de connexion",
-                            "échec de la connexion. Veuillez vérifier vos identifiants.", "OK");
-            return;
-        }
+            IsLoading = true;
 
-        if (!string.IsNullOrEmpty(responseAPI?.Token))
+            LoginDto identifiant = new(Mail, Mdp);
+
+            TokenModel? responseAPI = await _loginService.Login(identifiant);
+
+            if (responseAPI is null)
+            {
+                await DialogService.DisplayAlert("Erreur de connexion",
+                                "échec de la connexion. Veuillez vérifier vos identifiants.", "OK");
+                return;
+            }
+
+            if (!string.IsNullOrEmpty(responseAPI?.Token))
+            {
+                await SecureStorage.SetAsync("token", responseAPI.Token);
+            }
+
+            if (Application.Current == null)
+                throw new ArgumentNullException("Application.Current", "Can implement this element because is null");
+
+            Application.Current.MainPage = new AppShell();
+        }
+        catch (Exception)
         {
-            await SecureStorage.SetAsync("token", responseAPI.Token);
+
+            throw;
         }
-
-        if (Application.Current == null)
-            throw new ArgumentNullException("Application.Current", "Can implement this element because is null");
-
-        Application.Current.MainPage = new AppShell();     
+        finally
+        {
+            IsLoading = false;
+        }
     }
 
     #endregion
