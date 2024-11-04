@@ -36,7 +36,7 @@ public partial class AddRestaurantViewModel : ObservableObject
     private string _newName = string.Empty;
 
     [ObservableProperty]
-    private int _newTables_qnt;
+    private int _newTables_qnt = 1;
 
     #endregion
 
@@ -47,16 +47,24 @@ public partial class AddRestaurantViewModel : ObservableObject
     [RelayCommand]
     private async Task AddRestaurant(RestaurantDto restau)
     {
-        if (string.IsNullOrEmpty(NewName) || NewTables_qnt < 0)
+        if (string.IsNullOrEmpty(NewName))
         {
-            await DialogService.DisplayAlert("Nom ou quantité de tables invalide",
-                "Veuillez introduire une quantité de table supérieure ou égal à 0 et un nom de restaurant.", "OK");
+            await DialogService.DisplayAlert("Erreur",
+                "Le nom du restaurant est obligatoire.", "OK");
+            return;
         }
 
-        if (NewTables_qnt == 0)
+        if (NewTables_qnt <= 0)
         {
-            bool response = await DialogService.DisplayConfirmation("Nombre de tables est égal à zéro est correct ?",
-                "Veuillez introduire une quantité de table superieure a 0 et un nom de restaurant.", "OK","Annuler");
+            await DialogService.DisplayAlert("Erreur",
+                "Veuillez introduire une quantité de table supérieure ou égal à 1.", "OK");
+            return;
+        }
+
+        if (NewTables_qnt == 1)
+        {
+            bool response = await DialogService.DisplayConfirmation("Attention",
+                "Nombre de table est '1', voulez-vous continuer ?", "Oui","Non");
 
             if (response) 
             {
@@ -66,12 +74,18 @@ public partial class AddRestaurantViewModel : ObservableObject
                     Tables_qnt = NewTables_qnt
                 };
 
-                await _repository.AddRestaurant(dto);
-                await DialogService.DisplayAlert("Success", "Le restaurant a bien été enrengistré", "ok");
-                _messenger.Send(new RestaurantAddedMessage());
-                await Shell.Current.GoToAsync("..");
+                var responseAPI = await _repository.AddRestaurant(dto);
+
+                if (responseAPI != null)
+                {
+                    await DialogService.DisplayAlert("Success", "Le restaurant a bien été enrengistré", "Ok");
+                    _messenger.Send(new RestaurantAddedMessage());
+                    await Shell.Current.GoToAsync("..");
+                    return;
+                }
             }
         }
+        await DialogService.DisplayAlert("Erreur", "Un problème est survenus, vérifier les champs à remplir", "ok");
         return;
     }
 
