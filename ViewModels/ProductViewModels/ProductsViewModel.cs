@@ -46,8 +46,6 @@ public partial class ProductsViewModel : ObservableObject
         _categoryRepository = categoryRepository;
         _messenger = messenger;
 
-        InitializeAlphabet();
-
         _messenger.Register<ProductAddedMessage>(this, async (r, m) =>
         {
             await LoadProducts();
@@ -92,7 +90,7 @@ public partial class ProductsViewModel : ObservableObject
     private bool _isLoading;
 
     [ObservableProperty]
-    private ObservableCollection<string> _alphabetList;
+    private ObservableCollection<char> _alphabetList;
 
     [ObservableProperty]
     private bool _isCategoriesVisible = false;
@@ -106,7 +104,7 @@ public partial class ProductsViewModel : ObservableObject
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(InfoSearchIsActived))]
-    private string _valueLetterSelected = "";
+    private char _valueLetterSelected;
 
     [ObservableProperty]
     private bool _infoSearchIsActived = false;
@@ -143,6 +141,8 @@ public partial class ProductsViewModel : ObservableObject
             {
                 Products = new ObservableCollection<ProductDto>(products);
                 ProductsFiltered = new ObservableCollection<ProductDto>(products.OrderBy(p => p.ProductName));
+
+                InitializeAlphabet();
             }
         }
         catch (Exception ex)
@@ -158,9 +158,11 @@ public partial class ProductsViewModel : ObservableObject
 
     private void InitializeAlphabet()
     {
-        AlphabetList = new ObservableCollection<string>(
-            Enumerable.Range('A', 26).Select(c => ((char)c).ToString())
-        );
+        var initializeCharArray = Products!.Select(p => p.ProductName[0])
+                                  .Distinct()
+                                  .OrderBy(c => c);
+
+        AlphabetList = new ObservableCollection<Char>(initializeCharArray);
     }
 
 
@@ -219,6 +221,7 @@ public partial class ProductsViewModel : ObservableObject
     {
         var query = Products?.AsEnumerable() ?? Enumerable.Empty<ProductDto>();
 
+        // Category filter (unchanged since it's still a string)
         if (!string.IsNullOrWhiteSpace(ValueCateSelected))
         {
             query = query.Where(p =>
@@ -226,10 +229,11 @@ public partial class ProductsViewModel : ObservableObject
                 StringComparison.OrdinalIgnoreCase));
         }
 
-        if (!string.IsNullOrWhiteSpace(ValueLetterSelected))
+        // Letter filter (updated for char)
+        if (ValueLetterSelected != default(char) && !char.IsWhiteSpace(ValueLetterSelected))
         {
             query = query.Where(x =>
-                x.ProductName.StartsWith(ValueLetterSelected,
+                x.ProductName.StartsWith(ValueLetterSelected.ToString(),
                 StringComparison.OrdinalIgnoreCase));
         }
 
@@ -249,20 +253,18 @@ public partial class ProductsViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private async Task AlphabetLetterSelected(string letterSelected)
+    private async Task AlphabetLetterSelected(char letterSelected)
     {
-        if (string.IsNullOrWhiteSpace(letterSelected) || Products is null) return;
-
+        if (char.IsWhiteSpace(letterSelected) || !char.IsLetterOrDigit(letterSelected) || Products is null) return;
         ValueLetterSelected = letterSelected;
-
-        ApplyFilters();
+        ApplyFilters();     
     }
 
     [RelayCommand]
     private async Task ResetSearch()
     {
         ValueCateSelected = "";
-        ValueLetterSelected = "";
+        ValueLetterSelected = default(char);
         ProductsFiltered = new ObservableCollection<ProductDto>(Products?.OrderBy(p => p.ProductName).ToList() ?? []);
     }
 
@@ -273,7 +275,7 @@ public partial class ProductsViewModel : ObservableObject
     #region <-------------> MANAGE NOTIFY PROPERTY CHANGE FOR <------------->
 
     partial void OnValueCateSelectedChanged(string value) => UpdateInfoSearchStatus();
-    partial void OnValueLetterSelectedChanged(string value) => UpdateInfoSearchStatus();
+    partial void OnValueLetterSelectedChanged(char value) => UpdateInfoSearchStatus();
 
     #endregion
 
@@ -330,7 +332,8 @@ public partial class ProductsViewModel : ObservableObject
     private void UpdateInfoSearchStatus()
     {
         InfoSearchIsActived = !string.IsNullOrWhiteSpace(ValueCateSelected) ||
-                              !string.IsNullOrWhiteSpace(ValueLetterSelected);
+                              (ValueLetterSelected != default(char) && !char.IsWhiteSpace(ValueLetterSelected));
+
     }
 
     #endregion

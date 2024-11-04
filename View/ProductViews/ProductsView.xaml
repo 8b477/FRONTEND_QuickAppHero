@@ -81,7 +81,7 @@
                             <Border Padding="4"
                                     BackgroundColor="{StaticResource BGButton}"
                                     StrokeShape="RoundRectangle 5">
-                                <Button Text="{Binding}"
+                                <Button Text="{Binding StringFormat='{0}'}"
                                         FontSize="14"
                                         TextColor="White"
                                         HorizontalOptions="Center"
