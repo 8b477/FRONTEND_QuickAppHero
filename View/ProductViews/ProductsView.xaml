@@ -37,14 +37,14 @@
                Padding="10"
                BorderColor="Black"
                IsVisible="{Binding IsCategoriesVisible}">
-            
-            <CollectionView ItemsSource="{Binding Categories}" ItemsLayout="VerticalGrid, 2">
+
+            <CollectionView ItemsSource="{Binding ExistingCategories}" ItemsLayout="VerticalGrid, 2">
                 
                 <CollectionView.ItemTemplate>
                     
                     <DataTemplate>
                         
-                        <Button Text="{Binding CategoryName}"
+                        <Button Text="{Binding}"
                                 TextTransform="Uppercase"
                                 LineBreakMode="WordWrap"
                                 Padding="5"
