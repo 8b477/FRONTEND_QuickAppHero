@@ -83,6 +83,9 @@ public partial class ProductsViewModel : ObservableObject
     private ObservableCollection<ProductDto>? _productsFiltered;
 
     [ObservableProperty]
+    private ObservableCollection<string> _existingCategories;
+
+    [ObservableProperty]
     private ObservableCollection<CategoryDto> _categories;
 
     [ObservableProperty]
@@ -167,9 +170,11 @@ public partial class ProductsViewModel : ObservableObject
         {
             var categories = await _categoryRepository.GetAllCategoriesAsync();
 
-            if (categories is not null)
+            if (Products is not null)
             {
                 Categories = new ObservableCollection<CategoryDto>(categories);
+
+                InitializeCategoriesFilter();
             }
 
         }
@@ -200,7 +205,7 @@ public partial class ProductsViewModel : ObservableObject
     [RelayCommand]
     private async Task AddNewProductpopup()
     {
-        var popup = new AddNewProductPopup(RestaurantId, _productRepository, Categories,_messenger);
+        var popup = new AddNewProductPopup(RestaurantId, _productRepository, Categories, _messenger);
         await MopupService.Instance.PushAsync(popup);
     }
 
@@ -232,11 +237,14 @@ public partial class ProductsViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private async Task CategorySelected(CategoryDto cateSelected)
+    private async Task CategorySelected(string cateSelected)
     {
         if (cateSelected is null || Products is null) return;
-        ValueCateSelected = cateSelected.CategoryName;
+
+        ValueCateSelected = cateSelected;
+
         ApplyFilters();
+
         await ToggleCategoryVisibility();
     }
 
@@ -244,7 +252,9 @@ public partial class ProductsViewModel : ObservableObject
     private async Task AlphabetLetterSelected(string letterSelected)
     {
         if (string.IsNullOrWhiteSpace(letterSelected) || Products is null) return;
+
         ValueLetterSelected = letterSelected;
+
         ApplyFilters();
     }
 
@@ -288,7 +298,21 @@ public partial class ProductsViewModel : ObservableObject
         }
     }
 
-    // Pour la view
+
+    private void InitializeCategoriesFilter()
+    {
+        var CategoriesName = Products?.Select(p => p.Category.CategoryName)
+                                      .ToList()
+                                      .Distinct();
+
+        if (CategoriesName is null)
+            throw new ArgumentNullException(nameof(CategoriesName));
+
+        ExistingCategories = new ObservableCollection<string>(CategoriesName);
+    }
+
+
+    // For the view
     public async Task WaitForInitialisation()
     {
         await _initializationCompletionSource.Task;
