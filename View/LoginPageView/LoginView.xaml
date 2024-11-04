@@ -106,12 +106,21 @@
                         Radius="10"
                         Offset="0,5" />
                 </Border.Shadow>
-                <Button
-                    Command="{Binding LoginMethodCommand}"
-                    FontAttributes="Bold"
-                    FontSize="Medium"
-                    HorizontalOptions="Center"
-                    Text="CONNECTION" />
+                <Grid HorizontalOptions="Center">
+                    <Button
+        Command="{Binding LoginMethodCommand}"
+        FontAttributes="Bold"
+        FontSize="Medium"
+        Text="{Binding ButtonText}"
+        IsEnabled="{Binding IsNotLoading}"/>
+
+                    <ActivityIndicator 
+        IsRunning="{Binding IsLoading}"
+        IsVisible="{Binding IsLoading}"
+        HorizontalOptions="Center"
+        VerticalOptions="Center"
+        Color="White"/>
+                </Grid>
             </Border>
 
             <!--  Token  -->
@@ -131,3 +140,8 @@
             VerticalTextAlignment="End" />
     </Grid>
 </ContentPage>
+
+<!--<ActivityIndicator IsVisible="{Binding IsLoading}" 
+                                   IsRunning="{Binding IsLoading}"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="CenterAndExpand"/>-->
