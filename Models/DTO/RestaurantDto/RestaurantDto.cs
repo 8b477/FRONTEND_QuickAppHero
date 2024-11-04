@@ -14,7 +14,6 @@ namespace FRONTEND_QuickAppHero.Models.DTO
     {
         public string Name { get; set; }
         public int Tables_qnt { get; set; }
-        public int Owner_ID { get; set; }
     }
 
     public class EditRestaurantDto

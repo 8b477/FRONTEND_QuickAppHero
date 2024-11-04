@@ -53,7 +53,7 @@ public class RestaurantRepository
 
     #region <-------------> CREATE <------------->
 
-    public async Task AddRestaurant(AddRestaurantDto dto)
+    public async Task<RestaurantDto?> AddRestaurant(AddRestaurantDto dto)
     {
         try
         {
@@ -61,23 +61,39 @@ public class RestaurantRepository
             _httpClient.DefaultRequestHeaders.Authorization =
                 new AuthenticationHeaderValue("Bearer", token);
 
-            JsonContent jsonContent = JsonContent.Create(dto);
-            HttpResponseMessage response = await _httpClient.PostAsync("https://10.0.2.2:7187/api/Restaurant", jsonContent);
+            HttpResponseMessage response = await _httpClient.PostAsJsonAsync("https://10.0.2.2:7187/api/Restaurant", dto);
+
+            // Read error details if status code is not successful
+            if (!response.IsSuccessStatusCode)
+            {
+                var errorContent = await response.Content.ReadAsStringAsync();
+            }
+
+            return await response.Content.ReadFromJsonAsync<RestaurantDto>(_serializerOptions);
         }
         catch (Exception ex)
         {
-            if (ex is HttpRequestException _errorHttp)
+            if (ex is HttpRequestException httpEx)
             {
-                Debug.WriteLine($"HTTP Request Exception: {ex.Message}");
-                if (ex.InnerException != null)
+                Debug.WriteLine($"HTTP Request Exception: {httpEx.Message}");
+                Debug.WriteLine($"Status Code: {httpEx.StatusCode}");
+
+                if (httpEx.InnerException != null)
                 {
-                    Debug.WriteLine($"Inner Exception: {ex.InnerException.Message}");
+                    Debug.WriteLine($"Inner Exception: {httpEx.InnerException.Message}");
+                    Debug.WriteLine($"Stack Trace: {httpEx.InnerException.StackTrace}");
                 }
             }
             else
             {
-                Debug.WriteLine($"Unexpected error: {ex.Message}");
+                Debug.WriteLine($"Unexpected error type: {ex.GetType().Name}");
+                Debug.WriteLine($"Message: {ex.Message}");
+                Debug.WriteLine($"Stack Trace: {ex.StackTrace}");
             }
+
+            // You might want to throw the exception instead of returning null
+            // throw;
+            return null;
         }
     }
 

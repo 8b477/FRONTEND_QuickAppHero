@@ -9,11 +9,6 @@
 
     <Grid RowDefinitions="Auto,Auto,*,Auto">
 
-        <ActivityIndicator IsVisible="{Binding IsLoading}" 
-                                   IsRunning="{Binding IsLoading}"
-                                   HorizontalOptions="Center"
-                                   VerticalOptions="CenterAndExpand"/>
-
         <!-- Title -->
         <Label Grid.Row="0" 
                Text="Tes restaurants"
@@ -25,14 +20,19 @@
         <!-- Restaurants List -->
         <Grid Grid.Row="2" Padding="10" HorizontalOptions="Center">
 
+            <ActivityIndicator IsVisible="{Binding IsLoading}" 
+                                   IsRunning="{Binding IsLoading}"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="CenterAndExpand"/>
+
             <Frame  
                     Padding="20"
                     BackgroundColor="{StaticResource BGForm}"
                     CornerRadius="10"
                     Margin="0,5"
                     BorderColor="Black">
-                    
-            <CollectionView Grid.Row="2" 
+
+                <CollectionView Grid.Row="2" 
                         ItemsSource="{Binding Restaurants}"
                         SelectionMode="None">
             <CollectionView.ItemTemplate>
