@@ -16,16 +16,7 @@ namespace FRONTEND_QuickAppHero.ViewModels;
 public partial class ProductsViewModel : ObservableObject
 {
     // <--------------------------------> TODO <-------------------------------->
-    // <djo>
-    //      Find a way for disable reloading for every visit the associate view,
-    //      WHY ?? the list of products and categories never changed for waiter, cook, ect..
-    //      only the owner can delete or add a product/category.
-    //      so thinking to a way for lock reloading when is not used by owner
-    //      may be 'a store' for share a global observable through the app.
     //
-    // nb: i try to write in english, tell me if you cant understand this shit =)
-    //
-    // <djo/>
     // <--------------------------------> **** <-------------------------------->
 
 
