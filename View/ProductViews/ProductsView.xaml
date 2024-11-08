@@ -71,7 +71,7 @@
                BorderColor="Black"
                IsVisible="{Binding IsAlphabetVisible}">
             <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Default">
-                <CollectionView ItemsSource="{Binding AlphabetList}"
+                <CollectionView ItemsSource="{Binding AlphabetList, Mode=TwoWay, UpdateSourceEventName=PropertyChanged}"
                               SelectionMode="Single">
                     <CollectionView.ItemsLayout>
                         <LinearItemsLayout Orientation="Horizontal" ItemSpacing="15"/>

@@ -61,7 +61,6 @@ public partial class ProductsViewModel : ObservableObject
 
     public Task InitialazationTask { get; set;  }
 
-    //private bool _isDataInitialized;
     [ObservableProperty]
     private int _restaurantId;
 
@@ -147,16 +146,6 @@ public partial class ProductsViewModel : ObservableObject
     }
 
 
-    private void InitializeAlphabet()
-    {
-        var initializeCharArray = Products!.Select(p => p.ProductName[0])
-                                  .Distinct()
-                                  .OrderBy(c => c);
-
-        AlphabetList = new ObservableCollection<Char>(initializeCharArray);
-    }
-
-
     private async Task LoadCategories()
     {
         try
@@ -236,9 +225,13 @@ public partial class ProductsViewModel : ObservableObject
     {
         if (cateSelected is null || Products is null) return;
 
-        ValueCateSelected = cateSelected;
-
-        ApplyFilters();
+        MainThread.BeginInvokeOnMainThread(() =>
+        {
+            SoftResetSearch();
+            ValueCateSelected = cateSelected;
+            OnChoiceCategoryFilterSelectedChangeAlphabetFilter(cateSelected);
+            ApplyFilters();
+        });
 
         await ToggleCategoryVisibility();
     }
@@ -254,6 +247,7 @@ public partial class ProductsViewModel : ObservableObject
     [RelayCommand]
     private async Task ResetSearch()
     {
+        InitializeAlphabet();
         ValueCateSelected = "";
         ValueLetterSelected = default(char);
         ProductsFiltered = new ObservableCollection<ProductDto>(Products?.OrderBy(p => p.ProductName).ToList() ?? []);
@@ -265,7 +259,19 @@ public partial class ProductsViewModel : ObservableObject
 
     #region <-------------> MANAGE NOTIFY PROPERTY CHANGE FOR <------------->
 
-    partial void OnValueCateSelectedChanged(string value) => UpdateInfoSearchStatus();
+    partial void OnValueCateSelectedChanged(string value)
+    {
+        UpdateInfoSearchStatus();
+
+        //if (!string.IsNullOrEmpty(value))
+        //{
+        //    MainThread.BeginInvokeOnMainThread(() =>
+        //    {
+        //        OnChoiceCategoryFilterSelectedChangeAlphabetFilter(value);
+        //        OnPropertyChanged(nameof(AlphabetList));
+        //    });
+        //}
+    }
     partial void OnValueLetterSelectedChanged(char value) => UpdateInfoSearchStatus();
 
     #endregion
@@ -273,6 +279,11 @@ public partial class ProductsViewModel : ObservableObject
 
 
     #region <-------------> TOOLS <------------->
+
+    private void SoftResetSearch()
+    {
+        ValueLetterSelected = default(char);
+    }
 
     private async Task InitializeAsync()
     {
@@ -305,6 +316,38 @@ public partial class ProductsViewModel : ObservableObject
     }
 
 
+    private void InitializeAlphabet()
+    {
+        var initializeCharArray = Products!
+                                            .Select(p => p.ProductName[0])
+                                            .Distinct()
+                                            .OrderBy(c => c);
+
+        AlphabetList = new ObservableCollection<Char>(initializeCharArray);
+    }
+
+    private void OnChoiceCategoryFilterSelectedChangeAlphabetFilter(string categoryName)
+    {
+        var filteredChars = Products!
+                                            .Where(p => p.Category.CategoryName == categoryName)
+                                            .Select(p => p.ProductName[0])
+                                            .Distinct()
+                                            .OrderBy(a => a)
+                                            .ToList();
+
+        MainThread.BeginInvokeOnMainThread(() =>
+        {
+            AlphabetList.Clear();
+            foreach (var c in filteredChars)
+            {
+                AlphabetList.Add(c);
+            }
+            OnPropertyChanged(nameof(AlphabetList));
+        });
+    }
+
+
+
     // For the view
     public async Task WaitForInitialisation()
     {
@@ -324,7 +367,6 @@ public partial class ProductsViewModel : ObservableObject
     {
         InfoSearchIsActived = !string.IsNullOrWhiteSpace(ValueCateSelected) ||
                               (ValueLetterSelected != default(char) && !char.IsWhiteSpace(ValueLetterSelected));
-
     }
 
     #endregion
