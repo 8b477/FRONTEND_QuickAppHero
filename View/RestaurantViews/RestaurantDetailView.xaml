@@ -9,12 +9,12 @@
     
     
 
-    <Grid RowDefinitions="Auto,*,Auto">
+    <Grid RowDefinitions="Auto,*,Auto,Auto" >
 
-        <!--<ActivityIndicator IsVisible="{Binding IsLoading}" 
+        <ActivityIndicator IsVisible="{Binding IsLoading}" 
                                    IsRunning="{Binding IsLoading}"
                                    HorizontalOptions="Center"
-                                   VerticalOptions="CenterAndExpand"/>-->
+                                   VerticalOptions="CenterAndExpand"/>
 
         <!-- Restaurant Name -->
         <Grid VerticalOptions="Center" HeightRequest="130">
@@ -66,11 +66,69 @@
                             Command="{Binding Source={RelativeSource AncestorType={x:Type vm:RestaurantDetailViewModel}}, Path=NavigateToOrdersCommand}"
                             CommandParameter="{Binding Restaurant}"/>
                     
+
                 </StackLayout>
+                
             </Frame>
+            
+            
+            
         </Grid>
 
-        <Grid Grid.Row="2" Margin="20,0,20,30">
+        <Grid Grid.Row="2" Padding="20">
+            
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Mode affichage normal -->
+            <Label
+        Grid.Column="0"
+        TextColor="White"
+        Text="Vous avez"
+        Margin="0,0,5,0"
+        VerticalOptions="Center"
+        IsVisible="{Binding CurrentTablesVisible}"/>
+
+            <Label
+        Grid.Column="1"
+        TextColor="White"
+        Text="{Binding CurrentTableQuantity, Mode=TwoWay}"
+        Margin="0,0,10,0"
+        VerticalOptions="Center"
+        IsVisible="{Binding CurrentTablesVisible}"/>
+
+            <Button 
+        Grid.Column="2"
+        Text="Modifier"
+        TextColor="White"
+        Command="{Binding OpenModTablesFieldCommand}"
+        IsVisible="{Binding CurrentTablesVisible}"/>
+
+            <!-- Mode édition -->
+            <Entry
+        Grid.Column="0"
+        Grid.ColumnSpan="3"
+        TextColor="White"
+        Keyboard="Numeric"
+        Placeholder="Mettre a jour la qnt de tables"
+        Text="{Binding NewTables_qnt}"
+        IsVisible="{Binding TableModIsVisible}"/>
+
+            <Button 
+        Grid.Column="3"
+        Text="Valider"
+        TextColor="White"
+        Command="{Binding EditTablesCommand}"
+        IsVisible="{Binding TableModIsVisible}"/>
+        </Grid>
+
+
+        <Grid Grid.Row="3" Margin="20,0,20,30">
+            
             
             <Button 
                 Text="Supprimer ce restaurant"
@@ -83,5 +141,7 @@
             
         </Grid>
         
+        
     </Grid>
+    
 </ContentPage>
