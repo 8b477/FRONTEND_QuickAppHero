@@ -52,8 +52,18 @@ namespace FRONTEND_QuickAppHero.ViewModels
         [ObservableProperty]
         private bool _isLoading = false;
 
+        [ObservableProperty]
+        private bool _tableModIsVisible = false;
+
+        [ObservableProperty]
+        private bool _currentTablesVisible = true;
+
+        [ObservableProperty]
+        private int _currentTableQuantity;
+
         #endregion
 
+        
 
 
         #region <-------------> LOAD <------------->
@@ -69,7 +79,9 @@ namespace FRONTEND_QuickAppHero.ViewModels
 
                 Restaurant = await _repository.GetById(Restaurant.Id);
                 NewName = Restaurant.Name;
-                NewTables_qnt = Restaurant.Tables_qnt;
+                NewTables_qnt = Restaurant.TableQuantity;
+                CurrentTableQuantity = Restaurant.TableQuantity;
+                
             }
             catch (Exception)
             {
@@ -104,9 +116,50 @@ namespace FRONTEND_QuickAppHero.ViewModels
                 };
 
                 await _repository.EditRestaurant(dto, Restaurant.Id);
+                
                 DialogService.DisplayAlert("Success", "Le restaurant as bien été modifiè", "ok");
                 SwitchDialog();
             }
+        }
+
+        [RelayCommand]
+        private async Task EditTables()
+        {
+            if(NewTables_qnt <= 0)
+            {
+                DialogService.DisplayAlert("Quantitè de tables invalide", "Veuillez introduire une quantitè de table superieure a 0 et un nom de restaurant.", "ok");
+            }
+            else
+            {
+                EditTablesQntDto dto = new EditTablesQntDto
+                {
+                    Tables_qnt = NewTables_qnt
+                };
+
+                await _repository.EdtTablesQuantity(dto, Restaurant.Id);
+
+                CurrentTableQuantity = NewTables_qnt;
+                Restaurant.TableQuantity = CurrentTableQuantity;
+                
+                
+                CurrentTablesVisible = !CurrentTablesVisible;
+                TableModIsVisible = !TableModIsVisible;
+                
+
+                DialogService.DisplayAlert("Success", "La quantitè de tables as bien été modifiè", "ok");
+                SwitchDialog();
+            }
+        }
+
+        #endregion
+
+        #region Booleans
+
+        [RelayCommand]
+        private async Task OpenModTablesField()
+        {
+            CurrentTablesVisible = !CurrentTablesVisible;
+            TableModIsVisible = !TableModIsVisible;
         }
 
         #endregion

@@ -206,6 +206,37 @@ public class RestaurantRepository
         }
     }
 
+    public async Task EdtTablesQuantity(EditTablesQntDto dto, int id)
+    {
+        try
+        {
+            var token = await SecureStorage.GetAsync("token");
+            _httpClient.DefaultRequestHeaders.Authorization =
+                new AuthenticationHeaderValue("Bearer", token);
+
+            JsonContent jsonContent = JsonContent.Create(dto);
+            HttpResponseMessage response = await _httpClient.PatchAsync($"https://10.0.2.2:7187/api/Restaurant/editTables/{id}", jsonContent);
+
+
+        }
+        catch (Exception ex)
+        {
+
+            if (ex is HttpRequestException _errorHttp)
+            {
+                Debug.WriteLine($"HTTP Request Exception: {ex.Message}");
+                if (ex.InnerException != null)
+                {
+                    Debug.WriteLine($"Inner Exception: {ex.InnerException.Message}");
+                }
+            }
+            else
+            {
+                Debug.WriteLine($"Unexpected error: {ex.Message}");
+            }
+        }
+    }
+
     #endregion
 
 
